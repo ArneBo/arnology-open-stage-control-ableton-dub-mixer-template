@@ -1,0 +1,4496 @@
+{
+ "createdWith": "Open Stage Control",
+ "version": "1.26.0",
+ "type": "session",
+ "content": {
+  "type": "root",
+  "id": "root",
+  "widgets": [],
+  "tabs": [
+   {
+    "type": "tab",
+    "id": "tab_mix",
+    "label": "Mixer",
+    "layout": "horizontal",
+    "padding": 1,
+    "widgets": [
+     {
+      "type": "panel",
+      "id": "dstrip_0",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_0_m",
+        "label": "1",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:0}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:0}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_0_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:0}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_0_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:0}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_0_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         0
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_0_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_0_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:0}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_0_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:0}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_1",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_1_m",
+        "label": "2",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:1}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:1}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_1_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:1}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_1_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:1}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_1_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         1
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_1_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_1_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:1}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_1_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:1}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_2",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_2_m",
+        "label": "3",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:2}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:2}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_2_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:2}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_2_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:2}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_2_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         2
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_2_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_2_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:2}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_2_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:2}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_3",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_3_m",
+        "label": "4",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:3}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:3}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_3_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:3}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_3_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:3}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_3_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         3
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_3_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_3_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:3}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_3_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:3}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_4",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_4_m",
+        "label": "5",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:4}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:4}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_4_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:4}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_4_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:4}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_4_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         4
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_4_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_4_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:4}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_4_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:4}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_5",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_5_m",
+        "label": "6",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:5}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:5}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_5_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:5}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_5_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:5}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_5_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         5
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_5_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_5_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:5}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_5_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:5}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_6",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_6_m",
+        "label": "7",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:6}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:6}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_6_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:6}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_6_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:6}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_6_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         6
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_6_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_6_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:6}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_6_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:6}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_7",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_7_m",
+        "label": "8",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:7}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:7}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_7_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:7}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_7_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:7}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_7_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         7
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_7_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_7_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:7}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_7_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:7}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_8",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_8_m",
+        "label": "9",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:8}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:8}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_8_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:8}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_8_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:8}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_8_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         8
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_8_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_8_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:8}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_8_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:8}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_9",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_9_m",
+        "label": "10",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:9}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:9}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_9_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:9}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_9_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:9}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_9_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         9
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_9_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_9_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:9}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_9_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:9}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_10",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_10_m",
+        "label": "11",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:10}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:10}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_10_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:10}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_10_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:10}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_10_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         10
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_10_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_10_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:10}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_10_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:10}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_11",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_11_m",
+        "label": "12",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:11}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:11}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_11_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:11}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_11_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:11}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_11_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         11
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_11_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_11_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:11}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_11_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:11}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_12",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_12_m",
+        "label": "13",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:12}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:12}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_12_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:12}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_12_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:12}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_12_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         12
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_12_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_12_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:12}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_12_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:12}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_13",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_13_m",
+        "label": "14",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:13}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:13}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_13_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:13}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_13_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:13}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_13_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         13
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_13_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_13_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:13}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_13_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:13}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_14",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_14_m",
+        "label": "15",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:14}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:14}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_14_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:14}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_14_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:14}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_14_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         14
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_14_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_14_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:14}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_14_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:14}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "dstrip_15",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "name_15_m",
+        "label": "16",
+        "mode": "tap",
+        "on": 1,
+        "height": 22,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:15}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:15}); locals.t = 0 } else { locals.t = t }"
+       },
+       {
+        "type": "knob",
+        "id": "send_15_A_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:15}, {type:'i', value:0}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "send_15_B_m",
+        "label": false,
+        "height": 46,
+        "colorWidget": "#D69000",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:15}, {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "fader",
+        "id": "vol_15_m",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 0.85
+        },
+        "address": "/live/track/set/volume",
+        "preArgs": [
+         15
+        ],
+        "target": [
+         "127.0.0.1:11000"
+        ],
+        "value": 0.85,
+        "default": 0.85,
+        "doubleTap": true,
+        "expand": true,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff"
+       },
+       {
+        "type": "panel",
+        "id": "ms_15_m",
+        "layout": "horizontal",
+        "height": 30,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "mute_15_m",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:15}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "solo_15_m",
+          "label": "S",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#8FA82A",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:15}, {type:'i', value: value ? 1 : 0})",
+          "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     }
+    ],
+    "colorStroke": "#8FA82A",
+    "css": " :host{border-color:#8FA82A !important}"
+   },
+   {
+    "type": "tab",
+    "id": "tab_clips",
+    "label": "Clips",
+    "layout": "vertical",
+    "widgets": [
+     {
+      "type": "panel",
+      "id": "ctool",
+      "layout": "horizontal",
+      "height": 44,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "cplay_m",
+        "label": false,
+        "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important} :host{background-color:#000000 !important}",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/live/song/start_playing')"
+       },
+       {
+        "type": "button",
+        "id": "cstopt",
+        "label": false,
+        "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/live/song/stop_playing')"
+       },
+       {
+        "type": "button",
+        "id": "cclick",
+        "label": "Click",
+        "mode": "toggle",
+        "on": 1,
+        "off": 0,
+        "expand": true,
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/song/set/metronome', {type:'i', value: value ? 1 : 0})",
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "cup",
+        "label": "▲",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/scroll', {type:'i', value:-1})",
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "cdown",
+        "label": "▼",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/scroll', {type:'i', value:1})",
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "text",
+        "id": "cpos_m",
+        "value": "Szenen 1–6",
+        "expand": true
+       },
+       {
+        "type": "button",
+        "id": "cundo",
+        "label": "Undo",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/live/song/undo')",
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "credo",
+        "label": "Redo",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/live/song/redo')",
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "cstop",
+        "label": "Stop all",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/live/song/stop_all_clips')",
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "csrec_m",
+        "label": "Overdub",
+        "mode": "toggle",
+        "on": 1,
+        "off": 0,
+        "expand": true,
+        "colorWidget": "#A8101B",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/live/song/set/session_record', {type:'i', value: value ? 1 : 0})"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "cgrid",
+      "layout": "horizontal",
+      "expand": true,
+      "padding": 1,
+      "widgets": [
+       {
+        "type": "panel",
+        "id": "ccol_0",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_0_m",
+          "label": "1",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_0_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:0}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_0_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:0}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_0_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:0}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_0_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:0}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_0_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:0}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_0_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:0}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_0_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:0})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_1",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_1_m",
+          "label": "2",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:1})"
+         },
+         {
+          "type": "button",
+          "id": "clip_1_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:1}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_1_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:1}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_1_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:1}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_1_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:1}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_1_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:1}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_1_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:1}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_1_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:1})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_2",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_2_m",
+          "label": "3",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:2})"
+         },
+         {
+          "type": "button",
+          "id": "clip_2_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:2}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_2_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:2}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_2_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:2}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_2_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:2}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_2_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:2}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_2_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:2}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_2_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:2})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_3",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_3_m",
+          "label": "4",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:3})"
+         },
+         {
+          "type": "button",
+          "id": "clip_3_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:3}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_3_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:3}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_3_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:3}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_3_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:3}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_3_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:3}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_3_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:3}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_3_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:3})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_4",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_4_m",
+          "label": "5",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:4})"
+         },
+         {
+          "type": "button",
+          "id": "clip_4_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:4}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_4_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:4}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_4_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:4}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_4_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:4}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_4_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:4}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_4_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:4}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_4_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:4})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_5",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_5_m",
+          "label": "6",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:5})"
+         },
+         {
+          "type": "button",
+          "id": "clip_5_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:5}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_5_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:5}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_5_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:5}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_5_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:5}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_5_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:5}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_5_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:5}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_5_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:5})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_6",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_6_m",
+          "label": "7",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:6})"
+         },
+         {
+          "type": "button",
+          "id": "clip_6_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:6}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_6_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:6}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_6_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:6}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_6_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:6}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_6_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:6}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_6_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:6}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_6_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:6})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_7",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_7_m",
+          "label": "8",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:7})"
+         },
+         {
+          "type": "button",
+          "id": "clip_7_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:7}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_7_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:7}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_7_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:7}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_7_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:7}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_7_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:7}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_7_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:7}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_7_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:7})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_8",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_8_m",
+          "label": "9",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:8})"
+         },
+         {
+          "type": "button",
+          "id": "clip_8_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:8}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_8_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:8}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_8_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:8}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_8_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:8}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_8_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:8}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_8_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:8}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_8_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:8})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_9",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_9_m",
+          "label": "10",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:9})"
+         },
+         {
+          "type": "button",
+          "id": "clip_9_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:9}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_9_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:9}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_9_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:9}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_9_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:9}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_9_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:9}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_9_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:9}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_9_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:9})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_10",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_10_m",
+          "label": "11",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:10})"
+         },
+         {
+          "type": "button",
+          "id": "clip_10_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:10}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_10_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:10}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_10_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:10}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_10_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:10}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_10_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:10}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_10_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:10}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_10_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:10})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_11",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_11_m",
+          "label": "12",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:11})"
+         },
+         {
+          "type": "button",
+          "id": "clip_11_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:11}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_11_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:11}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_11_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:11}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_11_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:11}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_11_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:11}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_11_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:11}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_11_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:11})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_12",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_12_m",
+          "label": "13",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:12})"
+         },
+         {
+          "type": "button",
+          "id": "clip_12_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:12}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_12_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:12}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_12_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:12}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_12_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:12}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_12_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:12}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_12_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:12}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_12_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:12})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_13",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_13_m",
+          "label": "14",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:13})"
+         },
+         {
+          "type": "button",
+          "id": "clip_13_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:13}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_13_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:13}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_13_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:13}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_13_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:13}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_13_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:13}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_13_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:13}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_13_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:13})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_14",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_14_m",
+          "label": "15",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:14})"
+         },
+         {
+          "type": "button",
+          "id": "clip_14_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:14}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_14_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:14}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_14_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:14}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_14_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:14}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_14_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:14}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_14_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:14}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_14_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:14})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "panel",
+        "id": "ccol_15",
+        "layout": "vertical",
+        "expand": true,
+        "padding": 1,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "chead_15_m",
+          "label": "16",
+          "mode": "tap",
+          "on": 1,
+          "height": 24,
+          "colorBg": "#444444",
+          "colorText": "#ffffff",
+          "css": ":host{font-size:9px;font-weight:bold}",
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:15})"
+         },
+         {
+          "type": "button",
+          "id": "clip_15_0_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_15_1_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_15_2_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_15_3_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_15_4_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "clip_15_5_m",
+          "label": "",
+          "mode": "push",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorBg": "#111111",
+          "css": ":host{font-size:9px}",
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "button",
+          "id": "cstop_15_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "tap",
+          "on": 1,
+          "height": 34,
+          "bypass": true,
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:15})"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     }
+    ],
+    "colorStroke": "#8FA82A",
+    "css": " :host{border-color:#8FA82A !important}"
+   },
+   {
+    "type": "tab",
+    "id": "tab_tp",
+    "label": "Transport/Pads",
+    "layout": "horizontal",
+    "widgets": [
+     {
+      "type": "panel",
+      "id": "tpl",
+      "layout": "vertical",
+      "expand": true,
+      "widgets": [
+       {
+        "type": "panel",
+        "id": "transport_m",
+        "layout": "vertical",
+        "widgets": [
+         {
+          "type": "panel",
+          "id": "tbtns_m",
+          "layout": "horizontal",
+          "height": 60,
+          "widgets": [
+           {
+            "type": "button",
+            "id": "play_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important}",
+            "mode": "tap",
+            "on": 1,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/live/song/start_playing')",
+            "expand": true
+           },
+           {
+            "type": "button",
+            "id": "stop_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/live/song/stop_playing')",
+            "expand": true
+           },
+           {
+            "type": "button",
+            "id": "rec_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}",
+            "mode": "toggle",
+            "on": 1,
+            "off": 0,
+            "bypass": true,
+            "onValue": "send('127.0.0.1:11000', '/live/song/set/record_mode', {type:'i', value: value ? 1 : 0})",
+            "expand": true,
+            "colorWidget": "#A8101B"
+           },
+           {
+            "type": "button",
+            "id": "loop_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-repeat%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M11%205.466V4H5a4%204%200%200%200-3.584%205.777.5.5%200%201%201-.896.446A5%205%200%200%201%205%203h6V1.534a.25.25%200%200%201%20.41-.192l2.36%201.966c.12.1.12.284%200%20.384l-2.36%201.966a.25.25%200%200%201-.41-.192m3.81.086a.5.5%200%200%201%20.67.225A5%205%200%200%201%2011%2013H5v1.466a.25.25%200%200%201-.41.192l-2.36-1.966a.25.25%200%200%201%200-.384l2.36-1.966a.25.25%200%200%201%20.41.192V12h6a4%204%200%200%200%203.585-5.777.5.5%200%200%201%20.225-.67Z%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "toggle",
+            "on": 1,
+            "off": 0,
+            "bypass": true,
+            "onValue": "send('127.0.0.1:11000', '/live/song/set/loop', {type:'i', value: value ? 1 : 0})",
+            "expand": true
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
+         },
+         {
+          "type": "panel",
+          "id": "tempo_row_m",
+          "layout": "horizontal",
+          "height": 50,
+          "widgets": [
+           {
+            "type": "text",
+            "id": "tempo_m",
+            "value": "--- BPM",
+            "expand": true,
+            "css": ":host{font-size:15px;font-weight:bold}"
+           },
+           {
+            "type": "knob",
+            "id": "tempodrag_m",
+            "mode": "vertical",
+            "range": {
+             "min": 40,
+             "max": 240
+            },
+            "step": 1,
+            "value": 120,
+            "sensitivity": 0.3,
+            "width": 50,
+            "label": false,
+            "colorWidget": "#D69000",
+            "bypass": true,
+            "onValue": "send('127.0.0.1:11000', '/phone/tempoabs', {type:'f', value: value})"
+           },
+           {
+            "type": "button",
+            "id": "tap_m",
+            "label": "TAP",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/live/song/tap_tempo')",
+            "css": " :host{background-color:#000000 !important}"
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
+         },
+         {
+          "type": "button",
+          "id": "click_m",
+          "label": false,
+          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-music-note-beamed%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M6%2013c0%201.105-1.12%202-2.5%202S1%2014.105%201%2013s1.12-2%202.5-2%202.5.896%202.5%202m9-2c0%201.105-1.12%202-2.5%202s-2.5-.895-2.5-2%201.12-2%202.5-2%202.5.895%202.5%202%22/%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M14%2011V2h1v9zM6%203v10H5V3z%22/%3E%0A%20%20%3Cpath%20d%3D%22M5%202.905a1%201%200%200%201%20.9-.995l8-.8a1%201%200%200%201%201.1.995V3L5%204z%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "height": 50,
+          "bypass": true,
+          "onValue": "send('127.0.0.1:11000', '/live/song/set/metronome', {type:'i', value: value ? 1 : 0})"
+         },
+         {
+          "type": "encoder",
+          "id": "jog_m",
+          "label": "Jog",
+          "back": -0.25,
+          "forth": 0.25,
+          "ticks": 64,
+          "sensitivity": 1,
+          "address": "/live/song/jump_by",
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "expand": true
+         }
+        ],
+        "expand": true,
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
+       },
+       {
+        "type": "button",
+        "id": "refresh",
+        "label": "Namen/Farben neu laden",
+        "mode": "tap",
+        "on": 1,
+        "height": 50,
+        "bypass": true,
+        "onValue": "if (value) {send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0.1:11000','/live/song/get/num_tracks')}",
+        "css": " :host{background-color:#000000 !important}"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "pads_m",
+      "layout": "grid",
+      "gridTemplate": 4,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "pad_0_m",
+        "label": "Pad 1",
+        "mode": "push",
+        "on": 127,
+        "off": 0,
+        "address": "/note",
+        "preArgs": [
+         1,
+         36
+        ],
+        "target": [
+         "midi:ableton"
+        ],
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "pad_1_m",
+        "label": "Pad 2",
+        "mode": "push",
+        "on": 127,
+        "off": 0,
+        "address": "/note",
+        "preArgs": [
+         1,
+         37
+        ],
+        "target": [
+         "midi:ableton"
+        ],
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "pad_2_m",
+        "label": "Pad 3",
+        "mode": "push",
+        "on": 127,
+        "off": 0,
+        "address": "/note",
+        "preArgs": [
+         1,
+         38
+        ],
+        "target": [
+         "midi:ableton"
+        ],
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "pad_3_m",
+        "label": "Pad 4",
+        "mode": "push",
+        "on": 127,
+        "off": 0,
+        "address": "/note",
+        "preArgs": [
+         1,
+         39
+        ],
+        "target": [
+         "midi:ableton"
+        ],
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "pad_4_m",
+        "label": "Pad 5",
+        "mode": "push",
+        "on": 127,
+        "off": 0,
+        "address": "/note",
+        "preArgs": [
+         1,
+         40
+        ],
+        "target": [
+         "midi:ableton"
+        ],
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "pad_5_m",
+        "label": "Pad 6",
+        "mode": "push",
+        "on": 127,
+        "off": 0,
+        "address": "/note",
+        "preArgs": [
+         1,
+         41
+        ],
+        "target": [
+         "midi:ableton"
+        ],
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "pad_6_m",
+        "label": "Pad 7",
+        "mode": "push",
+        "on": 127,
+        "off": 0,
+        "address": "/note",
+        "preArgs": [
+         1,
+         42
+        ],
+        "target": [
+         "midi:ableton"
+        ],
+        "css": " :host{background-color:#000000 !important}"
+       },
+       {
+        "type": "button",
+        "id": "pad_7_m",
+        "label": "Pad 8",
+        "mode": "push",
+        "on": 127,
+        "off": 0,
+        "address": "/note",
+        "preArgs": [
+         1,
+         43
+        ],
+        "target": [
+         "midi:ableton"
+        ],
+        "css": " :host{background-color:#000000 !important}"
+       }
+      ],
+      "expand": true,
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     }
+    ],
+    "colorStroke": "#8FA82A",
+    "css": " :host{border-color:#8FA82A !important}"
+   },
+   {
+    "type": "tab",
+    "id": "tab_mac",
+    "label": "Makros",
+    "layout": "vertical",
+    "widgets": [
+     {
+      "type": "panel",
+      "id": "selrow",
+      "layout": "horizontal",
+      "height": 50,
+      "widgets": [
+       {
+        "type": "button",
+        "id": "sel_0_m",
+        "label": "1",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:0})"
+       },
+       {
+        "type": "button",
+        "id": "sel_1_m",
+        "label": "2",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:1})"
+       },
+       {
+        "type": "button",
+        "id": "sel_2_m",
+        "label": "3",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:2})"
+       },
+       {
+        "type": "button",
+        "id": "sel_3_m",
+        "label": "4",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:3})"
+       },
+       {
+        "type": "button",
+        "id": "sel_4_m",
+        "label": "5",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:4})"
+       },
+       {
+        "type": "button",
+        "id": "sel_5_m",
+        "label": "6",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:5})"
+       },
+       {
+        "type": "button",
+        "id": "sel_6_m",
+        "label": "7",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:6})"
+       },
+       {
+        "type": "button",
+        "id": "sel_7_m",
+        "label": "8",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:7})"
+       },
+       {
+        "type": "button",
+        "id": "sel_8_m",
+        "label": "9",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:8})"
+       },
+       {
+        "type": "button",
+        "id": "sel_9_m",
+        "label": "10",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:9})"
+       },
+       {
+        "type": "button",
+        "id": "sel_10_m",
+        "label": "11",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:10})"
+       },
+       {
+        "type": "button",
+        "id": "sel_11_m",
+        "label": "12",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:11})"
+       },
+       {
+        "type": "button",
+        "id": "sel_12_m",
+        "label": "13",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:12})"
+       },
+       {
+        "type": "button",
+        "id": "sel_13_m",
+        "label": "14",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:13})"
+       },
+       {
+        "type": "button",
+        "id": "sel_14_m",
+        "label": "15",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:14})"
+       },
+       {
+        "type": "button",
+        "id": "sel_15_m",
+        "label": "16",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#444444",
+        "colorText": "#ffffff",
+        "css": "font-size:9px;font-weight:bold;",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:15})"
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "macros_m",
+      "layout": "grid",
+      "gridTemplate": 6,
+      "widgets": [
+       {
+        "type": "knob",
+        "id": "macro_1_m",
+        "label": "Makro 1",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:1}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_2_m",
+        "label": "Makro 2",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:2}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_3_m",
+        "label": "Makro 3",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:3}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_4_m",
+        "label": "Makro 4",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:4}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_5_m",
+        "label": "Makro 5",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:5}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_6_m",
+        "label": "Makro 6",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:6}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_7_m",
+        "label": "Makro 7",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:7}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_8_m",
+        "label": "Makro 8",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:8}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_9_m",
+        "label": "Makro 9",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:9}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_10_m",
+        "label": "Makro 10",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:10}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_11_m",
+        "label": "Makro 11",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:11}, {type:'f', value: value})"
+       },
+       {
+        "type": "knob",
+        "id": "macro_12_m",
+        "label": "Makro 12",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/macro', {type:'i', value:12}, {type:'f', value: value})"
+       }
+      ],
+      "expand": true,
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     }
+    ],
+    "colorStroke": "#8FA82A",
+    "css": " :host{border-color:#8FA82A !important}"
+   },
+   {
+    "type": "tab",
+    "id": "tab_ff",
+    "label": "Fireface",
+    "layout": "horizontal",
+    "widgets": [
+     {
+      "type": "panel",
+      "id": "ffstrip_0",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 4,
+      "widgets": [
+       {
+        "type": "text",
+        "id": "fflabel_0",
+        "value": "Main 1/2",
+        "height": 30,
+        "css": ":host{font-size:14px;font-weight:bold}"
+       },
+       {
+        "type": "fader",
+        "id": "ff_0",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "step": 1,
+        "value": 0,
+        "expand": true,
+        "doubleTap": false,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff",
+        "address": "/control",
+        "preArgs": [
+         9,
+         102
+        ],
+        "target": [
+         "midi:totalmix"
+        ]
+       },
+       {
+        "type": "text",
+        "id": "ffval_0",
+        "value": "#{@{ff_0}}",
+        "height": 26
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "ffstrip_1",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 4,
+      "widgets": [
+       {
+        "type": "text",
+        "id": "fflabel_1",
+        "value": "Phones 7/8",
+        "height": 30,
+        "css": ":host{font-size:14px;font-weight:bold}"
+       },
+       {
+        "type": "fader",
+        "id": "ff_1",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "step": 1,
+        "value": 0,
+        "expand": true,
+        "doubleTap": false,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff",
+        "address": "/control",
+        "preArgs": [
+         9,
+         108
+        ],
+        "target": [
+         "midi:totalmix"
+        ]
+       },
+       {
+        "type": "text",
+        "id": "ffval_1",
+        "value": "#{@{ff_1}}",
+        "height": 26
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "ffstrip_2",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 4,
+      "widgets": [
+       {
+        "type": "text",
+        "id": "fflabel_2",
+        "value": "Out 3/4",
+        "height": 30,
+        "css": ":host{font-size:14px;font-weight:bold}"
+       },
+       {
+        "type": "fader",
+        "id": "ff_2",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "step": 1,
+        "value": 0,
+        "expand": true,
+        "doubleTap": false,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff",
+        "address": "/control",
+        "preArgs": [
+         9,
+         104
+        ],
+        "target": [
+         "midi:totalmix"
+        ]
+       },
+       {
+        "type": "text",
+        "id": "ffval_2",
+        "value": "#{@{ff_2}}",
+        "height": 26
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     },
+     {
+      "type": "panel",
+      "id": "ffstrip_3",
+      "layout": "vertical",
+      "expand": true,
+      "padding": 4,
+      "widgets": [
+       {
+        "type": "text",
+        "id": "fflabel_3",
+        "value": "Out 5/6",
+        "height": 30,
+        "css": ":host{font-size:14px;font-weight:bold}"
+       },
+       {
+        "type": "fader",
+        "id": "ff_3",
+        "label": false,
+        "design": "compact",
+        "range": {
+         "min": 0,
+         "max": 127
+        },
+        "step": 1,
+        "value": 0,
+        "expand": true,
+        "doubleTap": false,
+        "colorWidget": "#ffffff",
+        "colorFill": "#ffffff",
+        "address": "/control",
+        "preArgs": [
+         9,
+         106
+        ],
+        "target": [
+         "midi:totalmix"
+        ]
+       },
+       {
+        "type": "text",
+        "id": "ffval_3",
+        "value": "#{@{ff_3}}",
+        "height": 26
+       }
+      ],
+      "colorStroke": "#8FA82A",
+      "css": " :host{border-color:#8FA82A !important}"
+     }
+    ],
+    "colorStroke": "#8FA82A",
+    "css": " :host{border-color:#8FA82A !important}"
+   }
+  ],
+  "colorBg": "#000000",
+  "colorText": "#ffffff",
+  "colorWidget": "#D69000",
+  "colorStroke": "#8FA82A",
+  "onCreate": "{send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0.1:11000','/live/song/get/num_tracks')}",
+  "bypass": true
+ }
+}

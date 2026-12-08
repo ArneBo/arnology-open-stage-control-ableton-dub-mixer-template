@@ -1,0 +1,392 @@
+// Arnology Dub Mixer – touch controller for Ableton Live (iPad & iPhone)
+// Copyright (C) 2026 Arne Bollinger / Arnology (https://arnology.me)
+// Licensed under the GNU GPL v3 with an additional attribution term
+// (GPLv3 section 7b). See LICENSE and NOTICE.
+
+// Custom module for Open Stage Control + AbletonOSC
+// names, colors, volume, sends, mute, solo -> phone layout
+var H = '127.0.0.1', P = 11000
+var PLAYCSS = ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}"
+var PLAYCSS_ON = ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%238FA82A%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}"
+var tempoTouch = 0
+var CICON = {"play": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%238FA82A%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E", "rec": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E", "fired": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23D69000%22%20class%3D%22bi%20bi-play%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M10.804%208%205%204.633v6.734zm.792-.696a.802.802%200%200%201%200%201.392l-6.363%203.692C4.713%2012.69%204%2012.345%204%2011.692V4.308c0-.653.713-.998%201.233-.696z%22/%3E%0A%3C/svg%3E"}
+var ROWS = 8, coff = 0, nscenes = 0, sessionRec = false, pollN = 0
+var cells = {}, playing = {}, fired = {}, taps = {}
+var pendingOD = null
+var metro = null, localSet = {}
+var watchQuiet = false, devCount = {}
+var fb = {}, watching = false, watchN = 0
+function fullRefresh() {
+    for (var k in cells) delete cells[k]
+    fb = {}; dimmed = {}; playing = {}; fired = {}; folded = {}
+    send(H, P, '/live/song/get/num_return_tracks'); send(H, P, '/live/song/get/num_tracks')
+}
+function watch() {
+    watchQuiet = true; setTimeout(function(){ watchQuiet = false }, 1500)
+    watching = true; send(H, P, '/live/song/get/num_tracks')
+    for (var i = 0; i < ntracks; i++) ask('/live/track/get/name', i)
+}
+function fbKey(addr, args) { return addr + ' ' + args.map(function(a){ return a.value }).slice(0, -1).join(' ') }
+var muted = {}, soloed = {}, dimmed = {}, armed = {}, vols = {}
+var tempo = 120
+var names = {}, colors = {}, ntracks = 0, poll = null
+var nreturns = 0, selected = -1, macroTouch = 0
+var foldable = {}, grouped = {}, folded = {}
+
+function ask(addr, i, j) {
+    var a = [H, P, addr, {type: 'i', value: i}]
+    if (j !== undefined) a.push({type: 'i', value: j})
+    send.apply(null, a)
+}
+function style(hex) {
+    var r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16)
+    var txt = (0.299*r + 0.587*g + 0.114*b) > 140 ? '#000000' : '#ffffff'
+    return ':host{background:' + hex + ' !important;color:' + txt + ' !important;font-size:9px;font-weight:bold;} :host *{background:transparent !important;color:' + txt + ' !important}'
+}
+function update(i, onlyName) {
+    var props = {}
+    if (names[i] !== undefined) props.label = (foldable[i] ? (folded[i] ? '\u25B8 ' : '\u25BE ') : '') + names[i]
+    if (colors[i]) props.css = style(colors[i]) + (dimmed[i] ? ' :host{opacity:0.3}' : '')
+    receive('/EDIT/MERGE', 'name_' + i + '_m', JSON.stringify(props), JSON.stringify({noWarning: true}))
+    if (onlyName) return
+    var sp = {visible: i < ntracks}
+    if (names[i] !== undefined) sp.label = names[i]
+    if (colors[i]) sp.css = style(colors[i]) + (i === selected ? ' :host{outline:3px solid #ffffff;outline-offset:-3px}' : ' :host{opacity:0.6}')
+    receive('/EDIT/MERGE', 'sel_' + i + '_m', JSON.stringify(sp), JSON.stringify({noWarning: true}))
+    var hp = {}
+    if (names[i] !== undefined) hp.label = names[i]
+    if (colors[i]) hp.css = style(colors[i])
+    receive('/EDIT/MERGE', 'chead_' + i + '_m', JSON.stringify(hp), JSON.stringify({noWarning: true}))
+}
+function parent(j) {
+    if (!grouped[j]) return -1
+    for (var k = j - 1; k >= 0; k--) if (foldable[k]) return k
+    return -1
+}
+function hidden(j) {
+    for (var p = parent(j); p >= 0; p = parent(p)) if (folded[p]) return true
+    return false
+}
+function layout() {
+    for (var j = 0; j < 16; j++) {
+        var show = j < ntracks && !hidden(j)
+        receive('/EDIT/MERGE', 'dstrip_' + j, JSON.stringify({visible: show}), JSON.stringify({noWarning: true}))
+        receive('/EDIT/MERGE', 'ccol_' + j, JSON.stringify({visible: show}), JSON.stringify({noWarning: true}))
+    }
+}
+function songListen() {
+    ['is_playing', 'tempo', 'metronome'].forEach(function(p){ send(H, P, '/live/song/get/' + p); send(H, P, '/live/song/start_listen/' + p) })
+}
+function stale(kind, t, val) {
+    var l = localSet[kind + t]
+    return !!(l && Date.now() - l.at < 1000 && l.v !== !!val)
+}
+function soloHeard(j) {
+    if (soloed[j]) return true
+    for (var p = parent(j); p >= 0; p = parent(p)) if (soloed[p]) return true
+    for (var k = j + 1; k < ntracks; k++) {
+        var q = k, inside = false
+        for (var p2 = parent(q); p2 >= 0; p2 = parent(p2)) if (p2 === j) { inside = true; break }
+        if (!inside) { if (!grouped[k]) break; continue }
+        if (soloed[k]) return true
+    }
+    return false
+}
+function dim() {
+    var anySolo = false
+    for (var k in soloed) if (soloed[k]) anySolo = true
+    for (var j = 0; j < ntracks; j++) {
+        var mu = muted[j]
+        for (var pm = parent(j); pm >= 0 && !mu; pm = parent(pm)) if (muted[pm]) mu = true
+        var d = !!(mu || (anySolo && !soloHeard(j)))
+        if (d === !!dimmed[j]) continue
+        dimmed[j] = d
+        var op = d ? ' :host{opacity:0.3}' : ''
+        var base = {}
+        base['send_' + j + '_A_m'] = ''; base['send_' + j + '_B_m'] = ''; base['send_' + j + '_C_m'] = ''
+        base['vol_' + j + '_m'] = ''
+        for (var id in base) receive('/EDIT/MERGE', id, JSON.stringify({css: base[id] + op}), JSON.stringify({noWarning: true}))
+        update(j, true)
+        for (var sn = 0; sn < 3; sn++) if (fb['s' + j + '_' + sn] !== undefined) receive('/SET', 'send_' + j + '_' + 'ABC'[sn] + '_m', fb['s' + j + '_' + sn])
+        if (vols[j] !== undefined) receive('/live/track/set/volume', {type: 'i', value: j}, {type: 'f', value: vols[j]})
+    }
+}
+function cellKey(t, r) { return t + '_' + r }
+function renderCell(t, r) {
+    if (r < 0 || r >= ROWS) return
+    var s = r + coff, c = cells[cellKey(t, s)] || {}
+    var css = ':host{font-size:9px}'
+    var bg = c.has ? (c.color || '#555555') : '#111111'
+    var fg = c.has ? txtColor(bg) : '#888'
+    css += ' :host{background:' + bg + ' !important;color:' + fg + ' !important} :host *{background:transparent !important;color:' + fg + ' !important}'
+    var ic = null
+    if (playing[t] === s) { ic = sessionRec ? CICON.rec : CICON.play; css += ' :host{outline:3px solid ' + (sessionRec ? '#A8101B' : '#8FA82A') + ';outline-offset:-3px}' }
+    else if (fired[t] === s) { ic = CICON.fired; css += ' :host{outline:2px dashed #D69000;outline-offset:-2px}' }
+    if (ic) css += ' :host{position:relative} :host::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:url("' + ic + '") center/auto 45% no-repeat;filter:drop-shadow(0 0 3px #000);pointer-events:none}'
+    var label = c.has ? (c.name || '') : (s < nscenes ? '' : '')
+    var key = css + '|' + label
+    if (c._r === key + coff) return
+    c._r = key + coff; cells[cellKey(t, s)] = c
+    receive('/EDIT/MERGE', 'clip_' + t + '_' + r + '_m', JSON.stringify({css: css, label: label}), JSON.stringify({noWarning: true}))
+}
+function renderAll() { for (var t = 0; t < 16; t++) for (var r = 0; r < ROWS; r++) renderCell(t, r) }
+function txtColor(hex) {
+    var r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16)
+    return (0.299*r + 0.587*g + 0.114*b) > 140 ? '#000000' : '#ffffff'
+}
+function pollClips() {
+    for (var t = 0; t < ntracks; t++) (function(t){
+        setTimeout(function(){
+            ask('/live/track/get/clips/name', t)
+            ask('/live/track/get/clips/color', t)
+        }, t * 30)
+    })(t)
+}
+function refreshTrack(t) {
+    [250, 1200].forEach(function(d){ setTimeout(function(){ ask('/live/track/get/clips/name', t); ask('/live/track/get/clips/color', t) }, d) })
+}
+function refreshAll() { for (var t = 0; t < ntracks; t++) refreshTrack(t) }
+function armOnly(t) {
+    for (var k in armed) if (armed[k] && +k !== t) { send(H, P, '/live/track/set/arm', {type: 'i', value: +k}, {type: 'i', value: 0}); armed[k] = false }
+    send(H, P, '/live/track/set/arm', {type: 'i', value: t}, {type: 'i', value: 1}); armed[t] = true
+}
+function clipAction(t, s) {
+    var c = cells[cellKey(t, s)] || {}
+    var T = {type: 'i', value: t}, S = {type: 'i', value: s}
+    if (!c.has) {
+        if (sessionRec) send(H, P, '/live/song/set/session_record', {type: 'i', value: 0})
+        armOnly(t)
+        send(H, P, '/live/clip_slot/fire', T, S)
+        refreshTrack(t)
+    } else if (playing[t] === s && sessionRec) {
+        send(H, P, '/live/song/set/session_record', {type: 'i', value: 0})
+    } else if (playing[t] === s) {
+        armOnly(t)
+        send(H, P, '/live/song/set/session_record', {type: 'i', value: 1})
+    } else {
+        if (sessionRec && armed[t]) send(H, P, '/live/song/set/session_record', {type: 'i', value: 0})
+        send(H, P, '/live/clip_slot/fire', T, S)
+    }
+}
+function clipTap(t, r, down) {
+    var s = r + coff, k = cellKey(t, s), st = taps[k] || (taps[k] = {})
+    if (down) {
+        if (st.single) {
+            clearTimeout(st.single); st.single = null; st.dbl = true
+            send(H, P, '/live/clip_slot/delete_clip', {type: 'i', value: t}, {type: 'i', value: s})
+            refreshTrack(t)
+            return
+        }
+        st.long = false; st.dbl = false
+        st.lt = setTimeout(function(){ st.long = true; send(H, P, '/live/song/undo'); refreshAll() }, 500)
+        return
+    }
+    clearTimeout(st.lt)
+    if (st.long || st.dbl) return
+    st.single = setTimeout(function(){ st.single = null; clipAction(t, s) }, 300)
+}
+function askDevices(t) { if (t >= 0) ask('/live/track/get/num_devices', t) }
+function pollMacros() {
+    if (selected >= 0 && devCount[selected] > 0) send(H, P, '/live/device/get/parameters/value', {type: 'i', value: selected}, {type: 'i', value: 0})
+}
+function pollSends() {
+    pollMacros()
+    for (var i = 0; i < ntracks; i++) for (var j = 0; j < nreturns; j++) ask('/live/track/get/send', i, j)
+}
+
+module.exports = {
+    init: function() { songListen();
+        send(H, P, '/live/song/get/num_return_tracks'); send(H, P, '/live/song/get/num_tracks') },
+    unload: function() { if (poll) clearInterval(poll) },
+    oscOutFilter: function(data) {
+        if (data.address === '/live/song/undo' || data.address === '/live/song/redo') refreshAll()
+        if (data.address === '/live/song/get/num_tracks') {
+            for (var ck in cells) delete cells[ck]._r
+            dimmed = {}
+            setTimeout(function(){ renderAll(); dim() }, 300)
+        }
+        var st0 = {'/live/track/set/mute': muted, '/live/track/set/solo': soloed, '/live/track/set/arm': armed}[data.address]
+        if (st0 && st0[data.args[0].value] !== undefined && !!st0[data.args[0].value] === !!data.args[1].value) return
+        if (data.address === '/live/song/set/session_record' && !!data.args[0].value === sessionRec) return
+        if (data.address === '/live/song/set/metronome') { if (!!data.args[0].value === metro) return; metro = !!data.args[0].value }
+        if (data.address === '/live/track/set/volume') vols[data.args[0].value] = data.args[1].value
+        if (data.address === '/live/track/set/arm') armed[data.args[0].value] = !!data.args[1].value
+        if (data.address === '/live/track/set/mute' || data.address === '/live/track/set/solo') {
+            var t = data.args[0].value, on = !!data.args[1].value
+            if (data.address.slice(-4) === 'mute') muted[t] = on; else soloed[t] = on
+            localSet[data.address.slice(-4) + t] = {v: on, at: Date.now()}
+            dim()
+        }
+        if (data.address === '/phone/select') {
+            var i = data.args[0].value, old = selected
+            selected = i
+            for (var q = 1; q <= 12; q++) delete fb['m' + q]
+            if (old >= 0) update(old)
+            update(i)
+            send(H, P, '/live/view/set/selected_track', {type: 'i', value: i})
+            askDevices(i)
+            pollMacros()
+            return
+        }
+        if (data.address === '/live/track/set/send') {
+            var sk2 = 's' + data.args[0].value + '_' + data.args[1].value
+            if (Math.abs((fb[sk2] === undefined ? -1 : fb[sk2]) - data.args[2].value) < 1e-6) return
+            fb[sk2] = data.args[2].value
+        }
+        if (data.address === '/phone/macro') {
+            var mk = 'm' + data.args[0].value
+            if (Math.abs((fb[mk] === undefined ? -1 : fb[mk]) - data.args[1].value) < 1e-6) return
+            fb[mk] = data.args[1].value
+            macroTouch = Date.now()
+            if (selected >= 0) send(H, P, '/live/device/set/parameter/value', {type: 'i', value: selected}, {type: 'i', value: 0}, {type: 'i', value: data.args[0].value}, {type: 'f', value: data.args[1].value})
+            return
+        }
+        if (data.address === '/phone/trackstop') {
+            var ts = data.args[0].value
+            if (sessionRec && playing[ts] >= 0) send(H, P, '/live/song/set/session_record', {type: 'i', value: 0})
+            if (pendingOD && pendingOD.t === ts) pendingOD = null
+            send(H, P, '/live/track/stop_all_clips', {type: 'i', value: ts})
+            return
+        }
+        if (data.address === '/phone/clip') {
+            clipTap(data.args[0].value, data.args[1].value, data.args[2].value)
+            return
+        }
+        if (data.address === '/phone/scroll') {
+            coff = Math.max(0, Math.min(Math.max(0, nscenes - 4), coff + data.args[0].value * 4))
+            receive('/SET', 'cpos_m', 'Szenen ' + (coff + 1) + '–' + (coff + ROWS))
+            pollClips(); renderAll()
+            return
+        }
+        if (data.address === '/phone/tempoabs') {
+            if (Math.round(data.args[0].value) === Math.round(tempo)) return
+            tempoTouch = Date.now(); tempo = Math.round(data.args[0].value)
+            send(H, P, '/live/song/set/tempo', {type: 'f', value: tempo})
+            return
+        }
+        if (data.address === '/phone/tempo') {
+            tempo = Math.max(20, Math.min(999, Math.round(tempo) + data.args[0].value))
+            send(H, P, '/live/song/set/tempo', {type: 'f', value: tempo})
+            return
+        }
+        if (data.address === '/phone/fold') {
+            var i = data.args[0].value
+            if (foldable[i]) { folded[i] = !folded[i]; update(i); layout() }
+            return
+        }
+        return data
+    },
+    oscInFilter: function(data) {
+        var a = data.address, v = data.args.map(function(x){ return x.value })
+        if (/error/.test(a)) console.log('[from Ableton] ' + a + ' ' + JSON.stringify(v).slice(0, 300))
+        switch (a) {
+            case '/live/song/get/num_tracks':
+                if (watching) { watching = false; if (v[0] === ntracks) return; fullRefresh(); return }
+                ntracks = Math.min(v[0], 16)
+                songListen()
+                for (var i = 0; i < ntracks; i++) {
+                    ask('/live/track/get/is_foldable', i); ask('/live/track/get/is_grouped', i);
+                    ['name','color','volume','mute','solo','arm'].forEach(function(p){
+                        ask('/live/track/get/' + p, i)
+                        ask('/live/track/start_listen/' + p, i)
+                    })
+                }
+                send(H, P, '/live/view/get/selected_track'); send(H, P, '/live/view/start_listen/selected_track')
+                for (var k = ntracks; k < 16; k++) update(k)
+                pollSends()
+                if (poll) clearInterval(poll)
+                poll = setInterval(function(){ pollSends(); if (pollN++ % 3 === 0) pollClips(); if (watchN++ % 3 === 1) watch() }, 1000)
+                send(H, P, '/live/song/get/num_scenes'); send(H, P, '/live/song/start_listen/session_record'); send(H, P, '/live/song/get/session_record')
+                for (var q = 0; q < ntracks; q++) ['playing_slot_index','fired_slot_index'].forEach(function(p){ ask('/live/track/get/' + p, q); ask('/live/track/start_listen/' + p, q) })
+                return
+            case '/live/track/get/name':
+                if (names[v[0]] !== undefined && names[v[0]] !== v[1]) { names[v[0]] = v[1]; fullRefresh(); return }
+                if (names[v[0]] === v[1] && watchQuiet) return
+                names[v[0]] = v[1]; update(v[0]); return
+            case '/live/track/get/color':
+                colors[v[0]] = '#' + ('000000' + Number(v[1]).toString(16)).slice(-6); update(v[0]); return
+            case '/live/track/get/volume': vols[v[0]] = v[1]
+                receive('/live/track/set/volume', {type: 'i', value: v[0]}, {type: 'f', value: v[1]}); return
+            case '/live/track/get/mute': if (stale('mute', v[0], v[1])) return; muted[v[0]] = !!v[1]; dim(); receive('/SET', 'mute_' + v[0] + '_m', v[1] ? 1 : 0); return
+            case '/live/track/get/solo': if (stale('solo', v[0], v[1])) return; soloed[v[0]] = !!v[1]; dim(); receive('/SET', 'solo_' + v[0] + '_m', v[1] ? 1 : 0); return
+            case '/live/track/get/arm': armed[v[0]] = !!v[1]
+                receive('/SET', a.split('/').pop() + '_' + v[0] + '_m', v[1] ? 1 : 0); return
+            case '/live/track/get/send':
+                var sk = 's' + v[0] + '_' + v[1]; if (fb[sk] === v[2]) return; fb[sk] = v[2]; receive('/SET', 'send_' + v[0] + '_' + 'ABC'[v[1]] + '_m', v[2]); return
+            case '/live/track/get/is_foldable': foldable[v[0]] = !!v[1]; update(v[0]); layout(); return
+            case '/live/track/get/is_grouped': grouped[v[0]] = !!v[1]; layout(); return
+            case '/live/view/get/selected_track':
+                var old = selected; selected = v[0]; askDevices(selected)
+                if (old !== selected) for (var q2 = 1; q2 <= 12; q2++) delete fb['m' + q2]
+                if (old >= 0) update(old)
+                if (selected < 16) update(selected)
+                pollMacros()
+                return
+            case '/live/device/get/parameters/value':
+                if (v[0] !== selected || Date.now() - macroTouch < 1000) return
+                for (var n = 1; n <= 12; n++) if (v[2 + n] !== undefined && fb['m' + n] !== v[2 + n]) { fb['m' + n] = v[2 + n]; receive('/SET', 'macro_' + n + '_m', v[2 + n]) }
+                return
+            case '/live/song/get/num_return_tracks': nreturns = Math.min(v[0], 3); return
+            case '/live/song/get/is_playing':
+                var pcss = JSON.stringify({css: v[0] ? PLAYCSS_ON + ' :host{background-color:rgba(143,168,42,0.45) !important}' : PLAYCSS + ' :host{background-color:rgba(143,168,42,0.25) !important}'})
+                receive('/EDIT/MERGE', 'play_m', pcss, JSON.stringify({noWarning: true}))
+                receive('/EDIT/MERGE', 'cplay_m', pcss, JSON.stringify({noWarning: true}))
+                return
+            case '/live/song/get/tempo':
+                tempo = v[0]; receive('/SET', 'tempo_m', Math.round(tempo) + ' BPM'); if (Date.now() - tempoTouch > 1000) receive('/SET', 'tempodrag_m', Math.round(tempo)); return
+            case '/live/song/get/num_scenes': nscenes = v[0]; pollClips(); return
+            case '/live/song/get/session_record':
+                sessionRec = !!v[0]; receive('/SET', 'csrec_m', v[0] ? 1 : 0)
+                for (var t2 in playing) if (playing[t2] >= 0) renderCell(+t2, playing[t2] - coff)
+                return
+            case '/live/track/get/playing_slot_index':
+                var po = playing[v[0]]; playing[v[0]] = v[1]
+                if (pendingOD && pendingOD.t === v[0]) {
+                    if (v[1] === pendingOD.s && Date.now() < pendingOD.until) send(H, P, '/live/song/set/session_record', {type: 'i', value: 1})
+                    if (v[1] === pendingOD.s || Date.now() >= pendingOD.until) pendingOD = null
+                }
+                if (po >= 0) renderCell(v[0], po - coff)
+                if (v[1] >= 0) renderCell(v[0], v[1] - coff)
+                return
+            case '/live/track/get/fired_slot_index':
+                var fo = fired[v[0]]; fired[v[0]] = v[1]
+                if (fo >= 0) renderCell(v[0], fo - coff)
+                if (v[1] >= 0) renderCell(v[0], v[1] - coff)
+                return
+            case '/live/track/get/clips/name':
+                for (var a1 = 1; a1 < v.length; a1++) {
+                    var nm = v[a1], k1 = cellKey(v[0], a1 - 1), o1 = cells[k1] || (cells[k1] = {})
+                    var has = !(nm === null || nm === undefined || nm === 'None')
+                    if (o1.has !== has || o1.name !== nm) { o1.has = has; o1.name = has ? nm : ''; renderCell(v[0], a1 - 1 - coff) }
+                }
+                return
+            case '/live/track/get/clips/color':
+                for (var a2 = 1; a2 < v.length; a2++) {
+                    var k2 = cellKey(v[0], a2 - 1), o2 = cells[k2] || (cells[k2] = {})
+                    var col = (v[a2] === null || v[a2] === undefined || v[a2] === 'None') ? null : '#' + ('000000' + Number(v[a2]).toString(16)).slice(-6)
+                    if (col && o2.color !== col) { o2.color = col; renderCell(v[0], a2 - 1 - coff) }
+                }
+                return
+            case '/live/song/get/metronome':
+                metro = !!v[0]; receive('/SET', 'click_m', v[0] ? 1 : 0); receive('/SET', 'cclick', v[0] ? 1 : 0); return
+            case '/live/clip_slot/get/has_clip':
+                var ck = cellKey(v[0], v[1]), cc = cells[ck] || (cells[ck] = {})
+                var was = cc.has; cc.has = !!v[2]
+                if (cc.has && (!was || pollN % 8 === 1)) {
+                    send(H, P, '/live/clip/get/color', {type: 'i', value: v[0]}, {type: 'i', value: v[1]})
+                    send(H, P, '/live/clip/get/name', {type: 'i', value: v[0]}, {type: 'i', value: v[1]})
+                }
+                renderCell(v[0], v[1] - coff)
+                return
+            case '/live/clip/get/color':
+                var c1 = cells[cellKey(v[0], v[1])] || (cells[cellKey(v[0], v[1])] = {})
+                c1.color = '#' + ('000000' + Number(v[2]).toString(16)).slice(-6); renderCell(v[0], v[1] - coff); return
+            case '/live/clip/get/name':
+                var c2 = cells[cellKey(v[0], v[1])] || (cells[cellKey(v[0], v[1])] = {})
+                c2.name = v[2]; renderCell(v[0], v[1] - coff); return
+            case '/live/track/get/num_devices': devCount[v[0]] = v[1]; if (v[0] === selected) pollMacros(); return
+            case '/live/error': console.log('[AbletonOSC error] ' + v.join(' ')); return data
+        }
+        return data
+    }
+}

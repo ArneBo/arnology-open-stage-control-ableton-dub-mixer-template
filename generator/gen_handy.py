@@ -1,0 +1,100 @@
+# Arnology Dub Mixer – touch controller for Ableton Live (iPad & iPhone)
+# Copyright (C) 2026 Arne Bollinger / Arnology (https://arnology.me)
+# Licensed under the GNU GPL v3 with an additional attribution term
+# (GPLv3 section 7b). See LICENSE and NOTICE.
+
+import urllib.parse
+from cliptab import cliptab
+from fftab import fftab
+import json
+T="127.0.0.1:11000"
+def w(type,id,**k):
+    d={"type":type,"id":id}; d.update(k)
+    if type in ("panel","tab"): d.setdefault("colorStroke","#8FA82A"); d["css"]=d.get("css","")+" :host{border-color:#8FA82A !important}"
+    if type=="button" and not id.startswith(("name_","sel_","clip_","chead_")):
+        if id.startswith(("solo_","play")): d["css"]=d.get("css","")+" :host{background-color:rgba(143,168,42,0.25) !important}"
+        elif d.get("colorWidget","#D69000")=="#D69000": d["css"]=d.get("css","")+" :host{background-color:#000000 !important}"
+    return d
+def faderstrip(i,x):
+    return w("panel",f"fstrip_{i}{x}",layout="vertical",expand=True,padding=3,widgets=[
+      w("text",f"name_{i}{x}",value=f"Spur {i+1}",height=24),
+      w("panel",f"ms_{i}{x}",layout="horizontal",height=36,widgets=[
+        w("button",f"mute_{i}{x}",label="M",mode="toggle",on=1,off=0,expand=True,colorWidget="#e0a030",bypass=True,onValue="send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:%d}, {type:'i', value: value ? 1 : 0})" % i),
+        w("button",f"solo_{i}{x}",label="S",mode="toggle",on=1,off=0,expand=True,colorWidget="#D69000",bypass=True,onValue="send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:%d}, {type:'i', value: value ? 1 : 0})" % i)]),
+      w("fader",f"vol_{i}{x}",label=False,address="/live/track/set/volume",preArgs=[i],target=[T],value=0.85,default=0.85,doubleTap=True,expand=True)])
+def sendstrip(i,x):
+    return w("panel",f"sstrip_{i}{x}",layout="vertical",expand=True,padding=3,widgets=[w("text",f"sname_{i}{x}",value=f"Spur {i+1}",height=24)]+[
+      w("knob",f"send_{i}_{l}{x}",label=f"Send {l}",expand=True,bypass=True,onValue="send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:%d}, {type:'i', value:%d}, {type:'f', value: value})" % (i,n)) for n,l in enumerate("ABC")])
+def strip(i,x,kh=70):
+    s=[w("text",f"name_{i}{x}",value=f"Spur {i+1}",height=26)]
+    for n,l in enumerate("ABC"):
+        s.append(w("knob",f"send_{i}_{l}{x}",label=f"Send {l}",bypass=True,onValue="send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:%d}, {type:'i', value:%d}, {type:'f', value: value})" % (i,n),height=kh))
+    s.append(w("button",f"mute_{i}{x}",label="M",mode="toggle",on=1,off=0,bypass=True,onValue="send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:%d}, {type:'i', value: value ? 1 : 0})" % i,height=36,colorWidget="#e0a030"))
+    s.append(w("button",f"solo_{i}{x}",label="S",mode="toggle",on=1,off=0,bypass=True,onValue="send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:%d}, {type:'i', value: value ? 1 : 0})" % i,height=36,colorWidget="#D69000"))
+    s.append(w("fader",f"vol_{i}{x}",label=False,address="/live/track/set/volume",preArgs=[i],target=[T],value=0.85,default=0.85,doubleTap=True,expand=True))
+    return w("panel",f"strip_{i}{x}",layout="vertical",expand=True,widgets=s,padding=3)
+def select(x,**k):
+    return w("switch",f"track_select{x}",values={f"{i+1}":i for i in range(16)},value=0,address="/live/view/set/selected_track",target=[T],**k)
+def transport(x,**k):
+    return w("panel",f"transport{x}",layout="vertical",widgets=[
+      w("panel",f"tbtns{x}",layout="horizontal",height=60,widgets=[
+        w("button",f"play{x}",label=False,css=icon("play-fill"),mode="tap",on=1,bypass=True,onValue="if (value) send('127.0.0.1:11000', '/live/song/start_playing')",expand=True),
+        w("button",f"stop{x}",label=False,css=icon("stop-fill"),mode="tap",on=1,bypass=True,onValue="if (value) send('127.0.0.1:11000', '/live/song/stop_playing')",expand=True),
+        w("button",f"rec{x}",label=False,css=icon("record-fill","#A8101B"),mode="toggle",on=1,off=0,bypass=True,onValue="send('127.0.0.1:11000', '/live/song/set/record_mode', {type:'i', value: value ? 1 : 0})",expand=True,colorWidget="#A8101B"),
+        w("button",f"loop{x}",label=False,css=icon("repeat"),mode="toggle",on=1,off=0,bypass=True,onValue="send('127.0.0.1:11000', '/live/song/set/loop', {type:'i', value: value ? 1 : 0})",expand=True)]),
+      w("panel",f"tempo_row{x}",layout="horizontal",height=50,widgets=[
+        w("text",f"tempo{x}",value="--- BPM",expand=True,css=":host{font-size:15px;font-weight:bold}"),
+        w("knob",f"tempodrag{x}",mode="vertical",range={"min":40,"max":240},step=1,value=120,sensitivity=0.3,width=50,label=False,colorWidget="#D69000",bypass=True,
+          onValue="send('127.0.0.1:11000', '/phone/tempoabs', {type:'f', value: value})"),
+        w("button",f"tap{x}",label="TAP",mode="tap",on=1,expand=True,bypass=True,onValue="if (value) send('127.0.0.1:11000', '/live/song/tap_tempo')")]),
+      w("button",f"click{x}",label=False,css=icon("music-note-beamed"),mode="toggle",on=1,off=0,height=50,bypass=True,onValue="send('127.0.0.1:11000', '/live/song/set/metronome', {type:'i', value: value ? 1 : 0})"),
+      w("encoder",f"jog{x}",label="Jog",back=-0.25,forth=0.25,ticks=64,sensitivity=1,address="/live/song/jump_by",target=[T],expand=True)],**k)
+def pads(x,cols,**k):
+    return w("panel",f"pads{x}",layout="grid",gridTemplate=cols,widgets=[
+      w("button",f"pad_{n}{x}",label=f"Pad {n+1}",mode="push",on=127,off=0,address="/note",preArgs=[1,36+n],target=["midi:ableton"]) for n in range(8)],**k)
+def macros(x,cols,**k):
+    return w("panel",f"macros{x}",layout="grid",gridTemplate=cols,widgets=[
+      w("knob",f"macro_{n}{x}",label=f"Makro {n}",range={"min":0,"max":127},bypass=True,onValue="send('127.0.0.1:11000', '/phone/macro', {type:'i', value:%d}, {type:'f', value: value})" % n) for n in range(1,13)],**k)
+
+X="_m"
+def icon(name,col="#ffffff"):
+    svg=open("icons/%s.svg"%name).read().replace("currentColor",col).replace('width="16" height="16"','')
+    uri="data:image/svg+xml,"+urllib.parse.quote(svg)
+    return ':host{position:relative} :host::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:url("%s") center/auto 45%% no-repeat;pointer-events:none}' % uri
+COL={"A":"#8FA82A","B":"#D69000","C":"#A8101B"}
+def hexcol(i): return "#{'#' + ('000000' + Number(@{col_%d}).toString(16)).slice(-6)}" % i
+def btn(p,i,lab,col):
+    return w("button",f"{p}_{i}{X}",label=lab,mode="toggle",on=1,off=0,expand=True,colorWidget=col,bypass=True,
+      onValue="send('127.0.0.1:11000', '/live/track/set/%s', {type:'i', value:%d}, {type:'i', value: value ? 1 : 0})" % (p,i))
+def dubstrip(i,SENDS="AB",KH=48,ARM=False):
+    ks=[w("knob",f"send_{i}_{l}{X}",label=False,height=46,colorWidget=COL[l],bypass=True,
+          onValue="send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:%d}, {type:'i', value:%d}, {type:'f', value: value})" % (i,n)) for n,l in enumerate(SENDS)]
+    return w("panel",f"dstrip_{i}",layout="vertical",expand=True,padding=1,widgets=[
+      w("button",f"name_{i}{X}",label=f"{i+1}",mode="tap",on=1,height=22,colorBg="#444444",colorText="#ffffff",css="font-size:9px;font-weight:bold;",bypass=True,
+        onValue="if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:%d}); locals.t = 0 } else { locals.t = t }" % (i,i))]+ks+[
+      w("fader",f"vol_{i}{X}",label=False,design="compact",range={"min":0,"max":0.85},address="/live/track/set/volume",preArgs=[i],target=[T],value=0.85,default=0.85,doubleTap=True,expand=True,colorWidget="#ffffff",colorFill="#ffffff"),
+      w("panel",f"ms_{i}{X}",layout="horizontal",height=30,padding=0,widgets=[btn("mute",i,"M","#D69000"),btn("solo",i,"S","#8FA82A")])]+([w("panel",f"arm_row_{i}{X}",layout="horizontal",height=30,padding=0,widgets=[btn("arm",i,"●","#A8101B")])] if ARM else []))
+LOOP="""var n=Math.min(value,16);
+for (var i=0;i<n;i++){
+  send('127.0.0.1:11000','/live/track/get/name',{type:'i',value:i});
+  send('127.0.0.1:11000','/live/track/get/color',{type:'i',value:i});
+  send('127.0.0.1:11000','/live/track/start_listen/name',{type:'i',value:i});
+  send('127.0.0.1:11000','/live/track/start_listen/color',{type:'i',value:i});
+}"""
+INIT="{send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0.1:11000','/live/song/get/num_tracks')}"
+
+open('../build/playcss.json','w').write(json.dumps([icon('play-fill'),icon('play-fill','#8FA82A')]))
+tabs=[
+  w("tab","tab_mix",label="Mixer",layout="horizontal",padding=1,widgets=[dubstrip(i) for i in range(16)]),
+  w("tab","tab_tp",label="Transport/Pads",layout="horizontal",widgets=[w("panel","tpl",layout="vertical",expand=True,widgets=[transport(X,expand=True),w("button","refresh",label="Namen/Farben neu laden",mode="tap",on=1,height=50,bypass=True,onValue="if (value) "+INIT)]),pads(X,4,expand=True)]),
+  w("tab","tab_mac",label="Makros",layout="vertical",widgets=[w("panel","selrow",layout="horizontal",height=50,widgets=[
+      w("button",f"sel_{i}{X}",label=f"{i+1}",mode="tap",on=1,expand=True,colorBg="#444444",colorText="#ffffff",css="font-size:9px;font-weight:bold;",bypass=True,
+        onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)]),macros(X,6,expand=True)])]
+tabs.insert(1,cliptab(w,X,6,icon))
+tabs.append(fftab(w))
+root=w("root","root",widgets=[],tabs=tabs,colorBg="#000000",colorText="#ffffff",colorWidget="#D69000",colorStroke="#8FA82A",onCreate=INIT,bypass=True)
+json.dump({"createdWith":"Open Stage Control","version":"1.26.0","type":"session","content":root},open("../sessions/ableton-handy.json","w"),ensure_ascii=False,indent=1)
+ids=[]
+def walk(n):
+    ids.append(n["id"]); [walk(c) for c in n.get("widgets",[])+n.get("tabs",[])]
+walk(root); print(len(ids),len(set(ids)))

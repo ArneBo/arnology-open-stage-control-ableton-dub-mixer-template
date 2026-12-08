@@ -1,0 +1,30 @@
+Arnology Dub Mixer
+Copyright (C) 2026 Arne Bollinger / Arnology – https://arnology.me
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License version 3 as published
+by the Free Software Foundation (see LICENSE).
+
+ADDITIONAL TERM (GNU GPL v3, section 7(b)) – preservation of author
+attribution:
+
+Any copy, fork or modified version of this work, and any product or
+distribution that includes it, must keep the following attribution in
+its README (or equivalent documentation) and, where the work has a user
+interface, in a reasonable place inside that interface (for example an
+"about" or "credits" label):
+
+    Original by Arne Bollinger / Arnology (arnology.me)
+
+Modified versions must also state clearly that they have been changed.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Third-party components:
+- Bootstrap Icons (generator/icons), MIT License, (c) The Bootstrap
+  Authors – see generator/icons/LICENSE-bootstrap-icons
+- Requires, but does not include: Open Stage Control (GPLv3,
+  https://openstagecontrol.ammd.net) and AbletonOSC (MIT,
+  https://github.com/ideoforms/AbletonOSC)
