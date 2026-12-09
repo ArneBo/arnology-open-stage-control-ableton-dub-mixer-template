@@ -89,7 +89,8 @@ INIT="{send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0
 open('../build/playcss.json','w').write(json.dumps([icon('play-fill'),icon('play-fill','#8FA82A')]))
 selrow=w("panel","selrow",layout="horizontal",height=44,widgets=[
       w("button",f"sel_{i}{X}",label=f"{i+1}",mode="tap",on=1,expand=True,colorBg="#444444",colorText="#ffffff",css="font-size:10px;font-weight:bold;",bypass=True,
-        onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)])
+        onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)]+[w("button",f"selret_{k}_m",label="Ret "+"ABC"[k],mode="tap",on=1,expand=True,colorBg="#222222",colorText="#ffffff",css=":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000}",bypass=True,
+        onValue="if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:%d})" % k) for k in range(3)])
 left=w("panel","tpl",layout="vertical",width=280,widgets=[transport(X,expand=True),w("button","refresh",label="Namen/Farben neu laden",mode="tap",on=1,height=40,bypass=True,onValue="if (value) "+INIT)])
 bottom=w("panel","bottom",layout="horizontal",height=300,widgets=[left,pads(X,4,width=320),w("panel","macpanel",layout="vertical",expand=True,widgets=[selrow,macros(X,6,expand=True)])])
 mixtab=w("tab","tab_mixer",label="Mixer",layout="vertical",widgets=[w("panel","mixer",layout="horizontal",expand=True,padding=1,widgets=[dubstrip(i,"ABC",60,True) for i in range(16)]),bottom])

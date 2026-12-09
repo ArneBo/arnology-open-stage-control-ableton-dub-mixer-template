@@ -4901,6 +4901,45 @@
         "css": "font-size:9px;font-weight:bold;",
         "bypass": true,
         "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:15})"
+       },
+       {
+        "type": "button",
+        "id": "selret_0_m",
+        "label": "Ret A",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#222222",
+        "colorText": "#ffffff",
+        "css": ":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000} :host{background-color:#000000 !important}",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:0})"
+       },
+       {
+        "type": "button",
+        "id": "selret_1_m",
+        "label": "Ret B",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#222222",
+        "colorText": "#ffffff",
+        "css": ":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000} :host{background-color:#000000 !important}",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:1})"
+       },
+       {
+        "type": "button",
+        "id": "selret_2_m",
+        "label": "Ret C",
+        "mode": "tap",
+        "on": 1,
+        "expand": true,
+        "colorBg": "#222222",
+        "colorText": "#ffffff",
+        "css": ":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000} :host{background-color:#000000 !important}",
+        "bypass": true,
+        "onValue": "if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:2})"
        }
       ],
       "colorStroke": "#8FA82A",

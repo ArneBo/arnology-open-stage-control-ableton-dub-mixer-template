@@ -91,7 +91,8 @@ tabs=[
   w("tab","tab_tp",label="Transport/Pads",layout="horizontal",widgets=[w("panel","tpl",layout="vertical",expand=True,widgets=[transport(X,expand=True),w("button","refresh",label="Namen/Farben neu laden",mode="tap",on=1,height=50,bypass=True,onValue="if (value) "+INIT)]),pads(X,4,expand=True)]),
   w("tab","tab_mac",label="Makros",layout="vertical",widgets=[w("panel","selrow",layout="horizontal",height=50,widgets=[
       w("button",f"sel_{i}{X}",label=f"{i+1}",mode="tap",on=1,expand=True,colorBg="#444444",colorText="#ffffff",css="font-size:9px;font-weight:bold;",bypass=True,
-        onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)]),macros(X,6,expand=True)])]
+        onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)]+[w("button",f"selret_{k}_m",label="Ret "+"ABC"[k],mode="tap",on=1,expand=True,colorBg="#222222",colorText="#ffffff",css=":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000}",bypass=True,
+        onValue="if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:%d})" % k) for k in range(3)]),macros(X,6,expand=True)])]
 tabs.insert(1,cliptab(w,X,6,icon))
 tabs.append(fftab(w))
 root=w("root","root",widgets=[],tabs=tabs,colorBg="#000000",colorText="#ffffff",colorWidget="#D69000",colorStroke="#8FA82A",onCreate=INIT,bypass=True)

@@ -34,7 +34,7 @@ function fullRefresh() {
 function watch() {
     watchQuiet = true; setTimeout(function(){ watchQuiet = false }, 1500)
     watching = true; send(H, P, '/live/song/get/num_tracks')
-    for (var i = 0; i < ntracks; i++) ask('/live/track/get/name', i)
+    for (var i = 0; i < ntracks; i++) { ask('/live/track/get/name', i); if (foldable[i]) ask('/live/track/get/fold_state', i) }   // AbletonOSC can't listen to fold_state
 }
 function fbKey(addr, args) { return addr + ' ' + args.map(function(a){ return a.value }).slice(0, -1).join(' ') }
 var muted = {}, soloed = {}, dimmed = {}, armed = {}, vols = {}
@@ -102,6 +102,10 @@ function hidden(j) {
 function setFold(t, f) {
     folded[t] = f; update(t); layout()
     send(H, P, '/live/track/set/fold_state', {type: 'i', value: t}, {type: 'i', value: f ? 1 : 0})
+}
+function renderRetSel() {
+    for (var k = 0; k < 3; k++) editM('selret_' + k + '_m', JSON.stringify({css: ':host{font-size:10px;font-weight:bold;border-left:2px solid #D69000}' +
+        (k >= nreturns ? ' :host{opacity:0.25}' : selected === rawTracks + k ? ' :host{outline:3px solid #ffffff;outline-offset:-3px;background:#D69000 !important;color:#000 !important}' : '')}), JSON.stringify({noWarning: true}))
 }
 function layout() {
     var vis = []
@@ -325,6 +329,12 @@ module.exports = {
             }
             if (data.address === '/phone/name') return
         }
+        // Ret A/B/C on the macros page: return tracks come after the normal tracks (needs the AbletonOSC patch)
+        if (data.address === '/phone/selret') {
+            var rk = data.args[0].value
+            if (rk >= nreturns || rawTracks < 0) return
+            data.address = '/phone/select'; data.args[0].value = rawTracks + rk; data.track = true
+        }
         if (data.address === '/phone/select') {
             var i = data.track ? data.args[0].value : M(data.args[0].value), old = selected
             if (i < 0) return
@@ -333,6 +343,7 @@ module.exports = {
             if (old >= 0) update(old)
             update(i)
             send(H, P, '/live/view/set/selected_track', {type: 'i', value: i})
+            renderRetSel()
             askDevices(i)
             pollMacros()
             return
@@ -451,10 +462,10 @@ module.exports = {
             case '/live/track/get/arm': armed[v[0]] = !!v[1]; if (playing[v[0]] >= 0) renderCell(v[0], playing[v[0]] - coff)
                 fbSet(a.split('/').pop(), v[0], v[1]); return
             case '/live/track/get/send':
-                if (v[1] + 1 > nreturns) { nreturns = Math.min(v[1] + 1, 3); pollSends() }   // a reply proves this return exists
+                if (v[1] + 1 > nreturns) { nreturns = Math.min(v[1] + 1, 3); pollSends(); renderRetSel() }   // a reply proves this return exists
                 var sk = 's' + v[0] + '_' + v[1]; if (fb[sk] === v[2]) return; fb[sk] = v[2]; if (mixOf[v[0]] !== undefined) receive('/SET', 'send_' + mixOf[v[0]] + '_' + 'ABC'[v[1]] + '_m', v[2]); return
             case '/live/track/get/is_foldable': foldable[v[0]] = !!v[1]; update(v[0]); layout()
-                if (v[1]) { ask('/live/track/get/fold_state', v[0]); ask('/live/track/start_listen/fold_state', v[0]) }
+                if (v[1]) ask('/live/track/get/fold_state', v[0])
                 return
             case '/live/track/get/fold_state':   // group folded/unfolded in Ableton
                 if (!!v[1] === !!folded[v[0]]) return
@@ -464,7 +475,7 @@ module.exports = {
                 var old = selected; selected = v[0]; askDevices(selected)
                 if (old !== selected) for (var q2 = 1; q2 <= 12; q2++) delete fb['m' + q2]
                 if (old >= 0) update(old)
-                update(selected)
+                update(selected); renderRetSel()
                 pollMacros()
                 return
             case '/live/device/get/parameters/value':
