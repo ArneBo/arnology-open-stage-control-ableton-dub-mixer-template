@@ -8,25 +8,41 @@ Made by **Arne Bollinger / [Arnology](https://arnology.me)**, producer, DJ and t
 
 ## Features
 
-- **Mixer**: 16 channels with track names and colors from Live, sends A/B/C upfront, volume, mute / solo / arm, group folding on the device, dimming of muted channels, two-way feedback
-- **Clips**: launch, record and overdub per track by tapping; double tap to delete, long press to undo
+- **Mixer**: 16 strips with track names and colors from Live, sends A/B/C upfront, volume, mute / solo / arm, dimming of muted and non-soloed channels, two-way feedback
+- **Groups**: double tap a group name to fold it, synced with Live; the following tracks move up to fill the screen (works for sets with up to 64 tracks)
+- **Level meters**: optional meters on the mixer faders (switch "Meter"; turn off on older iPads)
+- **Clips**: launch, record and overdub per track by tapping; double tap to delete, long press to undo; recording clips turn red
+- **Scenes**: launch/stop scenes, record a whole scene into all armed tracks (Session Record), stop all
 - **Transport**: play, stop, record, loop, metronome, jog wheel, tempo and tap tempo
-- **Pads & macros**: 8 MIDI pads and 12 macro knobs for the selected track's first rack
-- **Audio interface**: output faders for RME TotalMix (Fireface UC)
-- Two layouts: **iPad** and **phone (landscape)**
+- **Pads & macros**: 8 MIDI pads and 12 macro knobs for the first rack of the selected track, or of **return track A/B/C** (e.g. your dub delay)
+- **Audio interface (RME TotalMix FX)**: output faders that start from TotalMix's real positions (no volume jumps), mute, level meters
+- Two layouts: **iPad** and **phone (landscape)**, usable at the same time
 
 ## Quick start
 
-1. Install [AbletonOSC](https://github.com/ideoforms/AbletonOSC). Rename the folder to `AbletonOSC` and put it in `~/Music/Ableton/User Library/Remote Scripts/`. Restart Live and select **AbletonOSC** as a control surface (Input/Output: None).
-2. Start [Open Stage Control](https://openstagecontrol.ammd.net/download/) with:
+1. **AbletonOSC**: install [AbletonOSC](https://github.com/ideoforms/AbletonOSC). Rename the folder to `AbletonOSC` and put it in `~/Music/Ableton/User Library/Remote Scripts/`. Restart Live and select **AbletonOSC** as a control surface (Input/Output: None).
+2. **Open Stage Control**: start [Open Stage Control](https://openstagecontrol.ammd.net/download/) with
    - `send` = `127.0.0.1:11000`
    - `osc-port` = `11001`
-   - `midi` = `ableton:virtual totalmix:virtual`
+   - `midi` = `ableton:virtual` (for the pads)
    - `custom-module` = `module/ableton-feedback.js`
    - `load` = `sessions/ableton-ipad.json` or `sessions/ableton-handy.json`
-3. On your iPad or phone, open `http://<your-computer-ip>:8080` and add it to the home screen.
+3. **Device**: on your iPad or phone, open `http://<your-computer-ip>:8080` and add it to the home screen.
 
-Questions or setup help: [arnology.me](https://arnology.me)
+### Optional: return tracks on the macros page
+
+Stock AbletonOSC only reaches normal tracks. To control the rack on return A/B/C (e.g. a delay rack with mapped macros), apply the small patch in [`abletonosc-patch/`](abletonosc-patch/) to your AbletonOSC folder and **restart Live completely**:
+
+```bash
+cd ~/Music/Ableton/User\ Library/Remote\ Scripts/AbletonOSC
+patch -p1 < /path/to/repo/abletonosc-patch/abletonosc-arnology.patch
+```
+
+The patch also sets AbletonOSC's log level to `error` (by default it logs every message, which makes its log file grow to hundreds of MB).
+
+### Optional: RME TotalMix FX (Fireface tab)
+
+In TotalMix FX → Options → Settings → **OSC**: enable a remote slot ("In Use"), **Port incoming `7001`**, **Port outgoing `11001`**, IP `127.0.0.1`, **Send Level Data** on, **Peak Hold** off. The tab is set up for a Fireface UC (Main 1/2, Phones 7/8, Out 3/4, Out 5/6); other interfaces need the channel order `TMN` in the module adjusted.
 
 ## Need help setting it up?
 
@@ -37,4 +53,4 @@ I set up touch controllers, Ableton rigs and DJ setups, and I teach production a
 GPLv3 with an additional attribution term: forks and copies must keep
 **"Original by Arne Bollinger / Arnology (arnology.me)"** in their README and UI. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-Icons: [Bootstrap Icons](https://icons.getbootstrap.com) (MIT).
+Icons: [Bootstrap Icons](https://icons.getbootstrap.com) (MIT). The AbletonOSC patch modifies [AbletonOSC](https://github.com/ideoforms/AbletonOSC) (MIT, © Daniel John Jones and contributors).

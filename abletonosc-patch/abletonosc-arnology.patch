@@ -1,0 +1,72 @@
+--- a/abletonosc/track.py
++++ b/abletonosc/track.py
+@@ -18,7 +18,8 @@
+                     track_indices = [int(params[0])]
+ 
+                 for track_index in track_indices:
+-                    track = self.song.tracks[track_index]
++                    # Arnology patch: indices after the last normal track address the return tracks
++                    track = (list(self.song.tracks) + list(self.song.return_tracks))[track_index]
+                     if include_track_id:
+                         rv = func(track, *args, tuple([track_index] + params[1:]))
+                     else:
+--- a/abletonosc/device.py
++++ b/abletonosc/device.py
+@@ -10,7 +10,8 @@
+         def create_device_callback(func, *args, include_ids: bool = False):
+             def device_callback(params: Tuple[Any]):
+                 track_index, device_index = int(params[0]), int(params[1])
+-                device = self.song.tracks[track_index].devices[device_index]
++                # Arnology patch: indices after the last normal track address the return tracks
++                device = (list(self.song.tracks) + list(self.song.return_tracks))[track_index].devices[device_index]
+                 if (include_ids):
+                     rv = func(device, *args, params[0:])
+                 else:
+--- a/abletonosc/view.py
++++ b/abletonosc/view.py
+@@ -8,11 +8,16 @@
+         self.class_identifier = "view"
+ 
+     def init_api(self):
++        # Arnology patch: return tracks count as tracks after the last normal track
++        # (selecting the master track still gives an error, as before)
++        def all_tracks():
++            return list(self.song.tracks) + list(self.song.return_tracks)
++
+         def get_selected_scene(params: Optional[Tuple] = ()):
+             return (list(self.song.scenes).index(self.song.view.selected_scene),)
+ 
+         def get_selected_track(params: Optional[Tuple] = ()):
+-            return (list(self.song.tracks).index(self.song.view.selected_track),)
++            return (all_tracks().index(self.song.view.selected_track),)
+ 
+         def get_selected_clip(params: Optional[Tuple] = ()):
+             return (get_selected_track()[0], get_selected_scene()[0])
+@@ -24,14 +29,14 @@
+             self.song.view.selected_scene = self.song.scenes[params[0]]
+ 
+         def set_selected_track(params: Optional[Tuple] = ()):
+-            self.song.view.selected_track = self.song.tracks[params[0]]
++            self.song.view.selected_track = all_tracks()[params[0]]
+ 
+         def set_selected_clip(params: Optional[Tuple] = ()):
+             set_selected_track((params[0],))
+             set_selected_scene((params[1],))
+ 
+         def set_selected_device(params: Optional[Tuple] = ()):
+-            device = self.song.tracks[params[0]].devices[params[1]]
++            device = all_tracks()[params[0]].devices[params[1]]
+             self.song.view.select_device(device)
+             return params[0], params[1]
+ 
+--- a/manager.py
++++ b/manager.py
+@@ -15,7 +15,7 @@
+     def __init__(self, c_instance):
+         ControlSurface.__init__(self, c_instance)
+ 
+-        self.log_level = "info"
++        self.log_level = "error"   # Arnology patch: info logged every message (277 MB log, extra load)
+ 
+         self.handlers = []
+         self.midi_mappings = {}
