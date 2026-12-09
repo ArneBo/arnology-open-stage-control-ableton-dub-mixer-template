@@ -11,7 +11,7 @@ def cliptab(w,X,rows=8,icon=None):
         w("button","cclick",label="Click",mode="toggle",on=1,off=0,expand=True,bypass=True,onValue=S+"'/live/song/set/metronome', {type:'i', value: value ? 1 : 0})"),
         w("button","cup",label="▲",mode="tap",on=1,expand=True,bypass=True,onValue="if (value) "+S+"'/phone/scroll', {type:'i', value:-1})"),
         w("button","cdown",label="▼",mode="tap",on=1,expand=True,bypass=True,onValue="if (value) "+S+"'/phone/scroll', {type:'i', value:1})"),
-        w("text","cpos_m",value="Szenen 1–%d"%rows,expand=True),
+        w("text","cpos_m",value="Scenes 1–%d"%rows,expand=True),
         w("button","cundo",label="Undo",mode="tap",on=1,expand=True,bypass=True,onValue="if (value) "+S+"'/live/song/undo')"),
         w("button","credo",label="Redo",mode="tap",on=1,expand=True,bypass=True,onValue="if (value) "+S+"'/live/song/redo')"),
         w("button","cstop",label="Stop all",mode="tap",on=1,expand=True,bypass=True,onValue="if (value) "+S+"'/live/song/stop_all_clips')"),
@@ -32,7 +32,7 @@ def cliptab(w,X,rows=8,icon=None):
         sc.append(w("panel",f"srow_{r}",layout="vertical",expand=True,padding=0,widgets=[
             w("button",f"sfire_{r}_m",label=False,css=icon("play-fill")+" :host{background-color:rgba(143,168,42,0.25) !important}",mode="tap",on=1,expand=True,bypass=True,
               onValue="if (value) "+S+"'/phone/scene', {type:'i', value:%d})"%r),
-            w("button",f"srec_{r}_m",label=False,css=icon("record-fill","#A8101B"),mode="tap",on=1,expand=True,bypass=True,
+            w("button",f"srec_{r}_m",label=False,css=icon("record-fill","#A8101B"),mode="tap",on=1,expand=True,colorWidget="#A8101B",bypass=True,
               onValue="if (value) "+S+"'/phone/scenerec', {type:'i', value:%d})"%r)]))
     sc.append(w("button","sstop_m",label=False,css=icon("stop-fill"),mode="tap",on=1,height=34,bypass=True,
               onValue="if (value) "+S+"'/live/song/stop_all_clips')"))

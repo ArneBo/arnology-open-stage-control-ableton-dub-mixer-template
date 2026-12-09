@@ -3190,7 +3190,9 @@
           "on": 1,
           "off": 0,
           "height": 40,
-          "colorWidget": "#8FA82A",
+          "colorWidget": "#4A5200",
+          "colorText": "#ffffff",
+          "colorTextOn": "#ffffff",
           "address": "/phone/meters",
           "typeTags": "i",
           "target": [
@@ -3200,7 +3202,7 @@
          {
           "type": "button",
           "id": "refresh",
-          "label": "Namen/Farben neu laden",
+          "label": "Resync Live",
           "mode": "tap",
           "on": 1,
           "height": 40,
@@ -3848,7 +3850,7 @@
        {
         "type": "text",
         "id": "cpos_m",
-        "value": "Szenen 1–8",
+        "value": "Scenes 1–8",
         "expand": true
        },
        {
@@ -6028,10 +6030,11 @@
             "type": "button",
             "id": "srec_0_m",
             "label": false,
-            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}",
             "mode": "tap",
             "on": 1,
             "expand": true,
+            "colorWidget": "#A8101B",
             "bypass": true,
             "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:0})"
            }
@@ -6061,10 +6064,11 @@
             "type": "button",
             "id": "srec_1_m",
             "label": false,
-            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}",
             "mode": "tap",
             "on": 1,
             "expand": true,
+            "colorWidget": "#A8101B",
             "bypass": true,
             "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:1})"
            }
@@ -6094,10 +6098,11 @@
             "type": "button",
             "id": "srec_2_m",
             "label": false,
-            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}",
             "mode": "tap",
             "on": 1,
             "expand": true,
+            "colorWidget": "#A8101B",
             "bypass": true,
             "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:2})"
            }
@@ -6127,10 +6132,11 @@
             "type": "button",
             "id": "srec_3_m",
             "label": false,
-            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}",
             "mode": "tap",
             "on": 1,
             "expand": true,
+            "colorWidget": "#A8101B",
             "bypass": true,
             "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:3})"
            }
@@ -6160,10 +6166,11 @@
             "type": "button",
             "id": "srec_4_m",
             "label": false,
-            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}",
             "mode": "tap",
             "on": 1,
             "expand": true,
+            "colorWidget": "#A8101B",
             "bypass": true,
             "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:4})"
            }
@@ -6193,10 +6200,11 @@
             "type": "button",
             "id": "srec_5_m",
             "label": false,
-            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}",
             "mode": "tap",
             "on": 1,
             "expand": true,
+            "colorWidget": "#A8101B",
             "bypass": true,
             "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:5})"
            }
@@ -6226,10 +6234,11 @@
             "type": "button",
             "id": "srec_6_m",
             "label": false,
-            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}",
             "mode": "tap",
             "on": 1,
             "expand": true,
+            "colorWidget": "#A8101B",
             "bypass": true,
             "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:6})"
            }
@@ -6259,10 +6268,11 @@
             "type": "button",
             "id": "srec_7_m",
             "label": false,
-            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}",
             "mode": "tap",
             "on": 1,
             "expand": true,
+            "colorWidget": "#A8101B",
             "bypass": true,
             "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:7})"
            }
@@ -6752,6 +6762,7 @@
   "colorText": "#ffffff",
   "colorWidget": "#D69000",
   "colorStroke": "#8FA82A",
+  "css": ":host .navigation{background-color:#4A5200 !important} :host .navigation .tablink.on{background-color:#353b00 !important}",
   "onCreate": "{send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0.1:11000','/live/song/get/num_tracks')}",
   "bypass": true
  }

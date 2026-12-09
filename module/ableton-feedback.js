@@ -479,7 +479,7 @@ module.exports = {
         }
         if (data.address === '/phone/scroll') {
             coff = Math.max(0, Math.min(Math.max(0, nscenes - 4), coff + data.args[0].value * 4))
-            receive('/SET', 'cpos_m', 'Szenen ' + (coff + 1) + '–' + (coff + ROWS))
+            receive('/SET', 'cpos_m', 'Scenes ' + (coff + 1) + '–' + (coff + ROWS))
             pollClips(); renderAll(); renderScenes()
             return
         }
@@ -538,6 +538,8 @@ module.exports = {
             case '/live/track/get/solo': if (stale('solo', v[0], v[1])) return; soloed[v[0]] = !!v[1]; dim(); fbSet('solo', v[0], v[1]); return
             case '/live/track/get/arm': armed[v[0]] = !!v[1]; if (playing[v[0]] >= 0) renderCell(v[0], playing[v[0]] - coff)
                 fbSet(a.split('/').pop(), v[0], v[1]); return
+            case '/live/track/get/output_meter_level':   // left over from an older module version: switch it off
+                ask('/live/track/stop_listen/output_meter_level', v[0]); return
             case '/live/track/get/output_meter_left': mL[v[0]] = v[1]; mLev[v[0]] = Math.max(v[1], mR[v[0]] || 0); return
             case '/live/track/get/output_meter_right': mR[v[0]] = v[1]; mLev[v[0]] = Math.max(v[1], mL[v[0]] || 0); return
             case '/live/track/get/send':

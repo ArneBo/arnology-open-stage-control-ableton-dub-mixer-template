@@ -93,14 +93,14 @@ INIT="{send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0
 open('../build/playcss.json','w').write(json.dumps([icon('play-fill'),icon('play-fill','#8FA82A')]))
 tabs=[
   w("tab","tab_mix",label="Mixer",layout="horizontal",padding=1,widgets=[dubstrip(i,ARM=True) for i in range(16)]),
-  w("tab","tab_tp",label="Transport/Pads",layout="horizontal",widgets=[w("panel","tpl",layout="vertical",expand=True,widgets=[transport(X,expand=True),w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,height=40,colorWidget="#8FA82A",address="/phone/meters",typeTags="i",target=["127.0.0.1:11000"]),w("button","refresh",label="Namen/Farben neu laden",mode="tap",on=1,height=50,bypass=True,onValue="if (value) "+INIT)]),pads(X,4,expand=True)]),
-  w("tab","tab_mac",label="Makros",layout="vertical",widgets=[w("panel","selrow",layout="horizontal",height=50,widgets=[
+  w("tab","tab_tp",label="Transport/Pads",layout="horizontal",widgets=[w("panel","tpl",layout="vertical",expand=True,widgets=[transport(X,expand=True),w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,height=40,colorWidget="#4A5200",colorText="#ffffff",colorTextOn="#ffffff",address="/phone/meters",typeTags="i",target=["127.0.0.1:11000"]),w("button","refresh",label="Resync Live",mode="tap",on=1,height=50,bypass=True,onValue="if (value) "+INIT)]),pads(X,4,expand=True)]),
+  w("tab","tab_mac",label="Macros",layout="vertical",widgets=[w("panel","selrow",layout="horizontal",height=50,widgets=[
       w("button",f"sel_{i}{X}",label=f"{i+1}",mode="tap",on=1,expand=True,colorBg="#444444",colorText="#ffffff",css="font-size:9px;font-weight:bold;",bypass=True,
         onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)]+[w("button",f"selret_{k}_m",label="Ret "+"ABC"[k],mode="tap",on=1,expand=True,colorBg="#222222",colorText="#ffffff",css=":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000}",bypass=True,
         onValue="if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:%d})" % k) for k in range(3)]),macros(X,6,expand=True)])]
 tabs.insert(1,cliptab(w,X,6,icon))
 tabs.append(fftab(w))
-root=w("root","root",widgets=[],tabs=tabs,colorBg="#000000",colorText="#ffffff",colorWidget="#D69000",colorStroke="#8FA82A",onCreate=INIT,bypass=True)
+root=w("root","root",widgets=[],tabs=tabs,colorBg="#000000",colorText="#ffffff",colorWidget="#D69000",colorStroke="#8FA82A",css=":host .navigation{background-color:#4A5200 !important} :host .navigation .tablink.on{background-color:#353b00 !important}",onCreate=INIT,bypass=True)   # tab buttons dark green, yellow indicator unchanged
 json.dump({"createdWith":"Open Stage Control","version":"1.26.0","type":"session","content":root},open("../sessions/ableton-phone.json","w"),ensure_ascii=False,indent=1)
 ids=[]
 def walk(n):

@@ -96,10 +96,10 @@ selrow=w("panel","selrow",layout="horizontal",height=44,widgets=[
       w("button",f"sel_{i}{X}",label=f"{i+1}",mode="tap",on=1,expand=True,colorBg="#444444",colorText="#ffffff",css="font-size:10px;font-weight:bold;",bypass=True,
         onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)]+[w("button",f"selret_{k}_m",label="Ret "+"ABC"[k],mode="tap",on=1,expand=True,colorBg="#222222",colorText="#ffffff",css=":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000}",bypass=True,
         onValue="if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:%d})" % k) for k in range(3)])
-left=w("panel","tpl",layout="vertical",width=280,widgets=[transport(X,expand=True),w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,height=40,colorWidget="#8FA82A",address="/phone/meters",typeTags="i",target=["127.0.0.1:11000"]),w("button","refresh",label="Namen/Farben neu laden",mode="tap",on=1,height=40,bypass=True,onValue="if (value) "+INIT)])
+left=w("panel","tpl",layout="vertical",width=280,widgets=[transport(X,expand=True),w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,height=40,colorWidget="#4A5200",colorText="#ffffff",colorTextOn="#ffffff",address="/phone/meters",typeTags="i",target=["127.0.0.1:11000"]),w("button","refresh",label="Resync Live",mode="tap",on=1,height=40,bypass=True,onValue="if (value) "+INIT)])
 bottom=w("panel","bottom",layout="horizontal",height=300,widgets=[left,pads(X,4,width=320),w("panel","macpanel",layout="vertical",expand=True,widgets=[selrow,macros(X,6,expand=True)])])
 mixtab=w("tab","tab_mixer",label="Mixer",layout="vertical",widgets=[w("panel","mixer",layout="horizontal",expand=True,padding=1,widgets=[dubstrip(i,"ABC",60,True) for i in range(16)]),bottom])
-root=w("root","root",widgets=[],tabs=[mixtab,cliptab(w,X,8,icon),fftab(w)],colorBg="#000000",colorText="#ffffff",colorWidget="#D69000",colorStroke="#8FA82A",onCreate=INIT,bypass=True)
+root=w("root","root",widgets=[],tabs=[mixtab,cliptab(w,X,8,icon),fftab(w)],colorBg="#000000",colorText="#ffffff",colorWidget="#D69000",colorStroke="#8FA82A",css=":host .navigation{background-color:#4A5200 !important} :host .navigation .tablink.on{background-color:#353b00 !important}",onCreate=INIT,bypass=True)   # tab buttons dark green, yellow indicator unchanged
 json.dump({"createdWith":"Open Stage Control","version":"1.26.0","type":"session","content":root},open("../sessions/ableton-tablet.json","w"),ensure_ascii=False,indent=1)
 ids=[]
 def walk(n):
