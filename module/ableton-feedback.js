@@ -19,6 +19,8 @@ var fb = {}, watching = false, watchN = 0, rawTracks = -1
 // Forget what was sent: needed when a device (re)connects, because it starts from the plain session file.
 function resetSent() {
     lastEdit = {}; painted = {}; mixMap = []; clipMap = []
+    // forget known send/macro values so the next poll pushes them to the (re)loaded page
+    for (var fk in fb) if (fk[0] === 's' || fk[0] === 'm') delete fb[fk]
     for (var k in cells) delete cells[k]._r
     dimmed = {}
 }
@@ -276,6 +278,9 @@ function askDevices(t) { if (t >= 0) ask('/live/track/get/num_devices', t) }
 function pollMacros() {
     if (selected >= 0 && devCount[selected] > 0) send(H, P, '/live/device/get/parameters/value', {type: 'i', value: selected}, {type: 'i', value: 0})
 }
+// Probe which returns exist: not every AbletonOSC version answers num_return_tracks.
+// Replies for send 0..2 of the first track raise nreturns; missing returns just give one error.
+function probeSends() { var t = mixMap.length ? mixMap[0] : 0; for (var j = 0; j < 3; j++) ask('/live/track/get/send', t, j) }
 function pollSends() {
     pollMacros()
     mixMap.forEach(function(i){ for (var j = 0; j < nreturns; j++) ask('/live/track/get/send', i, j) })
@@ -427,7 +432,7 @@ module.exports = {
                 }
                 send(H, P, '/live/view/get/selected_track'); send(H, P, '/live/view/start_listen/selected_track')
                 layout()
-                pollSends()
+                probeSends(); pollSends()
                 if (poll) clearInterval(poll)
                 poll = setInterval(function(){ pollSends(); if (pollN++ % 3 === 0) pollClips(); if (watchN++ % 3 === 1) watch() }, 1000)
                 send(H, P, '/live/song/get/num_scenes'); send(H, P, '/live/song/start_listen/session_record'); send(H, P, '/live/song/get/session_record')
@@ -446,6 +451,7 @@ module.exports = {
             case '/live/track/get/arm': armed[v[0]] = !!v[1]; if (playing[v[0]] >= 0) renderCell(v[0], playing[v[0]] - coff)
                 fbSet(a.split('/').pop(), v[0], v[1]); return
             case '/live/track/get/send':
+                if (v[1] + 1 > nreturns) { nreturns = Math.min(v[1] + 1, 3); pollSends() }   // a reply proves this return exists
                 var sk = 's' + v[0] + '_' + v[1]; if (fb[sk] === v[2]) return; fb[sk] = v[2]; if (mixOf[v[0]] !== undefined) receive('/SET', 'send_' + mixOf[v[0]] + '_' + 'ABC'[v[1]] + '_m', v[2]); return
             case '/live/track/get/is_foldable': foldable[v[0]] = !!v[1]; update(v[0]); layout()
                 if (v[1]) { ask('/live/track/get/fold_state', v[0]); ask('/live/track/start_listen/fold_state', v[0]) }
@@ -465,7 +471,7 @@ module.exports = {
                 if (v[0] !== selected || Date.now() - macroTouch < 1000) return
                 for (var n = 1; n <= 12; n++) if (v[2 + n] !== undefined && fb['m' + n] !== v[2 + n]) { fb['m' + n] = v[2 + n]; receive('/SET', 'macro_' + n + '_m', v[2 + n]) }
                 return
-            case '/live/song/get/num_return_tracks': nreturns = Math.min(v[0], 3); return
+            case '/live/song/get/num_return_tracks': nreturns = Math.min(v[0], 3); pollSends(); return   // read sends as soon as we know how many there are
             case '/live/song/get/is_playing':
                 var pcss = JSON.stringify({css: v[0] ? PLAYCSS_ON + ' :host{background-color:rgba(143,168,42,0.45) !important}' : PLAYCSS + ' :host{background-color:rgba(143,168,42,0.25) !important}'})
                 editM('play_m', pcss, JSON.stringify({noWarning: true}))
