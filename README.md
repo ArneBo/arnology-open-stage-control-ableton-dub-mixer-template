@@ -62,6 +62,22 @@ In TotalMix FX → Options → Settings → **OSC**: enable a remote slot ("In U
 
 Get the ready-to-use pack with a quick-start guide on [Gumroad](https://arnology.gumroad.com/l/dub-mixer) (free, pay what you want), or download the [latest release](../../releases/latest) here on GitHub.
 
+## Tips
+
+### Older devices
+
+On older iPads (e.g. iPad mini 2) turn the mixer level meters off ("Meter" button) if the controller feels sluggish and consider a usb connection, see below.
+
+### Stable connection over USB (iPad / iPhone)
+
+Wi-Fi reception might add latency and signal dropouts make the controller freeze. A cable connection is much more reliable:
+
+1. Connect the iPad to the Mac with a cable (e.g. Internet Sharing over USB, or a USB/Lightning Ethernet adapter).
+2. **Turn Wi-Fi off on the iPad**, otherwise it keeps talking to the Mac over Wi-Fi.
+3. Open the controller via the Mac's address **on the cable connection**, not its Wi-Fi address: see System Settings → Network on the Mac (with Internet Sharing usually `http://192.168.2.1:8080`).
+
+Also set Auto-Lock to "Never" and turn off Low Power Mode on the device.
+
 ## Need help setting it up?
 
 I set up touch controllers, Ableton rigs and DJ setups, and I teach production and DJing. **[arnology.me](https://arnology.me)**
