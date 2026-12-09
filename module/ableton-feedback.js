@@ -1,4 +1,4 @@
-// Arnology Dub Mixer – touch controller for Ableton Live (iPad & iPhone)
+// Arnology Dub Mixer – touch controller for Ableton Live (tablets & phones)
 // Copyright (C) 2026 Arne Bollinger / Arnology (https://arnology.me)
 // Licensed under the GNU GPL v3 with an additional attribution term
 // (GPLv3 section 7b). See LICENSE and NOTICE.

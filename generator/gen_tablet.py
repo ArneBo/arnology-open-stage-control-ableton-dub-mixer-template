@@ -1,4 +1,4 @@
-# Arnology Dub Mixer – touch controller for Ableton Live (iPad & iPhone)
+# Arnology Dub Mixer – touch controller for Ableton Live (tablets & phones)
 # Copyright (C) 2026 Arne Bollinger / Arnology (https://arnology.me)
 # Licensed under the GNU GPL v3 with an additional attribution term
 # (GPLv3 section 7b). See LICENSE and NOTICE.
@@ -76,7 +76,7 @@ def dubstrip(i,SENDS="AB",KH=48,ARM=False):
         onValue="if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:%d})" % i)]+ks+[
       # level meter BEHIND the volume fader (fed by the module when meters are switched on)
       w("panel",f"vrow_{i}{X}",layout="default",expand=True,padding=0,widgets=[
-        w("fader",f"vol_{i}{X}",label=False,design="compact",range={"min":0,"max":0.85},address="/live/track/set/volume",preArgs=[i],target=[T],value=0.85,default=0.85,doubleTap=True,left=0,top=0,width="100%",height="100%",colorWidget="#D69000",colorFill="#D69000"),
+        w("fader",f"vol_{i}{X}",label=False,design="compact",range={"min":0,"max":0.85},address="/live/track/set/volume",preArgs=[i],target=[T],value=0.85,default=0.85,doubleTap=True,snap=True,left=0,top=0,width="100%",height="100%",colorWidget="#D69000",colorFill="#D69000"),
         # meter ON TOP, touch passes through to the fader
         w("fader",f"mlev_{i}{X}",label=False,design="compact",range={"min":0,"max":1},value=0,left=0,top=0,width="100%",height="100%",interaction=False,bypass=True,
           colorWidget="#8FA82A",colorFill="#8FA82A",colorBg="rgba(0,0,0,0)",css=":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}")]),
@@ -90,18 +90,17 @@ for (var i=0;i<n;i++){
 }"""
 INIT="{send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0.1:11000','/live/song/get/num_tracks')}"
 
+
 open('../build/playcss.json','w').write(json.dumps([icon('play-fill'),icon('play-fill','#8FA82A')]))
-tabs=[
-  w("tab","tab_mix",label="Mixer",layout="horizontal",padding=1,widgets=[dubstrip(i,ARM=True) for i in range(16)]),
-  w("tab","tab_tp",label="Transport/Pads",layout="horizontal",widgets=[w("panel","tpl",layout="vertical",expand=True,widgets=[transport(X,expand=True),w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,height=40,colorWidget="#8FA82A",address="/phone/meters",typeTags="i",target=["127.0.0.1:11000"]),w("button","refresh",label="Namen/Farben neu laden",mode="tap",on=1,height=50,bypass=True,onValue="if (value) "+INIT)]),pads(X,4,expand=True)]),
-  w("tab","tab_mac",label="Makros",layout="vertical",widgets=[w("panel","selrow",layout="horizontal",height=50,widgets=[
-      w("button",f"sel_{i}{X}",label=f"{i+1}",mode="tap",on=1,expand=True,colorBg="#444444",colorText="#ffffff",css="font-size:9px;font-weight:bold;",bypass=True,
+selrow=w("panel","selrow",layout="horizontal",height=44,widgets=[
+      w("button",f"sel_{i}{X}",label=f"{i+1}",mode="tap",on=1,expand=True,colorBg="#444444",colorText="#ffffff",css="font-size:10px;font-weight:bold;",bypass=True,
         onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)]+[w("button",f"selret_{k}_m",label="Ret "+"ABC"[k],mode="tap",on=1,expand=True,colorBg="#222222",colorText="#ffffff",css=":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000}",bypass=True,
-        onValue="if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:%d})" % k) for k in range(3)]),macros(X,6,expand=True)])]
-tabs.insert(1,cliptab(w,X,6,icon))
-tabs.append(fftab(w))
-root=w("root","root",widgets=[],tabs=tabs,colorBg="#000000",colorText="#ffffff",colorWidget="#D69000",colorStroke="#8FA82A",onCreate=INIT,bypass=True)
-json.dump({"createdWith":"Open Stage Control","version":"1.26.0","type":"session","content":root},open("../sessions/ableton-handy.json","w"),ensure_ascii=False,indent=1)
+        onValue="if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:%d})" % k) for k in range(3)])
+left=w("panel","tpl",layout="vertical",width=280,widgets=[transport(X,expand=True),w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,height=40,colorWidget="#8FA82A",address="/phone/meters",typeTags="i",target=["127.0.0.1:11000"]),w("button","refresh",label="Namen/Farben neu laden",mode="tap",on=1,height=40,bypass=True,onValue="if (value) "+INIT)])
+bottom=w("panel","bottom",layout="horizontal",height=300,widgets=[left,pads(X,4,width=320),w("panel","macpanel",layout="vertical",expand=True,widgets=[selrow,macros(X,6,expand=True)])])
+mixtab=w("tab","tab_mixer",label="Mixer",layout="vertical",widgets=[w("panel","mixer",layout="horizontal",expand=True,padding=1,widgets=[dubstrip(i,"ABC",60,True) for i in range(16)]),bottom])
+root=w("root","root",widgets=[],tabs=[mixtab,cliptab(w,X,8,icon),fftab(w)],colorBg="#000000",colorText="#ffffff",colorWidget="#D69000",colorStroke="#8FA82A",onCreate=INIT,bypass=True)
+json.dump({"createdWith":"Open Stage Control","version":"1.26.0","type":"session","content":root},open("../sessions/ableton-tablet.json","w"),ensure_ascii=False,indent=1)
 ids=[]
 def walk(n):
     ids.append(n["id"]); [walk(c) for c in n.get("widgets",[])+n.get("tabs",[])]
