@@ -13,7 +13,7 @@ var CICON = {"play": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org
 var ROWS = 8, coff = 0, nscenes = 0, sessionRec = false, pollN = 0
 var painted = {}, cells = {}, playing = {}, fired = {}, taps = {}
 var pendingOD = null
-var metro = null, localSet = {}
+var metro = null, localSet = {}, lastName = {}
 var watchQuiet = false, devCount = {}
 var fb = {}, watching = false, watchN = 0, rawTracks = -1
 // Forget what was sent: needed when a device (re)connects, because it starts from the plain session file.
@@ -138,16 +138,23 @@ function dim() {
         if (vols[j] !== undefined) receive('/live/track/set/volume', {type: 'i', value: j}, {type: 'f', value: vols[j]})
     }
 }
+// Scene column: ▶ while a scene is stopped, ■ while any track plays a clip of that scene
+var SCSS = {play: ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important}", stop: ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.6) !important}"}
+function scenePlaying(sc) { for (var t in playing) if (playing[t] === sc) return true; return false }
+function renderScenes() {
+    for (var r = 0; r < ROWS; r++) editM('sfire_' + r + '_m', JSON.stringify({css: scenePlaying(r + coff) ? SCSS.stop : SCSS.play}), JSON.stringify({noWarning: true}))
+}
 function cellKey(t, r) { return t + '_' + r }
 function renderCell(t, r) {
     if (r < 0 || r >= ROWS) return
     var s = r + coff, c = cells[cellKey(t, s)] || {}
     var css = ':host{font-size:9px}'
-    var bg = c.has ? (c.color || '#555555') : '#111111'
-    var fg = c.has ? txtColor(bg) : '#888'
+    var recNow = playing[t] === s && sessionRec && armed[t]   // this clip is being recorded right now
+    var bg = recNow ? '#A8101B' : (c.has ? (c.color || '#555555') : '#111111')
+    var fg = recNow ? '#ffffff' : (c.has ? txtColor(bg) : '#888')
     css += ' :host{background:' + bg + ' !important;color:' + fg + ' !important} :host *{background:transparent !important;color:' + fg + ' !important}'
     var ic = null
-    if (playing[t] === s) { ic = sessionRec ? CICON.rec : CICON.play; css += ' :host{outline:3px solid ' + (sessionRec ? '#A8101B' : '#8FA82A') + ';outline-offset:-3px}' }
+    if (playing[t] === s) { ic = recNow ? CICON.rec : CICON.play; css += ' :host{outline:3px solid ' + (recNow ? '#ffffff' : '#8FA82A') + ';outline-offset:-3px}' }  // only armed tracks record
     else if (fired[t] === s) { ic = CICON.fired; css += ' :host{outline:2px dashed #D69000;outline-offset:-2px}' }
     if (ic) css += ' :host{position:relative} :host::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:url("' + ic + '") center/auto 45% no-repeat;filter:drop-shadow(0 0 3px #000);pointer-events:none}'
     var label = c.has ? (c.name || '') : (s < nscenes ? '' : '')
@@ -155,7 +162,7 @@ function renderCell(t, r) {
     if (c._r === key + coff) return
     c._r = key + coff; cells[cellKey(t, s)] = c
     var wid = 'clip_' + t + '_' + r + '_m'
-    if (!c.has && !ic && !painted[wid]) return
+    if (!c.has && !ic && !recNow && !painted[wid]) return
     painted[wid] = !!(c.has || ic)
     editM('clip_' + t + '_' + r + '_m', JSON.stringify({css: css, label: label}), JSON.stringify({noWarning: true}))
 }
@@ -248,6 +255,18 @@ module.exports = {
             localSet[data.address.slice(-4) + t] = {v: on, at: Date.now()}
             dim()
         }
+        // name button: double tap detection on the server, so slow devices (iPad mini 2) work too
+        if (data.address === '/phone/name') {
+            var nt = data.args[0].value, now = Date.now()
+            if (lastName.t === nt && now - lastName.at < 450) {
+                lastName = {}
+                if (foldable[nt]) { folded[nt] = !folded[nt]; update(nt); layout() }
+            } else {
+                lastName = {t: nt, at: now}
+                data.address = '/phone/select'   // single tap: normal track select (handled below)
+            }
+            if (data.address === '/phone/name') return
+        }
         if (data.address === '/phone/select') {
             var i = data.args[0].value, old = selected
             selected = i
@@ -283,10 +302,28 @@ module.exports = {
             clipTap(data.args[0].value, data.args[1].value, data.args[2].value)
             return
         }
+        // scene column: row r of the visible grid = scene r + coff
+        if (data.address === '/phone/scene') {
+            var sf = data.args[0].value + coff
+            if (sf >= nscenes) return
+            if (scenePlaying(sf)) {   // second press: stop the tracks that play this scene
+                for (var tq in playing) if (playing[tq] === sf) send(H, P, '/live/track/stop_all_clips', {type: 'i', value: +tq})
+            } else send(H, P, '/live/scene/fire', {type: 'i', value: sf})
+            return
+        }
+        if (data.address === '/phone/scenerec') {
+            // Live's Session Record: records into all armed tracks in the selected scene
+            var sr = data.args[0].value + coff
+            if (sr < nscenes) {
+                send(H, P, '/live/view/set/selected_scene', {type: 'i', value: sr})
+                setTimeout(function(){ send(H, P, '/live/song/trigger_session_record') }, 50)
+            }
+            return
+        }
         if (data.address === '/phone/scroll') {
             coff = Math.max(0, Math.min(Math.max(0, nscenes - 4), coff + data.args[0].value * 4))
             receive('/SET', 'cpos_m', 'Szenen ' + (coff + 1) + '–' + (coff + ROWS))
-            pollClips(); renderAll()
+            pollClips(); renderAll(); renderScenes()
             return
         }
         if (data.address === '/phone/tempoabs') {
@@ -341,7 +378,7 @@ module.exports = {
                 receive('/live/track/set/volume', {type: 'i', value: v[0]}, {type: 'f', value: v[1]}); return
             case '/live/track/get/mute': if (stale('mute', v[0], v[1])) return; muted[v[0]] = !!v[1]; dim(); fbSet('mute', v[0], v[1]); return
             case '/live/track/get/solo': if (stale('solo', v[0], v[1])) return; soloed[v[0]] = !!v[1]; dim(); fbSet('solo', v[0], v[1]); return
-            case '/live/track/get/arm': armed[v[0]] = !!v[1]
+            case '/live/track/get/arm': armed[v[0]] = !!v[1]; if (playing[v[0]] >= 0) renderCell(v[0], playing[v[0]] - coff)
                 fbSet(a.split('/').pop(), v[0], v[1]); return
             case '/live/track/get/send':
                 var sk = 's' + v[0] + '_' + v[1]; if (fb[sk] === v[2]) return; fb[sk] = v[2]; receive('/SET', 'send_' + v[0] + '_' + 'ABC'[v[1]] + '_m', v[2]); return
@@ -373,6 +410,7 @@ module.exports = {
                 return
             case '/live/track/get/playing_slot_index':
                 var po = playing[v[0]]; playing[v[0]] = v[1]
+                if (po !== v[1]) renderScenes()
                 if (pendingOD && pendingOD.t === v[0]) {
                     if (v[1] === pendingOD.s && Date.now() < pendingOD.until) send(H, P, '/live/song/set/session_record', {type: 'i', value: 1})
                     if (v[1] === pendingOD.s || Date.now() >= pendingOD.until) pendingOD = null

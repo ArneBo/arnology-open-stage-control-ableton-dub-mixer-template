@@ -38,7 +38,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:0}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:0}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:0})"
          },
          {
           "type": "knob",
@@ -191,7 +191,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:1}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:1}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:1})"
          },
          {
           "type": "knob",
@@ -344,7 +344,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:2}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:2}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:2})"
          },
          {
           "type": "knob",
@@ -497,7 +497,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:3}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:3}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:3})"
          },
          {
           "type": "knob",
@@ -650,7 +650,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:4}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:4}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:4})"
          },
          {
           "type": "knob",
@@ -803,7 +803,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:5}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:5}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:5})"
          },
          {
           "type": "knob",
@@ -956,7 +956,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:6}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:6}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:6})"
          },
          {
           "type": "knob",
@@ -1109,7 +1109,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:7}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:7}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:7})"
          },
          {
           "type": "knob",
@@ -1262,7 +1262,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:8}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:8}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:8})"
          },
          {
           "type": "knob",
@@ -1415,7 +1415,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:9}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:9}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:9})"
          },
          {
           "type": "knob",
@@ -1568,7 +1568,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:10}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:10}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:10})"
          },
          {
           "type": "knob",
@@ -1721,7 +1721,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:11}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:11}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:11})"
          },
          {
           "type": "knob",
@@ -1874,7 +1874,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:12}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:12}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:12})"
          },
          {
           "type": "knob",
@@ -2027,7 +2027,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:13}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:13}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:13})"
          },
          {
           "type": "knob",
@@ -2180,7 +2180,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:14}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:14}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:14})"
          },
          {
           "type": "knob",
@@ -2333,7 +2333,7 @@
           "colorText": "#ffffff",
           "css": "font-size:9px;font-weight:bold;",
           "bypass": true,
-          "onValue": "if (!value) return; send('127.0.0.1:11000', '/phone/select', {type:'i', value:15}); var t = Date.now(); if (locals.t && t - locals.t < 400) { send('127.0.0.1:11000', '/phone/fold', {type:'i', value:15}); locals.t = 0 } else { locals.t = t }"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:15})"
          },
          {
           "type": "knob",
@@ -5380,138 +5380,292 @@
        },
        {
         "type": "panel",
-        "id": "ccol_15",
+        "id": "ccol_scene",
         "layout": "vertical",
         "expand": true,
         "padding": 1,
         "widgets": [
          {
-          "type": "button",
-          "id": "chead_15_m",
-          "label": "16",
-          "mode": "tap",
-          "on": 1,
+          "type": "text",
+          "id": "shead_m",
+          "value": "Scene",
           "height": 24,
-          "colorBg": "#444444",
-          "colorText": "#ffffff",
-          "css": ":host{font-size:9px;font-weight:bold}",
-          "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:15})"
+          "css": ":host{font-size:9px;font-weight:bold}"
          },
          {
-          "type": "button",
-          "id": "clip_15_0_m",
-          "label": "",
-          "mode": "push",
-          "on": 1,
-          "off": 0,
+          "type": "panel",
+          "id": "srow_0",
+          "layout": "vertical",
           "expand": true,
-          "colorBg": "#111111",
-          "css": ":host{font-size:9px}",
-          "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+          "padding": 0,
+          "widgets": [
+           {
+            "type": "button",
+            "id": "sfire_0_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scene', {type:'i', value:0})"
+           },
+           {
+            "type": "button",
+            "id": "srec_0_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:0})"
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
          },
          {
-          "type": "button",
-          "id": "clip_15_1_m",
-          "label": "",
-          "mode": "push",
-          "on": 1,
-          "off": 0,
+          "type": "panel",
+          "id": "srow_1",
+          "layout": "vertical",
           "expand": true,
-          "colorBg": "#111111",
-          "css": ":host{font-size:9px}",
-          "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+          "padding": 0,
+          "widgets": [
+           {
+            "type": "button",
+            "id": "sfire_1_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scene', {type:'i', value:1})"
+           },
+           {
+            "type": "button",
+            "id": "srec_1_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:1})"
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
          },
          {
-          "type": "button",
-          "id": "clip_15_2_m",
-          "label": "",
-          "mode": "push",
-          "on": 1,
-          "off": 0,
+          "type": "panel",
+          "id": "srow_2",
+          "layout": "vertical",
           "expand": true,
-          "colorBg": "#111111",
-          "css": ":host{font-size:9px}",
-          "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+          "padding": 0,
+          "widgets": [
+           {
+            "type": "button",
+            "id": "sfire_2_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scene', {type:'i', value:2})"
+           },
+           {
+            "type": "button",
+            "id": "srec_2_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:2})"
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
          },
          {
-          "type": "button",
-          "id": "clip_15_3_m",
-          "label": "",
-          "mode": "push",
-          "on": 1,
-          "off": 0,
+          "type": "panel",
+          "id": "srow_3",
+          "layout": "vertical",
           "expand": true,
-          "colorBg": "#111111",
-          "css": ":host{font-size:9px}",
-          "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+          "padding": 0,
+          "widgets": [
+           {
+            "type": "button",
+            "id": "sfire_3_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scene', {type:'i', value:3})"
+           },
+           {
+            "type": "button",
+            "id": "srec_3_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:3})"
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
          },
          {
-          "type": "button",
-          "id": "clip_15_4_m",
-          "label": "",
-          "mode": "push",
-          "on": 1,
-          "off": 0,
+          "type": "panel",
+          "id": "srow_4",
+          "layout": "vertical",
           "expand": true,
-          "colorBg": "#111111",
-          "css": ":host{font-size:9px}",
-          "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+          "padding": 0,
+          "widgets": [
+           {
+            "type": "button",
+            "id": "sfire_4_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scene', {type:'i', value:4})"
+           },
+           {
+            "type": "button",
+            "id": "srec_4_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:4})"
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
          },
          {
-          "type": "button",
-          "id": "clip_15_5_m",
-          "label": "",
-          "mode": "push",
-          "on": 1,
-          "off": 0,
+          "type": "panel",
+          "id": "srow_5",
+          "layout": "vertical",
           "expand": true,
-          "colorBg": "#111111",
-          "css": ":host{font-size:9px}",
-          "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+          "padding": 0,
+          "widgets": [
+           {
+            "type": "button",
+            "id": "sfire_5_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scene', {type:'i', value:5})"
+           },
+           {
+            "type": "button",
+            "id": "srec_5_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:5})"
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
          },
          {
-          "type": "button",
-          "id": "clip_15_6_m",
-          "label": "",
-          "mode": "push",
-          "on": 1,
-          "off": 0,
+          "type": "panel",
+          "id": "srow_6",
+          "layout": "vertical",
           "expand": true,
-          "colorBg": "#111111",
-          "css": ":host{font-size:9px}",
-          "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:6}, {type:'i', value: value ? 1 : 0})"
+          "padding": 0,
+          "widgets": [
+           {
+            "type": "button",
+            "id": "sfire_6_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scene', {type:'i', value:6})"
+           },
+           {
+            "type": "button",
+            "id": "srec_6_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:6})"
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
          },
          {
-          "type": "button",
-          "id": "clip_15_7_m",
-          "label": "",
-          "mode": "push",
-          "on": 1,
-          "off": 0,
+          "type": "panel",
+          "id": "srow_7",
+          "layout": "vertical",
           "expand": true,
-          "colorBg": "#111111",
-          "css": ":host{font-size:9px}",
-          "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/phone/clip', {type:'i', value:15}, {type:'i', value:7}, {type:'i', value: value ? 1 : 0})"
+          "padding": 0,
+          "widgets": [
+           {
+            "type": "button",
+            "id": "sfire_7_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:rgba(143,168,42,0.25) !important} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scene', {type:'i', value:7})"
+           },
+           {
+            "type": "button",
+            "id": "srec_7_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "tap",
+            "on": 1,
+            "expand": true,
+            "bypass": true,
+            "onValue": "if (value) send('127.0.0.1:11000', '/phone/scenerec', {type:'i', value:7})"
+           }
+          ],
+          "colorStroke": "#8FA82A",
+          "css": " :host{border-color:#8FA82A !important}"
          },
          {
           "type": "button",
-          "id": "cstop_15_m",
+          "id": "sstop_m",
           "label": false,
           "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-stop-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M5%203.5h6A1.5%201.5%200%200%201%2012.5%205v6a1.5%201.5%200%200%201-1.5%201.5H5A1.5%201.5%200%200%201%203.5%2011V5A1.5%201.5%200%200%201%205%203.5%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
           "mode": "tap",
           "on": 1,
           "height": 34,
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/trackstop', {type:'i', value:15})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/live/song/stop_all_clips')"
          }
         ],
         "colorStroke": "#8FA82A",
