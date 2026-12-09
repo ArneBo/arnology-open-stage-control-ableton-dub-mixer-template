@@ -64,8 +64,10 @@ def icon(name,col="#ffffff"):
 COL={"A":"#8FA82A","B":"#D69000","C":"#A8101B"}
 def hexcol(i): return "#{'#' + ('000000' + Number(@{col_%d}).toString(16)).slice(-6)}" % i
 def btn(p,i,lab,col):
-    return w("button",f"{p}_{i}{X}",label=lab,mode="toggle",on=1,off=0,expand=True,colorWidget=col,bypass=True,
-      onValue="send('127.0.0.1:11000', '/live/track/set/%s', {type:'i', value:%d}, {type:'i', value: value ? 1 : 0})" % (p,i))
+    # Plain OSC address (like the faders): feedback sent to this address updates the button
+    # WITHOUT the button sending it back, so no echo loops. typeTags: AbletonOSC needs ints.
+    return w("button",f"{p}_{i}{X}",label=lab,mode="toggle",on=1,off=0,expand=True,colorWidget=col,
+      address="/live/track/set/%s" % p,preArgs=[i],typeTags="ii",target=[T])
 def dubstrip(i,SENDS="AB",KH=48,ARM=False):
     ks=[w("knob",f"send_{i}_{l}{X}",label=False,height=46,colorWidget=COL[l],bypass=True,
           onValue="send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:%d}, {type:'i', value:%d}, {type:'f', value: value})" % (i,n)) for n,l in enumerate(SENDS)]

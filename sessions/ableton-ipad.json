@@ -107,8 +107,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:0}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             0
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -120,8 +126,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:0}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             0
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -144,8 +156,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:0}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             0
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -242,8 +260,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:1}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             1
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -255,8 +279,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:1}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             1
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -279,8 +309,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:1}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             1
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -377,8 +413,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:2}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             2
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -390,8 +432,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:2}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             2
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -414,8 +462,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:2}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             2
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -512,8 +566,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:3}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             3
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -525,8 +585,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:3}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             3
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -549,8 +615,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:3}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             3
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -647,8 +719,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:4}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             4
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -660,8 +738,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:4}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             4
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -684,8 +768,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:4}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             4
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -782,8 +872,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:5}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             5
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -795,8 +891,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:5}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             5
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -819,8 +921,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:5}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             5
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -917,8 +1025,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:6}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             6
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -930,8 +1044,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:6}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             6
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -954,8 +1074,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:6}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             6
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -1052,8 +1178,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:7}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             7
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -1065,8 +1197,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:7}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             7
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -1089,8 +1227,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:7}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             7
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -1187,8 +1331,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:8}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             8
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -1200,8 +1350,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:8}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             8
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -1224,8 +1380,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:8}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             8
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -1322,8 +1484,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:9}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             9
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -1335,8 +1503,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:9}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             9
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -1359,8 +1533,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:9}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             9
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -1457,8 +1637,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:10}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             10
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -1470,8 +1656,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:10}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             10
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -1494,8 +1686,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:10}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             10
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -1592,8 +1790,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:11}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             11
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -1605,8 +1809,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:11}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             11
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -1629,8 +1839,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:11}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             11
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -1727,8 +1943,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:12}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             12
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -1740,8 +1962,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:12}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             12
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -1764,8 +1992,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:12}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             12
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -1862,8 +2096,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:13}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             13
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -1875,8 +2115,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:13}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             13
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -1899,8 +2145,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:13}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             13
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -1997,8 +2249,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:14}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             14
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -2010,8 +2268,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:14}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             14
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -2034,8 +2298,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:14}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             14
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",
@@ -2132,8 +2402,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#D69000",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/mute', {type:'i', value:15}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/mute",
+            "preArgs": [
+             15
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:#000000 !important}"
            },
            {
@@ -2145,8 +2421,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#8FA82A",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/solo', {type:'i', value:15}, {type:'i', value: value ? 1 : 0})",
+            "address": "/live/track/set/solo",
+            "preArgs": [
+             15
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ],
             "css": " :host{background-color:rgba(143,168,42,0.25) !important}"
            }
           ],
@@ -2169,8 +2451,14 @@
             "off": 0,
             "expand": true,
             "colorWidget": "#A8101B",
-            "bypass": true,
-            "onValue": "send('127.0.0.1:11000', '/live/track/set/arm', {type:'i', value:15}, {type:'i', value: value ? 1 : 0})"
+            "address": "/live/track/set/arm",
+            "preArgs": [
+             15
+            ],
+            "typeTags": "ii",
+            "target": [
+             "127.0.0.1:11000"
+            ]
            }
           ],
           "colorStroke": "#8FA82A",

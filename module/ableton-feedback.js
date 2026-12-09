@@ -99,6 +99,11 @@ function layout() {
 function songListen() {
     ['is_playing', 'tempo', 'metronome'].forEach(function(p){ send(H, P, '/live/song/get/' + p); send(H, P, '/live/song/start_listen/' + p) })
 }
+// Feedback for mute/solo/arm goes to the buttons' own OSC address (like the volume faders).
+// The buttons update without sending the value back, so there are no echo loops.
+function fbSet(kind, t, val) {
+    receive('/live/track/set/' + kind, {type: 'i', value: t}, {type: 'i', value: val ? 1 : 0})
+}
 function stale(kind, t, val) {
     var l = localSet[kind + t]
     return !!(l && Date.now() - l.at < 1000 && l.v !== !!val)
@@ -334,10 +339,10 @@ module.exports = {
                 colors[v[0]] = '#' + ('000000' + Number(v[1]).toString(16)).slice(-6); update(v[0]); return
             case '/live/track/get/volume': vols[v[0]] = v[1]
                 receive('/live/track/set/volume', {type: 'i', value: v[0]}, {type: 'f', value: v[1]}); return
-            case '/live/track/get/mute': if (stale('mute', v[0], v[1])) return; muted[v[0]] = !!v[1]; dim(); receive('/SET', 'mute_' + v[0] + '_m', v[1] ? 1 : 0); return
-            case '/live/track/get/solo': if (stale('solo', v[0], v[1])) return; soloed[v[0]] = !!v[1]; dim(); receive('/SET', 'solo_' + v[0] + '_m', v[1] ? 1 : 0); return
+            case '/live/track/get/mute': if (stale('mute', v[0], v[1])) return; muted[v[0]] = !!v[1]; dim(); fbSet('mute', v[0], v[1]); return
+            case '/live/track/get/solo': if (stale('solo', v[0], v[1])) return; soloed[v[0]] = !!v[1]; dim(); fbSet('solo', v[0], v[1]); return
             case '/live/track/get/arm': armed[v[0]] = !!v[1]
-                receive('/SET', a.split('/').pop() + '_' + v[0] + '_m', v[1] ? 1 : 0); return
+                fbSet(a.split('/').pop(), v[0], v[1]); return
             case '/live/track/get/send':
                 var sk = 's' + v[0] + '_' + v[1]; if (fb[sk] === v[2]) return; fb[sk] = v[2]; receive('/SET', 'send_' + v[0] + '_' + 'ABC'[v[1]] + '_m', v[2]); return
             case '/live/track/get/is_foldable': foldable[v[0]] = !!v[1]; update(v[0]); layout(); return
