@@ -61,26 +61,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_0_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_0_m",
           "label": false,
           "design": "compact",
@@ -102,9 +82,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_0_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -239,26 +239,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_1_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_1_m",
           "label": false,
           "design": "compact",
@@ -280,9 +260,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_1_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -417,26 +417,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_2_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_2_m",
           "label": false,
           "design": "compact",
@@ -458,9 +438,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_2_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -595,26 +595,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_3_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_3_m",
           "label": false,
           "design": "compact",
@@ -636,9 +616,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_3_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -773,26 +773,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_4_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_4_m",
           "label": false,
           "design": "compact",
@@ -814,9 +794,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_4_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -951,26 +951,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_5_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_5_m",
           "label": false,
           "design": "compact",
@@ -992,9 +972,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_5_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -1129,26 +1129,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_6_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_6_m",
           "label": false,
           "design": "compact",
@@ -1170,9 +1150,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_6_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -1307,26 +1307,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_7_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_7_m",
           "label": false,
           "design": "compact",
@@ -1348,9 +1328,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_7_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -1485,26 +1485,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_8_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_8_m",
           "label": false,
           "design": "compact",
@@ -1526,9 +1506,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_8_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -1663,26 +1663,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_9_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_9_m",
           "label": false,
           "design": "compact",
@@ -1704,9 +1684,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_9_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -1841,26 +1841,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_10_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_10_m",
           "label": false,
           "design": "compact",
@@ -1882,9 +1862,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_10_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -2019,26 +2019,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_11_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_11_m",
           "label": false,
           "design": "compact",
@@ -2060,9 +2040,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_11_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -2197,26 +2197,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_12_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_12_m",
           "label": false,
           "design": "compact",
@@ -2238,9 +2218,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_12_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -2375,26 +2375,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_13_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_13_m",
           "label": false,
           "design": "compact",
@@ -2416,9 +2396,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_13_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -2553,26 +2553,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_14_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_14_m",
           "label": false,
           "design": "compact",
@@ -2594,9 +2574,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_14_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -2731,26 +2731,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "mlev_15_m",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "bypass": true,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "vol_15_m",
           "label": false,
           "design": "compact",
@@ -2772,9 +2752,29 @@
           "top": 0,
           "width": "100%",
           "height": "100%",
-          "colorWidget": "#ffffff",
-          "colorFill": "#ffffff",
-          "css": ":host{opacity:0.8}"
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000"
+         },
+         {
+          "type": "fader",
+          "id": "mlev_15_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -5085,8 +5085,11 @@
         "off": 0,
         "height": 40,
         "colorWidget": "#8FA82A",
-        "bypass": true,
-        "onValue": "send('127.0.0.1:11000', '/phone/meters', {type:'i', value: value ? 1 : 0})"
+        "address": "/phone/meters",
+        "typeTags": "i",
+        "target": [
+         "127.0.0.1:11000"
+        ]
        },
        {
         "type": "button",
@@ -5693,26 +5696,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "fflev_0",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "bypass": true,
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "ff_0",
           "label": false,
           "design": "compact",
@@ -5735,8 +5718,28 @@
           ],
           "target": [
            "127.0.0.1:11000"
-          ],
-          "css": ":host{background:transparent !important} :host *{background-color:transparent} :host{opacity:0.75}"
+          ]
+         },
+         {
+          "type": "fader",
+          "id": "fflev_0",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "bypass": true,
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -5804,26 +5807,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "fflev_1",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "bypass": true,
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "ff_1",
           "label": false,
           "design": "compact",
@@ -5846,8 +5829,28 @@
           ],
           "target": [
            "127.0.0.1:11000"
-          ],
-          "css": ":host{background:transparent !important} :host *{background-color:transparent} :host{opacity:0.75}"
+          ]
+         },
+         {
+          "type": "fader",
+          "id": "fflev_1",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "bypass": true,
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -5915,26 +5918,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "fflev_2",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "bypass": true,
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "ff_2",
           "label": false,
           "design": "compact",
@@ -5957,8 +5940,28 @@
           ],
           "target": [
            "127.0.0.1:11000"
-          ],
-          "css": ":host{background:transparent !important} :host *{background-color:transparent} :host{opacity:0.75}"
+          ]
+         },
+         {
+          "type": "fader",
+          "id": "fflev_2",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "bypass": true,
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",
@@ -6026,26 +6029,6 @@
         "widgets": [
          {
           "type": "fader",
-          "id": "fflev_3",
-          "label": false,
-          "design": "compact",
-          "range": {
-           "min": 0,
-           "max": 1
-          },
-          "value": 0,
-          "left": 0,
-          "top": 0,
-          "width": "100%",
-          "height": "100%",
-          "interaction": false,
-          "colorWidget": "#8FA82A",
-          "colorFill": "#8FA82A",
-          "bypass": true,
-          "css": ":host{opacity:0.55}"
-         },
-         {
-          "type": "fader",
           "id": "ff_3",
           "label": false,
           "design": "compact",
@@ -6068,8 +6051,28 @@
           ],
           "target": [
            "127.0.0.1:11000"
-          ],
-          "css": ":host{background:transparent !important} :host *{background-color:transparent} :host{opacity:0.75}"
+          ]
+         },
+         {
+          "type": "fader",
+          "id": "fflev_3",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "bypass": true,
+          "colorBg": "rgba(0,0,0,0)",
+          "css": ":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}"
          }
         ],
         "colorStroke": "#8FA82A",

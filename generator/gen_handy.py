@@ -76,9 +76,10 @@ def dubstrip(i,SENDS="AB",KH=48,ARM=False):
         onValue="if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:%d})" % i)]+ks+[
       # level meter BEHIND the volume fader (fed by the module when meters are switched on)
       w("panel",f"vrow_{i}{X}",layout="default",expand=True,padding=0,widgets=[
+        w("fader",f"vol_{i}{X}",label=False,design="compact",range={"min":0,"max":0.85},address="/live/track/set/volume",preArgs=[i],target=[T],value=0.85,default=0.85,doubleTap=True,left=0,top=0,width="100%",height="100%",colorWidget="#D69000",colorFill="#D69000"),
+        # meter ON TOP, touch passes through to the fader
         w("fader",f"mlev_{i}{X}",label=False,design="compact",range={"min":0,"max":1},value=0,left=0,top=0,width="100%",height="100%",interaction=False,bypass=True,
-          colorWidget="#8FA82A",colorFill="#8FA82A",css=":host{opacity:0.55}"),
-        w("fader",f"vol_{i}{X}",label=False,design="compact",range={"min":0,"max":0.85},address="/live/track/set/volume",preArgs=[i],target=[T],value=0.85,default=0.85,doubleTap=True,left=0,top=0,width="100%",height="100%",colorWidget="#ffffff",colorFill="#ffffff",css=":host{opacity:0.8}")]),
+          colorWidget="#8FA82A",colorFill="#8FA82A",colorBg="rgba(0,0,0,0)",css=":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}")]),
       w("panel",f"ms_{i}{X}",layout="horizontal",height=30,padding=0,widgets=[btn("mute",i,"M","#D69000"),btn("solo",i,"S","#8FA82A")])]+([w("panel",f"arm_row_{i}{X}",layout="horizontal",height=30,padding=0,widgets=[btn("arm",i,"●","#A8101B")])] if ARM else []))
 LOOP="""var n=Math.min(value,16);
 for (var i=0;i<n;i++){
@@ -92,7 +93,7 @@ INIT="{send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0
 open('../build/playcss.json','w').write(json.dumps([icon('play-fill'),icon('play-fill','#8FA82A')]))
 tabs=[
   w("tab","tab_mix",label="Mixer",layout="horizontal",padding=1,widgets=[dubstrip(i,ARM=True) for i in range(16)]),
-  w("tab","tab_tp",label="Transport/Pads",layout="horizontal",widgets=[w("panel","tpl",layout="vertical",expand=True,widgets=[transport(X,expand=True),w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,height=40,colorWidget="#8FA82A",bypass=True,onValue="send('127.0.0.1:11000', '/phone/meters', {type:'i', value: value ? 1 : 0})"),w("button","refresh",label="Namen/Farben neu laden",mode="tap",on=1,height=50,bypass=True,onValue="if (value) "+INIT)]),pads(X,4,expand=True)]),
+  w("tab","tab_tp",label="Transport/Pads",layout="horizontal",widgets=[w("panel","tpl",layout="vertical",expand=True,widgets=[transport(X,expand=True),w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,height=40,colorWidget="#8FA82A",address="/phone/meters",typeTags="i",target=["127.0.0.1:11000"]),w("button","refresh",label="Namen/Farben neu laden",mode="tap",on=1,height=50,bypass=True,onValue="if (value) "+INIT)]),pads(X,4,expand=True)]),
   w("tab","tab_mac",label="Makros",layout="vertical",widgets=[w("panel","selrow",layout="horizontal",height=50,widgets=[
       w("button",f"sel_{i}{X}",label=f"{i+1}",mode="tap",on=1,expand=True,colorBg="#444444",colorText="#ffffff",css="font-size:9px;font-weight:bold;",bypass=True,
         onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)]+[w("button",f"selret_{k}_m",label="Ret "+"ABC"[k],mode="tap",on=1,expand=True,colorBg="#222222",colorText="#ffffff",css=":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000}",bypass=True,

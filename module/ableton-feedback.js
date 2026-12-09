@@ -143,6 +143,23 @@ function tmIn(a, v) {   // returns true if the message came from TotalMix
     }
     return true
 }
+// ---------- mixer level meters (switchable: costly on old iPads) ----------
+var VOLCSS = ''   // volume fader opaque; the meter is drawn on top of it
+var mL = {}, mR = {}
+var metersOn = false, mLev = {}, mLevSent = {}, mListen = {}
+function meterListen() {   // listen exactly to the tracks shown in the mixer
+    var want = {}
+    if (metersOn) mixMap.forEach(function(t){ want[t] = true })
+    // output_meter_level is Live's HELD PEAK; left/right are the smoothed momentary levels
+    for (var t in mListen) if (!want[t]) { ask('/live/track/stop_listen/output_meter_left', +t); ask('/live/track/stop_listen/output_meter_right', +t); delete mListen[t] }
+    for (var t2 in want) if (!mListen[t2]) { ask('/live/track/start_listen/output_meter_left', +t2); ask('/live/track/start_listen/output_meter_right', +t2); mListen[t2] = true }
+}
+function meterFlush() {
+    for (var sl = 0; sl < mixMap.length; sl++) {
+        var l = metersOn ? (mLev[mixMap[sl]] || 0) : 0
+        if (mLevSent[sl] === undefined || Math.abs(mLevSent[sl] - l) > 0.015) { mLevSent[sl] = l; receive('/SET', 'mlev_' + sl + '_m', l) }
+    }
+}
 function layout() {
     var vis = []
     for (var t = 0; t < ntracks; t++) if (!hidden(t)) vis.push(t)
@@ -158,6 +175,7 @@ function layout() {
         editM('ccol_' + sc, JSON.stringify({visible: sc < clipMap.length}), JSON.stringify({noWarning: true}))
         if (clipMap[sc] !== undefined && clipMap[sc] !== oldClip[sc]) paintClipCol(sc)
     }
+    meterListen(); mLevSent = {}
 }
 // a mixer slot now shows another track: point its controls at that track and show its values
 // Like editM, but skips the edit if the widget still has its session-file default (saves rebuilds on load)
@@ -167,7 +185,7 @@ function editDef(id, props, isDefault) {
 }
 function paintStrip(sl) {
     var t = mixMap[sl], op = dimmed[t] ? ' :host{opacity:0.3}' : '', home = t === sl && !op
-    editDef('vol_' + sl + '_m', JSON.stringify({preArgs: [t], css: op}), home)
+    editDef('vol_' + sl + '_m', JSON.stringify({preArgs: [t], css: op || VOLCSS}), home)
     ;['mute', 'solo', 'arm'].forEach(function(k){ editDef(k + '_' + sl + '_m', JSON.stringify({preArgs: [t]}), t === sl) })
     ;['A', 'B', 'C'].forEach(function(l){ editDef('send_' + sl + '_' + l + '_m', JSON.stringify({css: op}), !op) })
     if (vols[t] !== undefined) receive('/live/track/set/volume', {type: 'i', value: t}, {type: 'f', value: vols[t]})
@@ -220,7 +238,7 @@ function dim() {
         var base = {}
         base['send_' + sl + '_A_m'] = ''; base['send_' + sl + '_B_m'] = ''; base['send_' + sl + '_C_m'] = ''
         for (var id in base) editM(id, JSON.stringify({css: base[id] + op}), JSON.stringify({noWarning: true}))
-        editM('vol_' + sl + '_m', JSON.stringify({preArgs: [j], css: op}), JSON.stringify({noWarning: true}))
+        editM('vol_' + sl + '_m', JSON.stringify({preArgs: [j], css: op || VOLCSS}), JSON.stringify({noWarning: true}))
         for (var sn = 0; sn < 3; sn++) if (fb['s' + j + '_' + sn] !== undefined) receive('/SET', 'send_' + sl + '_' + 'ABC'[sn] + '_m', fb['s' + j + '_' + sn])
         if (vols[j] !== undefined) receive('/live/track/set/volume', {type: 'i', value: j}, {type: 'f', value: vols[j]})
     }
@@ -329,7 +347,8 @@ function pollSends() {
 module.exports = {
     init: function() { songListen();
         tmInit()
-        setInterval(tmFlushLevels, 100)
+        setInterval(tmFlushLevels, 100); setInterval(meterFlush, 100)
+        send(H, P, '/live/api/set/log_level', {type: 's', value: 'error'})   // AbletonOSC: log errors only
         setInterval(function(){ if (Date.now() - tmSeen > 5000) tmInit() }, 5000)   // TotalMix (re)started? ask again
         send(H, P, '/live/song/get/num_return_tracks'); send(H, P, '/live/song/get/num_tracks') },
     unload: function() { if (poll) clearInterval(poll) },
@@ -338,7 +357,8 @@ module.exports = {
         // only repaint everything on a real refresh, not on the 3-s set-change watch
         // page load (onCreate) or the refresh button: forget what was sent so everything is redrawn
         if (data.address === '/live/song/get/num_tracks' && !watching) {
-            resetSent(); tmLevSent = {}
+            resetSent(); tmLevSent = {}; mLevSent = {}
+            setTimeout(function(){ receive('/phone/meters', {type: 'i', value: metersOn ? 1 : 0}) }, 500)
             tmInit()   // page (re)loaded: get TotalMix values again (faders start locked)
             setTimeout(function(){ layout(); renderAll(); dim() }, 300)
         }
@@ -376,6 +396,14 @@ module.exports = {
             tmSend('/1/busOutput', 1)
             if (data.address === '/tm/vol') tmSend('/1/volume' + n, val)
             else tmSend('/1/' + data.address.slice(4) + '/1/' + n, val ? 1 : 0)
+            return
+        }
+        if (data.address === '/phone/meters') {
+            if (!!data.args[0].value === metersOn) return
+            metersOn = !!data.args[0].value
+            if (!metersOn) { mLev = {}; mL = {}; mR = {} }
+            meterListen(); meterFlush()
+            receive('/phone/meters', {type: 'i', value: metersOn ? 1 : 0})   // update all devices via the address: no echo
             return
         }
         if (data.address === '/phone/selret') {
@@ -510,6 +538,8 @@ module.exports = {
             case '/live/track/get/solo': if (stale('solo', v[0], v[1])) return; soloed[v[0]] = !!v[1]; dim(); fbSet('solo', v[0], v[1]); return
             case '/live/track/get/arm': armed[v[0]] = !!v[1]; if (playing[v[0]] >= 0) renderCell(v[0], playing[v[0]] - coff)
                 fbSet(a.split('/').pop(), v[0], v[1]); return
+            case '/live/track/get/output_meter_left': mL[v[0]] = v[1]; mLev[v[0]] = Math.max(v[1], mR[v[0]] || 0); return
+            case '/live/track/get/output_meter_right': mR[v[0]] = v[1]; mLev[v[0]] = Math.max(v[1], mL[v[0]] || 0); return
             case '/live/track/get/send':
                 if (v[1] + 1 > nreturns) { nreturns = Math.min(v[1] + 1, 3); pollSends(); renderRetSel() }   // a reply proves this return exists
                 var sk = 's' + v[0] + '_' + v[1]; if (fb[sk] === v[2]) return; fb[sk] = v[2]; if (mixOf[v[0]] !== undefined) receive('/SET', 'send_' + mixOf[v[0]] + '_' + 'ABC'[v[1]] + '_m', v[2]); return

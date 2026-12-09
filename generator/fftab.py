@@ -15,11 +15,10 @@ def fftab(w):
             w("text",f"fflabel_{i}",value=lab,height=30,css=":host{font-size:14px;font-weight:bold}"),
             # level meter BEHIND the fader: both fill the same box (free layout), the fader on top is half transparent
             w("panel",f"ffrow_{i}",layout="default",expand=True,padding=0,widgets=[
-                w("fader",f"fflev_{i}",label=False,design="compact",range={"min":0,"max":1},value=0,left=0,top=0,width="100%",height="100%",interaction=False,
-                  colorWidget="#8FA82A",colorFill="#8FA82A",bypass=True,css=":host{opacity:0.55}"),
                 w("fader",f"ff_{i}",label=False,design="compact",range={"min":0,"max":1},value=0,left=0,top=0,width="100%",height="100%",doubleTap=False,interaction=False,
-                  colorWidget="#D69000",colorFill="#D69000",address="/tm/vol",preArgs=[i],target=[T],
-                  css=":host{background:transparent !important} :host *{background-color:transparent} :host{opacity:0.75}")]),
+                  colorWidget="#D69000",colorFill="#D69000",address="/tm/vol",preArgs=[i],target=[T]),
+                w("fader",f"fflev_{i}",label=False,design="compact",range={"min":0,"max":1},value=0,left=0,top=0,width="100%",height="100%",interaction=False,
+                  colorWidget="#8FA82A",colorFill="#8FA82A",bypass=True,colorBg="rgba(0,0,0,0)",css=":host{pointer-events:none;opacity:0.85} :host *{pointer-events:none}")]),
             w("text",f"ffval_{i}",value="–",height=26),
             w("panel",f"ffms_{i}",layout="horizontal",height=40,padding=0,widgets=[
                 w("button",f"ffmute_{i}",label="M",mode="toggle",on=1,off=0,expand=True,colorWidget="#D69000",address="/tm/mute",preArgs=[i],target=[T])])]))   # no solo: TotalMix outputs have none (the command only selects the channel)
