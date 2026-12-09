@@ -53,27 +53,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:0}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_0_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         0
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_0_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_0_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_0_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           0
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -196,27 +231,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:1}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_1_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         1
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_1_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_1_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_1_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           1
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -339,27 +409,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:2}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_2_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         2
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_2_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_2_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_2_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           2
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -482,27 +587,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:3}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_3_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         3
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_3_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_3_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_3_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           3
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -625,27 +765,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:4}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_4_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         4
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_4_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_4_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_4_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           4
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -768,27 +943,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:5}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_5_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         5
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_5_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_5_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_5_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           5
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -911,27 +1121,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:6}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_6_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         6
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_6_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_6_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_6_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           6
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -1054,27 +1299,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:7}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_7_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         7
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_7_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_7_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_7_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           7
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -1197,27 +1477,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:8}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_8_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         8
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_8_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_8_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_8_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           8
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -1340,27 +1655,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:9}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_9_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         9
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_9_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_9_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_9_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           9
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -1483,27 +1833,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:10}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_10_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         10
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_10_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_10_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_10_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           10
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -1626,27 +2011,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:11}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_11_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         11
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_11_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_11_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_11_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           11
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -1769,27 +2189,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:12}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_12_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         12
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_12_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_12_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_12_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           12
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -1912,27 +2367,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:13}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_13_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         13
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_13_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_13_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_13_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           13
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -2055,27 +2545,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:14}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_14_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         14
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_14_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_14_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_14_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           14
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -2198,27 +2723,62 @@
         "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:15}, {type:'i', value:1}, {type:'f', value: value})"
        },
        {
-        "type": "fader",
-        "id": "vol_15_m",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 0.85
-        },
-        "address": "/live/track/set/volume",
-        "preArgs": [
-         15
-        ],
-        "target": [
-         "127.0.0.1:11000"
-        ],
-        "value": 0.85,
-        "default": 0.85,
-        "doubleTap": true,
+        "type": "panel",
+        "id": "vrow_15_m",
+        "layout": "default",
         "expand": true,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "mlev_15_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "bypass": true,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "vol_15_m",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 0.85
+          },
+          "address": "/live/track/set/volume",
+          "preArgs": [
+           15
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "value": 0.85,
+          "default": 0.85,
+          "doubleTap": true,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "colorWidget": "#ffffff",
+          "colorFill": "#ffffff",
+          "css": ":host{opacity:0.8}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "panel",
@@ -4518,6 +5078,18 @@
        },
        {
         "type": "button",
+        "id": "meters_m",
+        "label": "Meter",
+        "mode": "toggle",
+        "on": 1,
+        "off": 0,
+        "height": 40,
+        "colorWidget": "#8FA82A",
+        "bypass": true,
+        "onValue": "send('127.0.0.1:11000', '/phone/meters', {type:'i', value: value ? 1 : 0})"
+       },
+       {
+        "type": "button",
         "id": "refresh",
         "label": "Namen/Farben neu laden",
         "mode": "tap",
@@ -5113,34 +5685,97 @@
         "css": ":host{font-size:14px;font-weight:bold}"
        },
        {
-        "type": "fader",
-        "id": "ff_0",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 127
-        },
-        "step": 1,
-        "value": 0,
+        "type": "panel",
+        "id": "ffrow_0",
+        "layout": "default",
         "expand": true,
-        "doubleTap": false,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff",
-        "address": "/control",
-        "preArgs": [
-         9,
-         102
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "fflev_0",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "bypass": true,
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "ff_0",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "doubleTap": false,
+          "interaction": false,
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000",
+          "address": "/tm/vol",
+          "preArgs": [
+           0
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "css": ":host{background:transparent !important} :host *{background-color:transparent} :host{opacity:0.75}"
+         }
         ],
-        "target": [
-         "midi:totalmix"
-        ]
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "text",
         "id": "ffval_0",
-        "value": "#{@{ff_0}}",
+        "value": "–",
         "height": 26
+       },
+       {
+        "type": "panel",
+        "id": "ffms_0",
+        "layout": "horizontal",
+        "height": 40,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "ffmute_0",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "address": "/tm/mute",
+          "preArgs": [
+           0
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        }
       ],
       "colorStroke": "#8FA82A",
@@ -5161,34 +5796,97 @@
         "css": ":host{font-size:14px;font-weight:bold}"
        },
        {
-        "type": "fader",
-        "id": "ff_1",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 127
-        },
-        "step": 1,
-        "value": 0,
+        "type": "panel",
+        "id": "ffrow_1",
+        "layout": "default",
         "expand": true,
-        "doubleTap": false,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff",
-        "address": "/control",
-        "preArgs": [
-         9,
-         108
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "fflev_1",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "bypass": true,
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "ff_1",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "doubleTap": false,
+          "interaction": false,
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000",
+          "address": "/tm/vol",
+          "preArgs": [
+           1
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "css": ":host{background:transparent !important} :host *{background-color:transparent} :host{opacity:0.75}"
+         }
         ],
-        "target": [
-         "midi:totalmix"
-        ]
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "text",
         "id": "ffval_1",
-        "value": "#{@{ff_1}}",
+        "value": "–",
         "height": 26
+       },
+       {
+        "type": "panel",
+        "id": "ffms_1",
+        "layout": "horizontal",
+        "height": 40,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "ffmute_1",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "address": "/tm/mute",
+          "preArgs": [
+           1
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        }
       ],
       "colorStroke": "#8FA82A",
@@ -5209,34 +5907,97 @@
         "css": ":host{font-size:14px;font-weight:bold}"
        },
        {
-        "type": "fader",
-        "id": "ff_2",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 127
-        },
-        "step": 1,
-        "value": 0,
+        "type": "panel",
+        "id": "ffrow_2",
+        "layout": "default",
         "expand": true,
-        "doubleTap": false,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff",
-        "address": "/control",
-        "preArgs": [
-         9,
-         104
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "fflev_2",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "bypass": true,
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "ff_2",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "doubleTap": false,
+          "interaction": false,
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000",
+          "address": "/tm/vol",
+          "preArgs": [
+           2
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "css": ":host{background:transparent !important} :host *{background-color:transparent} :host{opacity:0.75}"
+         }
         ],
-        "target": [
-         "midi:totalmix"
-        ]
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "text",
         "id": "ffval_2",
-        "value": "#{@{ff_2}}",
+        "value": "–",
         "height": 26
+       },
+       {
+        "type": "panel",
+        "id": "ffms_2",
+        "layout": "horizontal",
+        "height": 40,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "ffmute_2",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "address": "/tm/mute",
+          "preArgs": [
+           2
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        }
       ],
       "colorStroke": "#8FA82A",
@@ -5257,34 +6018,97 @@
         "css": ":host{font-size:14px;font-weight:bold}"
        },
        {
-        "type": "fader",
-        "id": "ff_3",
-        "label": false,
-        "design": "compact",
-        "range": {
-         "min": 0,
-         "max": 127
-        },
-        "step": 1,
-        "value": 0,
+        "type": "panel",
+        "id": "ffrow_3",
+        "layout": "default",
         "expand": true,
-        "doubleTap": false,
-        "colorWidget": "#ffffff",
-        "colorFill": "#ffffff",
-        "address": "/control",
-        "preArgs": [
-         9,
-         106
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "fader",
+          "id": "fflev_3",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "interaction": false,
+          "colorWidget": "#8FA82A",
+          "colorFill": "#8FA82A",
+          "bypass": true,
+          "css": ":host{opacity:0.55}"
+         },
+         {
+          "type": "fader",
+          "id": "ff_3",
+          "label": false,
+          "design": "compact",
+          "range": {
+           "min": 0,
+           "max": 1
+          },
+          "value": 0,
+          "left": 0,
+          "top": 0,
+          "width": "100%",
+          "height": "100%",
+          "doubleTap": false,
+          "interaction": false,
+          "colorWidget": "#D69000",
+          "colorFill": "#D69000",
+          "address": "/tm/vol",
+          "preArgs": [
+           3
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "css": ":host{background:transparent !important} :host *{background-color:transparent} :host{opacity:0.75}"
+         }
         ],
-        "target": [
-         "midi:totalmix"
-        ]
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
         "type": "text",
         "id": "ffval_3",
-        "value": "#{@{ff_3}}",
+        "value": "–",
         "height": 26
+       },
+       {
+        "type": "panel",
+        "id": "ffms_3",
+        "layout": "horizontal",
+        "height": 40,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "ffmute_3",
+          "label": "M",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#D69000",
+          "address": "/tm/mute",
+          "preArgs": [
+           3
+          ],
+          "target": [
+           "127.0.0.1:11000"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        }
       ],
       "colorStroke": "#8FA82A",

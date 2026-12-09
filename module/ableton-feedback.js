@@ -107,6 +107,42 @@ function renderRetSel() {
     for (var k = 0; k < 3; k++) editM('selret_' + k + '_m', JSON.stringify({css: ':host{font-size:10px;font-weight:bold;border-left:2px solid #D69000}' +
         (k >= nreturns ? ' :host{opacity:0.25}' : selected === rawTracks + k ? ' :host{outline:3px solid #ffffff;outline-offset:-3px;background:#D69000 !important;color:#000 !important}' : '')}), JSON.stringify({noWarning: true}))
 }
+// ---------- TotalMix FX (Fireface tab) over OSC ----------
+// TotalMix listens on 7001 and must send to OUR port 11001 (TotalMix: Options > Settings > OSC, Port outgoing).
+// It works in rows/banks: after /1/busOutput, /1/volumeN, /1/mute/1/N ... address output channel N of the bank.
+// Fireface tab strip i -> bank channel N (Main 1/2, Phones 7/8, Out 3/4, Out 5/6)
+var TMH = '127.0.0.1', TMP = 7001, TMN = [1, 4, 2, 3]
+var tmLev = {}, tmLevSent = {}, tmSeen = 0, tmNamesLogged = {}
+function tmSend(addr, v) { send(TMH, TMP, addr, {type: 'f', value: v}) }
+function tmInit() { tmSend('/1/busOutput', 1) }   // TotalMix answers with all values of the output row
+function tmStrip(n) { return TMN.indexOf(n) }
+function tmFlushLevels() {   // meters: at most 10 updates/s, only when they changed visibly
+    for (var i = 0; i < TMN.length; i++) {
+        var l = tmLev[i] || 0
+        if (tmLevSent[i] === undefined || Math.abs(tmLevSent[i] - l) > 0.01) { tmLevSent[i] = l; receive('/SET', 'fflev_' + i, l) }
+    }
+}
+function tmIn(a, v) {   // returns true if the message came from TotalMix
+    if (a.slice(0, 3) !== '/1/') return false
+    if (!tmSeen) console.log('[TotalMix] connected, first message: ' + a + ' ' + JSON.stringify(v))
+    tmSeen = Date.now()
+    var m
+    if ((m = /^\/1\/volume(\d+)$/.exec(a))) {
+        var i = tmStrip(+m[1]); if (i < 0) return true
+        receive('/tm/vol', {type: 'i', value: i}, {type: 'f', value: v[0]})
+        editM('ff_' + i, JSON.stringify({interaction: true}), JSON.stringify({noWarning: true}))   // real value known: unlock
+    } else if ((m = /^\/1\/volume(\d+)Val$/.exec(a))) {
+        var i2 = tmStrip(+m[1]); if (i2 >= 0) receive('/SET', 'ffval_' + i2, String(v[0]))
+    } else if ((m = /^\/1\/(mute|solo)\/1\/(\d+)$/.exec(a))) {
+        var i3 = tmStrip(+m[2]); if (i3 >= 0) receive('/tm/' + m[1], {type: 'i', value: i3}, {type: 'i', value: v[0] ? 1 : 0})
+    } else if ((m = /^\/1\/level(\d+)(Left|Right)$/.exec(a))) {
+        var i4 = tmStrip(+m[1]); if (i4 < 0) return true
+        var k = i4 + m[2]; tmLev[k] = v[0]; tmLev[i4] = Math.max(tmLev[i4 + 'Left'] || 0, tmLev[i4 + 'Right'] || 0)
+    } else if (/name|label/i.test(a) && !tmNamesLogged[a + v[0]]) {
+        tmNamesLogged[a + v[0]] = 1; console.log('[TotalMix] ' + a + ' = ' + v[0])   // to check the channel order
+    }
+    return true
+}
 function layout() {
     var vis = []
     for (var t = 0; t < ntracks; t++) if (!hidden(t)) vis.push(t)
@@ -292,6 +328,9 @@ function pollSends() {
 
 module.exports = {
     init: function() { songListen();
+        tmInit()
+        setInterval(tmFlushLevels, 100)
+        setInterval(function(){ if (Date.now() - tmSeen > 5000) tmInit() }, 5000)   // TotalMix (re)started? ask again
         send(H, P, '/live/song/get/num_return_tracks'); send(H, P, '/live/song/get/num_tracks') },
     unload: function() { if (poll) clearInterval(poll) },
     oscOutFilter: function(data) {
@@ -299,7 +338,8 @@ module.exports = {
         // only repaint everything on a real refresh, not on the 3-s set-change watch
         // page load (onCreate) or the refresh button: forget what was sent so everything is redrawn
         if (data.address === '/live/song/get/num_tracks' && !watching) {
-            resetSent()
+            resetSent(); tmLevSent = {}
+            tmInit()   // page (re)loaded: get TotalMix values again (faders start locked)
             setTimeout(function(){ layout(); renderAll(); dim() }, 300)
         }
         var st0 = {'/live/track/set/mute': muted, '/live/track/set/solo': soloed, '/live/track/set/arm': armed}[data.address]
@@ -330,6 +370,14 @@ module.exports = {
             if (data.address === '/phone/name') return
         }
         // Ret A/B/C on the macros page: return tracks come after the normal tracks (needs the AbletonOSC patch)
+        if (data.address === '/tm/vol' || data.address === '/tm/mute' || data.address === '/tm/solo') {
+            var n = TMN[data.args[0].value], val = data.args[1].value
+            if (n === undefined) return
+            tmSend('/1/busOutput', 1)
+            if (data.address === '/tm/vol') tmSend('/1/volume' + n, val)
+            else tmSend('/1/' + data.address.slice(4) + '/1/' + n, val ? 1 : 0)
+            return
+        }
         if (data.address === '/phone/selret') {
             var rk = data.args[0].value
             if (rk >= nreturns || rawTracks < 0) return
@@ -428,6 +476,7 @@ module.exports = {
     oscInFilter: function(data) {
         var a = data.address, v = data.args.map(function(x){ return x.value })
         if (/error/.test(a)) console.log('[from Ableton] ' + a + ' ' + JSON.stringify(v).slice(0, 300))
+        if (tmIn(a, v)) return
         switch (a) {
             case '/live/song/get/num_tracks':
                 // compare with the real count: ntracks is capped at 16, so sets with more tracks refreshed every 3 s
