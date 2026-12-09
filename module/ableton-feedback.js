@@ -11,12 +11,20 @@ var PLAYCSS_ON = ":host{position:relative} :host::after{content:\"\";position:ab
 var tempoTouch = 0
 var CICON = {"play": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%238FA82A%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E", "rec": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23A8101B%22%20class%3D%22bi%20bi-record-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2013A5%205%200%201%200%208%203a5%205%200%200%200%200%2010%22/%3E%0A%3C/svg%3E", "fired": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23D69000%22%20class%3D%22bi%20bi-play%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M10.804%208%205%204.633v6.734zm.792-.696a.802.802%200%200%201%200%201.392l-6.363%203.692C4.713%2012.69%204%2012.345%204%2011.692V4.308c0-.653.713-.998%201.233-.696z%22/%3E%0A%3C/svg%3E"}
 var ROWS = 8, coff = 0, nscenes = 0, sessionRec = false, pollN = 0
-var cells = {}, playing = {}, fired = {}, taps = {}
+var painted = {}, cells = {}, playing = {}, fired = {}, taps = {}
 var pendingOD = null
 var metro = null, localSet = {}
 var watchQuiet = false, devCount = {}
-var fb = {}, watching = false, watchN = 0
+var fb = {}, watching = false, watchN = 0, rawTracks = -1
+// Forget what was sent: needed when a device (re)connects, because it starts from the plain session file.
+function resetSent() {
+    lastEdit = {}; painted = {}
+    for (var k in cells) delete cells[k]._r
+    dimmed = {}
+}
 function fullRefresh() {
+    resetSent()
+    names = {}; colors = {}   // force names and colors to be redrawn after a rename / new set
     for (var k in cells) delete cells[k]
     fb = {}; dimmed = {}; playing = {}; fired = {}; folded = {}
     send(H, P, '/live/song/get/num_return_tracks'); send(H, P, '/live/song/get/num_tracks')
@@ -33,6 +41,14 @@ var names = {}, colors = {}, ntracks = 0, poll = null
 var nreturns = 0, selected = -1, macroTouch = 0
 var foldable = {}, grouped = {}, folded = {}
 
+
+// Every /EDIT rebuilds a widget on the iPad, so never send the same edit twice.
+var lastEdit = {}
+function editM(id, props, opts) {
+    if (lastEdit[id] === props) return
+    lastEdit[id] = props
+    receive('/EDIT/MERGE', id, props, opts)
+}
 function ask(addr, i, j) {
     var a = [H, P, addr, {type: 'i', value: i}]
     if (j !== undefined) a.push({type: 'i', value: j})
@@ -43,20 +59,26 @@ function style(hex) {
     var txt = (0.299*r + 0.587*g + 0.114*b) > 140 ? '#000000' : '#ffffff'
     return ':host{background:' + hex + ' !important;color:' + txt + ' !important;font-size:9px;font-weight:bold;} :host *{background:transparent !important;color:' + txt + ' !important}'
 }
+var updT = {}, updFull = {}
 function update(i, onlyName) {
+    if (!onlyName) updFull[i] = true
+    if (updT[i]) return
+    updT[i] = setTimeout(function(){ var full = updFull[i]; updT[i] = null; updFull[i] = false; doUpdate(i, !full) }, 40)
+}
+function doUpdate(i, onlyName) {
     var props = {}
     if (names[i] !== undefined) props.label = (foldable[i] ? (folded[i] ? '\u25B8 ' : '\u25BE ') : '') + names[i]
     if (colors[i]) props.css = style(colors[i]) + (dimmed[i] ? ' :host{opacity:0.3}' : '')
-    receive('/EDIT/MERGE', 'name_' + i + '_m', JSON.stringify(props), JSON.stringify({noWarning: true}))
+    editM('name_' + i + '_m', JSON.stringify(props), JSON.stringify({noWarning: true}))
     if (onlyName) return
     var sp = {visible: i < ntracks}
     if (names[i] !== undefined) sp.label = names[i]
     if (colors[i]) sp.css = style(colors[i]) + (i === selected ? ' :host{outline:3px solid #ffffff;outline-offset:-3px}' : ' :host{opacity:0.6}')
-    receive('/EDIT/MERGE', 'sel_' + i + '_m', JSON.stringify(sp), JSON.stringify({noWarning: true}))
+    editM('sel_' + i + '_m', JSON.stringify(sp), JSON.stringify({noWarning: true}))
     var hp = {}
     if (names[i] !== undefined) hp.label = names[i]
     if (colors[i]) hp.css = style(colors[i])
-    receive('/EDIT/MERGE', 'chead_' + i + '_m', JSON.stringify(hp), JSON.stringify({noWarning: true}))
+    editM('chead_' + i + '_m', JSON.stringify(hp), JSON.stringify({noWarning: true}))
 }
 function parent(j) {
     if (!grouped[j]) return -1
@@ -70,8 +92,8 @@ function hidden(j) {
 function layout() {
     for (var j = 0; j < 16; j++) {
         var show = j < ntracks && !hidden(j)
-        receive('/EDIT/MERGE', 'dstrip_' + j, JSON.stringify({visible: show}), JSON.stringify({noWarning: true}))
-        receive('/EDIT/MERGE', 'ccol_' + j, JSON.stringify({visible: show}), JSON.stringify({noWarning: true}))
+        editM('dstrip_' + j, JSON.stringify({visible: show}), JSON.stringify({noWarning: true}))
+        editM('ccol_' + j, JSON.stringify({visible: show}), JSON.stringify({noWarning: true}))
     }
 }
 function songListen() {
@@ -105,7 +127,7 @@ function dim() {
         var base = {}
         base['send_' + j + '_A_m'] = ''; base['send_' + j + '_B_m'] = ''; base['send_' + j + '_C_m'] = ''
         base['vol_' + j + '_m'] = ''
-        for (var id in base) receive('/EDIT/MERGE', id, JSON.stringify({css: base[id] + op}), JSON.stringify({noWarning: true}))
+        for (var id in base) editM(id, JSON.stringify({css: base[id] + op}), JSON.stringify({noWarning: true}))
         update(j, true)
         for (var sn = 0; sn < 3; sn++) if (fb['s' + j + '_' + sn] !== undefined) receive('/SET', 'send_' + j + '_' + 'ABC'[sn] + '_m', fb['s' + j + '_' + sn])
         if (vols[j] !== undefined) receive('/live/track/set/volume', {type: 'i', value: j}, {type: 'f', value: vols[j]})
@@ -127,7 +149,10 @@ function renderCell(t, r) {
     var key = css + '|' + label
     if (c._r === key + coff) return
     c._r = key + coff; cells[cellKey(t, s)] = c
-    receive('/EDIT/MERGE', 'clip_' + t + '_' + r + '_m', JSON.stringify({css: css, label: label}), JSON.stringify({noWarning: true}))
+    var wid = 'clip_' + t + '_' + r + '_m'
+    if (!c.has && !ic && !painted[wid]) return
+    painted[wid] = !!(c.has || ic)
+    editM('clip_' + t + '_' + r + '_m', JSON.stringify({css: css, label: label}), JSON.stringify({noWarning: true}))
 }
 function renderAll() { for (var t = 0; t < 16; t++) for (var r = 0; r < ROWS; r++) renderCell(t, r) }
 function txtColor(hex) {
@@ -200,9 +225,10 @@ module.exports = {
     unload: function() { if (poll) clearInterval(poll) },
     oscOutFilter: function(data) {
         if (data.address === '/live/song/undo' || data.address === '/live/song/redo') refreshAll()
-        if (data.address === '/live/song/get/num_tracks') {
-            for (var ck in cells) delete cells[ck]._r
-            dimmed = {}
+        // only repaint everything on a real refresh, not on the 3-s set-change watch
+        // page load (onCreate) or the refresh button: forget what was sent so everything is redrawn
+        if (data.address === '/live/song/get/num_tracks' && !watching) {
+            resetSent()
             setTimeout(function(){ renderAll(); dim() }, 300)
         }
         var st0 = {'/live/track/set/mute': muted, '/live/track/set/solo': soloed, '/live/track/set/arm': armed}[data.address]
@@ -281,8 +307,9 @@ module.exports = {
         if (/error/.test(a)) console.log('[from Ableton] ' + a + ' ' + JSON.stringify(v).slice(0, 300))
         switch (a) {
             case '/live/song/get/num_tracks':
-                if (watching) { watching = false; if (v[0] === ntracks) return; fullRefresh(); return }
-                ntracks = Math.min(v[0], 16)
+                // compare with the real count: ntracks is capped at 16, so sets with more tracks refreshed every 3 s
+                if (watching) { watching = false; if (v[0] === rawTracks) return; fullRefresh(); return }
+                rawTracks = v[0]; ntracks = Math.min(v[0], 16)
                 songListen()
                 for (var i = 0; i < ntracks; i++) {
                     ask('/live/track/get/is_foldable', i); ask('/live/track/get/is_grouped', i);
@@ -329,8 +356,8 @@ module.exports = {
             case '/live/song/get/num_return_tracks': nreturns = Math.min(v[0], 3); return
             case '/live/song/get/is_playing':
                 var pcss = JSON.stringify({css: v[0] ? PLAYCSS_ON + ' :host{background-color:rgba(143,168,42,0.45) !important}' : PLAYCSS + ' :host{background-color:rgba(143,168,42,0.25) !important}'})
-                receive('/EDIT/MERGE', 'play_m', pcss, JSON.stringify({noWarning: true}))
-                receive('/EDIT/MERGE', 'cplay_m', pcss, JSON.stringify({noWarning: true}))
+                editM('play_m', pcss, JSON.stringify({noWarning: true}))
+                editM('cplay_m', pcss, JSON.stringify({noWarning: true}))
                 return
             case '/live/song/get/tempo':
                 tempo = v[0]; receive('/SET', 'tempo_m', Math.round(tempo) + ' BPM'); if (Date.now() - tempoTouch > 1000) receive('/SET', 'tempodrag_m', Math.round(tempo)); return
@@ -357,7 +384,7 @@ module.exports = {
                 for (var a1 = 1; a1 < v.length; a1++) {
                     var nm = v[a1], k1 = cellKey(v[0], a1 - 1), o1 = cells[k1] || (cells[k1] = {})
                     var has = !(nm === null || nm === undefined || nm === 'None')
-                    if (o1.has !== has || o1.name !== nm) { o1.has = has; o1.name = has ? nm : ''; renderCell(v[0], a1 - 1 - coff) }
+                    if (o1.has !== has || o1.name !== nm) { o1.has = has; o1.name = has ? nm : ''; if (!has || o1.color) renderCell(v[0], a1 - 1 - coff) }  // new clip: wait for its color, paint once
                 }
                 return
             case '/live/track/get/clips/color':
