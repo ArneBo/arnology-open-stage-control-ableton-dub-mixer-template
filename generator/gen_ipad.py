@@ -70,7 +70,7 @@ def btn(p,i,lab,col):
       address="/live/track/set/%s" % p,preArgs=[i],typeTags="ii",target=[T])
 def dubstrip(i,SENDS="AB",KH=48,ARM=False):
     ks=[w("knob",f"send_{i}_{l}{X}",label=False,height=46,colorWidget=COL[l],bypass=True,
-          onValue="send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:%d}, {type:'i', value:%d}, {type:'f', value: value})" % (i,n)) for n,l in enumerate(SENDS)]
+          onValue="send('127.0.0.1:11000', '/phone/send', {type:'i', value:%d}, {type:'i', value:%d}, {type:'f', value: value})" % (i,n)) for n,l in enumerate(SENDS)]
     return w("panel",f"dstrip_{i}",layout="vertical",expand=True,padding=1,widgets=[
       w("button",f"name_{i}{X}",label=f"{i+1}",mode="tap",on=1,height=22,colorBg="#444444",colorText="#ffffff",css="font-size:9px;font-weight:bold;",bypass=True,
         onValue="if (value) send('127.0.0.1:11000', '/phone/name', {type:'i', value:%d})" % i)]+ks+[

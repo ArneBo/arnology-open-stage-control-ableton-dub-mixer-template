@@ -19,7 +19,7 @@ def cliptab(w,X,rows=8,icon=None):
     cols=[]
     for t in range(15):   # column 16 is used for scene launch/record (see below)
         cells=[w("button",f"chead_{t}_m",label=f"{t+1}",mode="tap",on=1,height=24,colorBg="#444444",colorText="#ffffff",css=":host{font-size:9px;font-weight:bold}",bypass=True,
-                 onValue="if (value) "+S+"'/phone/select', {type:'i', value:%d})"%t)]
+                 onValue="if (value) "+S+"'/phone/cname', {type:'i', value:%d})"%t)]   # tap = select, double tap = fold group
         for r in range(rows):
             cells.append(w("button",f"clip_{t}_{r}_m",label="",mode="push",on=1,off=0,expand=True,colorBg="#111111",css=":host{font-size:9px}",bypass=True,
                  onValue=S+"'/phone/clip', {type:'i', value:%d}, {type:'i', value:%d}, {type:'i', value: value ? 1 : 0})"%(t,r)))

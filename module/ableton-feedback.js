@@ -18,7 +18,7 @@ var watchQuiet = false, devCount = {}
 var fb = {}, watching = false, watchN = 0, rawTracks = -1
 // Forget what was sent: needed when a device (re)connects, because it starts from the plain session file.
 function resetSent() {
-    lastEdit = {}; painted = {}
+    lastEdit = {}; painted = {}; mixMap = []; clipMap = []
     for (var k in cells) delete cells[k]._r
     dimmed = {}
 }
@@ -40,6 +40,12 @@ var tempo = 120
 var names = {}, colors = {}, ntracks = 0, poll = null
 var nreturns = 0, selected = -1, macroTouch = 0
 var foldable = {}, grouped = {}, folded = {}
+// Slots: the 16 mixer strips and 15 clip columns show the VISIBLE tracks (children of folded
+// groups skipped). mixMap[slot] = track index, mixOf[track] = slot (or undefined).
+var MS = 16, CS = 15, MAXT = 64
+var mixMap = [], clipMap = [], mixOf = {}, clipOf = {}
+function M(slot) { var t = mixMap[slot]; return t === undefined ? -1 : t }
+function C(slot) { var t = clipMap[slot]; return t === undefined ? -1 : t }
 
 
 // Every /EDIT rebuilds a widget on the iPad, so never send the same edit twice.
@@ -69,16 +75,17 @@ function doUpdate(i, onlyName) {
     var props = {}
     if (names[i] !== undefined) props.label = (foldable[i] ? (folded[i] ? '\u25B8 ' : '\u25BE ') : '') + names[i]
     if (colors[i]) props.css = style(colors[i]) + (dimmed[i] ? ' :host{opacity:0.3}' : '')
-    editM('name_' + i + '_m', JSON.stringify(props), JSON.stringify({noWarning: true}))
+    var ms = mixOf[i], cs = clipOf[i]
+    if (ms !== undefined) editM('name_' + ms + '_m', JSON.stringify(props), JSON.stringify({noWarning: true}))
     if (onlyName) return
-    var sp = {visible: i < ntracks}
+    var sp = {}
     if (names[i] !== undefined) sp.label = names[i]
     if (colors[i]) sp.css = style(colors[i]) + (i === selected ? ' :host{outline:3px solid #ffffff;outline-offset:-3px}' : ' :host{opacity:0.6}')
-    editM('sel_' + i + '_m', JSON.stringify(sp), JSON.stringify({noWarning: true}))
+    if (ms !== undefined) editM('sel_' + ms + '_m', JSON.stringify(sp), JSON.stringify({noWarning: true}))
     var hp = {}
-    if (names[i] !== undefined) hp.label = names[i]
+    if (names[i] !== undefined) hp.label = (foldable[i] ? (folded[i] ? '\u25B8 ' : '\u25BE ') : '') + names[i]
     if (colors[i]) hp.css = style(colors[i])
-    editM('chead_' + i + '_m', JSON.stringify(hp), JSON.stringify({noWarning: true}))
+    if (cs !== undefined) editM('chead_' + cs + '_m', JSON.stringify(hp), JSON.stringify({noWarning: true}))
 }
 function parent(j) {
     if (!grouped[j]) return -1
@@ -89,12 +96,48 @@ function hidden(j) {
     for (var p = parent(j); p >= 0; p = parent(p)) if (folded[p]) return true
     return false
 }
+// Fold a group here AND in Ableton (Live's fold_state), so both always match
+function setFold(t, f) {
+    folded[t] = f; update(t); layout()
+    send(H, P, '/live/track/set/fold_state', {type: 'i', value: t}, {type: 'i', value: f ? 1 : 0})
+}
 function layout() {
-    for (var j = 0; j < 16; j++) {
-        var show = j < ntracks && !hidden(j)
-        editM('dstrip_' + j, JSON.stringify({visible: show}), JSON.stringify({noWarning: true}))
-        editM('ccol_' + j, JSON.stringify({visible: show}), JSON.stringify({noWarning: true}))
+    var vis = []
+    for (var t = 0; t < ntracks; t++) if (!hidden(t)) vis.push(t)
+    var oldMix = mixMap, oldClip = clipMap
+    mixMap = vis.slice(0, MS); clipMap = vis.slice(0, CS)
+    mixOf = {}; clipOf = {}
+    mixMap.forEach(function(t, sl){ mixOf[t] = sl }); clipMap.forEach(function(t, sl){ clipOf[t] = sl })
+    for (var sl = 0; sl < MS; sl++) {
+        editM('dstrip_' + sl, JSON.stringify({visible: sl < mixMap.length}), JSON.stringify({noWarning: true}))
+        if (mixMap[sl] !== undefined && mixMap[sl] !== oldMix[sl]) paintStrip(sl)
     }
+    for (var sc = 0; sc < CS; sc++) {
+        editM('ccol_' + sc, JSON.stringify({visible: sc < clipMap.length}), JSON.stringify({noWarning: true}))
+        if (clipMap[sc] !== undefined && clipMap[sc] !== oldClip[sc]) paintClipCol(sc)
+    }
+}
+// a mixer slot now shows another track: point its controls at that track and show its values
+// Like editM, but skips the edit if the widget still has its session-file default (saves rebuilds on load)
+function editDef(id, props, isDefault) {
+    if (isDefault && lastEdit[id] === undefined) return
+    editM(id, props, JSON.stringify({noWarning: true}))
+}
+function paintStrip(sl) {
+    var t = mixMap[sl], op = dimmed[t] ? ' :host{opacity:0.3}' : '', home = t === sl && !op
+    editDef('vol_' + sl + '_m', JSON.stringify({preArgs: [t], css: op}), home)
+    ;['mute', 'solo', 'arm'].forEach(function(k){ editDef(k + '_' + sl + '_m', JSON.stringify({preArgs: [t]}), t === sl) })
+    ;['A', 'B', 'C'].forEach(function(l){ editDef('send_' + sl + '_' + l + '_m', JSON.stringify({css: op}), !op) })
+    if (vols[t] !== undefined) receive('/live/track/set/volume', {type: 'i', value: t}, {type: 'f', value: vols[t]})
+    fbSet('mute', t, muted[t]); fbSet('solo', t, soloed[t]); fbSet('arm', t, armed[t])
+    for (var sn = 0; sn < 3; sn++) if (fb['s' + t + '_' + sn] !== undefined) receive('/SET', 'send_' + sl + '_' + 'ABC'[sn] + '_m', fb['s' + t + '_' + sn])
+    update(t)
+}
+function paintClipCol(sc) {
+    var t = clipMap[sc]
+    for (var r = 0; r < ROWS; r++) renderCell(t, r)
+    update(t)
+    ask('/live/track/get/clips/name', t); ask('/live/track/get/clips/color', t)
 }
 function songListen() {
     ['is_playing', 'tempo', 'metronome'].forEach(function(p){ send(H, P, '/live/song/get/' + p); send(H, P, '/live/song/start_listen/' + p) })
@@ -129,12 +172,14 @@ function dim() {
         if (d === !!dimmed[j]) continue
         dimmed[j] = d
         var op = d ? ' :host{opacity:0.3}' : ''
-        var base = {}
-        base['send_' + j + '_A_m'] = ''; base['send_' + j + '_B_m'] = ''; base['send_' + j + '_C_m'] = ''
-        base['vol_' + j + '_m'] = ''
-        for (var id in base) editM(id, JSON.stringify({css: base[id] + op}), JSON.stringify({noWarning: true}))
         update(j, true)
-        for (var sn = 0; sn < 3; sn++) if (fb['s' + j + '_' + sn] !== undefined) receive('/SET', 'send_' + j + '_' + 'ABC'[sn] + '_m', fb['s' + j + '_' + sn])
+        var sl = mixOf[j]
+        if (sl === undefined) continue
+        var base = {}
+        base['send_' + sl + '_A_m'] = ''; base['send_' + sl + '_B_m'] = ''; base['send_' + sl + '_C_m'] = ''
+        for (var id in base) editM(id, JSON.stringify({css: base[id] + op}), JSON.stringify({noWarning: true}))
+        editM('vol_' + sl + '_m', JSON.stringify({preArgs: [j], css: op}), JSON.stringify({noWarning: true}))
+        for (var sn = 0; sn < 3; sn++) if (fb['s' + j + '_' + sn] !== undefined) receive('/SET', 'send_' + sl + '_' + 'ABC'[sn] + '_m', fb['s' + j + '_' + sn])
         if (vols[j] !== undefined) receive('/live/track/set/volume', {type: 'i', value: j}, {type: 'f', value: vols[j]})
     }
 }
@@ -147,6 +192,8 @@ function renderScenes() {
 function cellKey(t, r) { return t + '_' + r }
 function renderCell(t, r) {
     if (r < 0 || r >= ROWS) return
+    var col = clipOf[t]
+    if (col === undefined) return   // track not shown in the clip grid
     var s = r + coff, c = cells[cellKey(t, s)] || {}
     var css = ':host{font-size:9px}'
     var recNow = playing[t] === s && sessionRec && armed[t]   // this clip is being recorded right now
@@ -159,25 +206,28 @@ function renderCell(t, r) {
     if (ic) css += ' :host{position:relative} :host::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:url("' + ic + '") center/auto 45% no-repeat;filter:drop-shadow(0 0 3px #000);pointer-events:none}'
     var label = c.has ? (c.name || '') : (s < nscenes ? '' : '')
     var key = css + '|' + label
-    if (c._r === key + coff) return
-    c._r = key + coff; cells[cellKey(t, s)] = c
-    var wid = 'clip_' + t + '_' + r + '_m'
+    if (c._r === key + coff + '@' + col) return
+    c._r = key + coff + '@' + col; cells[cellKey(t, s)] = c
+    var wid = 'clip_' + col + '_' + r + '_m'
     if (!c.has && !ic && !recNow && !painted[wid]) return
     painted[wid] = !!(c.has || ic)
-    editM('clip_' + t + '_' + r + '_m', JSON.stringify({css: css, label: label}), JSON.stringify({noWarning: true}))
+    editM(wid, JSON.stringify({css: css, label: label}), JSON.stringify({noWarning: true}))
 }
-function renderAll() { for (var t = 0; t < 16; t++) for (var r = 0; r < ROWS; r++) renderCell(t, r) }
+function renderAll() {
+    // an empty slot must also be cleared when another track moved away from it
+    for (var sc = 0; sc < CS; sc++) if (clipMap[sc] !== undefined) for (var r = 0; r < ROWS; r++) renderCell(clipMap[sc], r)
+}
 function txtColor(hex) {
     var r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16)
     return (0.299*r + 0.587*g + 0.114*b) > 140 ? '#000000' : '#ffffff'
 }
 function pollClips() {
-    for (var t = 0; t < ntracks; t++) (function(t){
+    clipMap.forEach(function(t, k){ (function(t){
         setTimeout(function(){
             ask('/live/track/get/clips/name', t)
             ask('/live/track/get/clips/color', t)
-        }, t * 30)
-    })(t)
+        }, k * 30)
+    })(t) })
 }
 function refreshTrack(t) {
     [250, 1200].forEach(function(d){ setTimeout(function(){ ask('/live/track/get/clips/name', t); ask('/live/track/get/clips/color', t) }, d) })
@@ -228,7 +278,7 @@ function pollMacros() {
 }
 function pollSends() {
     pollMacros()
-    for (var i = 0; i < ntracks; i++) for (var j = 0; j < nreturns; j++) ask('/live/track/get/send', i, j)
+    mixMap.forEach(function(i){ for (var j = 0; j < nreturns; j++) ask('/live/track/get/send', i, j) })
 }
 
 module.exports = {
@@ -241,7 +291,7 @@ module.exports = {
         // page load (onCreate) or the refresh button: forget what was sent so everything is redrawn
         if (data.address === '/live/song/get/num_tracks' && !watching) {
             resetSent()
-            setTimeout(function(){ renderAll(); dim() }, 300)
+            setTimeout(function(){ layout(); renderAll(); dim() }, 300)
         }
         var st0 = {'/live/track/set/mute': muted, '/live/track/set/solo': soloed, '/live/track/set/arm': armed}[data.address]
         if (st0 && st0[data.args[0].value] !== undefined && !!st0[data.args[0].value] === !!data.args[1].value) return
@@ -256,19 +306,23 @@ module.exports = {
             dim()
         }
         // name button: double tap detection on the server, so slow devices (iPad mini 2) work too
+        if (data.address === '/phone/cname') data.address = '/phone/name', data.args[0].value = C(data.args[0].value), data.mapped = true
         if (data.address === '/phone/name') {
-            var nt = data.args[0].value, now = Date.now()
+            var nt = data.mapped ? data.args[0].value : M(data.args[0].value), now = Date.now()
+            if (nt < 0) return
             if (lastName.t === nt && now - lastName.at < 450) {
                 lastName = {}
-                if (foldable[nt]) { folded[nt] = !folded[nt]; update(nt); layout() }
+                if (foldable[nt]) setFold(nt, !folded[nt])
             } else {
                 lastName = {t: nt, at: now}
                 data.address = '/phone/select'   // single tap: normal track select (handled below)
+                data.args[0].value = nt; data.track = true
             }
             if (data.address === '/phone/name') return
         }
         if (data.address === '/phone/select') {
-            var i = data.args[0].value, old = selected
+            var i = data.track ? data.args[0].value : M(data.args[0].value), old = selected
+            if (i < 0) return
             selected = i
             for (var q = 1; q <= 12; q++) delete fb['m' + q]
             if (old >= 0) update(old)
@@ -276,6 +330,15 @@ module.exports = {
             send(H, P, '/live/view/set/selected_track', {type: 'i', value: i})
             askDevices(i)
             pollMacros()
+            return
+        }
+        if (data.address === '/phone/send') {   // send knob of mixer slot -> track
+            var st = M(data.args[0].value), sn2 = data.args[1].value, sv = data.args[2].value
+            if (st < 0) return
+            var sk3 = 's' + st + '_' + sn2
+            if (Math.abs((fb[sk3] === undefined ? -1 : fb[sk3]) - sv) < 1e-6) return
+            fb[sk3] = sv
+            send(H, P, '/live/track/set/send', {type: 'i', value: st}, {type: 'i', value: sn2}, {type: 'f', value: sv})
             return
         }
         if (data.address === '/live/track/set/send') {
@@ -292,14 +355,16 @@ module.exports = {
             return
         }
         if (data.address === '/phone/trackstop') {
-            var ts = data.args[0].value
+            var ts = C(data.args[0].value)
+            if (ts < 0) return
             if (sessionRec && playing[ts] >= 0) send(H, P, '/live/song/set/session_record', {type: 'i', value: 0})
             if (pendingOD && pendingOD.t === ts) pendingOD = null
             send(H, P, '/live/track/stop_all_clips', {type: 'i', value: ts})
             return
         }
         if (data.address === '/phone/clip') {
-            clipTap(data.args[0].value, data.args[1].value, data.args[2].value)
+            var ct = C(data.args[0].value)
+            if (ct >= 0) clipTap(ct, data.args[1].value, data.args[2].value)
             return
         }
         // scene column: row r of the visible grid = scene r + coff
@@ -338,8 +403,8 @@ module.exports = {
             return
         }
         if (data.address === '/phone/fold') {
-            var i = data.args[0].value
-            if (foldable[i]) { folded[i] = !folded[i]; update(i); layout() }
+            var i = M(data.args[0].value)
+            if (foldable[i]) setFold(i, !folded[i])
             return
         }
         return data
@@ -351,7 +416,7 @@ module.exports = {
             case '/live/song/get/num_tracks':
                 // compare with the real count: ntracks is capped at 16, so sets with more tracks refreshed every 3 s
                 if (watching) { watching = false; if (v[0] === rawTracks) return; fullRefresh(); return }
-                rawTracks = v[0]; ntracks = Math.min(v[0], 16)
+                rawTracks = v[0]; ntracks = Math.min(v[0], MAXT)
                 songListen()
                 for (var i = 0; i < ntracks; i++) {
                     ask('/live/track/get/is_foldable', i); ask('/live/track/get/is_grouped', i);
@@ -361,7 +426,7 @@ module.exports = {
                     })
                 }
                 send(H, P, '/live/view/get/selected_track'); send(H, P, '/live/view/start_listen/selected_track')
-                for (var k = ntracks; k < 16; k++) update(k)
+                layout()
                 pollSends()
                 if (poll) clearInterval(poll)
                 poll = setInterval(function(){ pollSends(); if (pollN++ % 3 === 0) pollClips(); if (watchN++ % 3 === 1) watch() }, 1000)
@@ -381,14 +446,19 @@ module.exports = {
             case '/live/track/get/arm': armed[v[0]] = !!v[1]; if (playing[v[0]] >= 0) renderCell(v[0], playing[v[0]] - coff)
                 fbSet(a.split('/').pop(), v[0], v[1]); return
             case '/live/track/get/send':
-                var sk = 's' + v[0] + '_' + v[1]; if (fb[sk] === v[2]) return; fb[sk] = v[2]; receive('/SET', 'send_' + v[0] + '_' + 'ABC'[v[1]] + '_m', v[2]); return
-            case '/live/track/get/is_foldable': foldable[v[0]] = !!v[1]; update(v[0]); layout(); return
+                var sk = 's' + v[0] + '_' + v[1]; if (fb[sk] === v[2]) return; fb[sk] = v[2]; if (mixOf[v[0]] !== undefined) receive('/SET', 'send_' + mixOf[v[0]] + '_' + 'ABC'[v[1]] + '_m', v[2]); return
+            case '/live/track/get/is_foldable': foldable[v[0]] = !!v[1]; update(v[0]); layout()
+                if (v[1]) { ask('/live/track/get/fold_state', v[0]); ask('/live/track/start_listen/fold_state', v[0]) }
+                return
+            case '/live/track/get/fold_state':   // group folded/unfolded in Ableton
+                if (!!v[1] === !!folded[v[0]]) return
+                folded[v[0]] = !!v[1]; update(v[0]); layout(); return
             case '/live/track/get/is_grouped': grouped[v[0]] = !!v[1]; layout(); return
             case '/live/view/get/selected_track':
                 var old = selected; selected = v[0]; askDevices(selected)
                 if (old !== selected) for (var q2 = 1; q2 <= 12; q2++) delete fb['m' + q2]
                 if (old >= 0) update(old)
-                if (selected < 16) update(selected)
+                update(selected)
                 pollMacros()
                 return
             case '/live/device/get/parameters/value':

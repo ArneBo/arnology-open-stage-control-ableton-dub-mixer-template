@@ -47,7 +47,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:0}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:0}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -56,7 +56,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:0}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:0}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -65,7 +65,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:0}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:0}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -200,7 +200,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:1}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:1}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -209,7 +209,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:1}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:1}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -218,7 +218,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:1}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:1}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -353,7 +353,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:2}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:2}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -362,7 +362,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:2}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:2}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -371,7 +371,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:2}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:2}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -506,7 +506,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:3}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:3}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -515,7 +515,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:3}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:3}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -524,7 +524,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:3}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:3}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -659,7 +659,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:4}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:4}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -668,7 +668,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:4}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:4}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -677,7 +677,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:4}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:4}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -812,7 +812,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:5}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:5}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -821,7 +821,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:5}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:5}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -830,7 +830,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:5}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:5}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -965,7 +965,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:6}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:6}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -974,7 +974,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:6}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:6}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -983,7 +983,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:6}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:6}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -1118,7 +1118,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:7}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:7}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1127,7 +1127,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:7}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:7}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1136,7 +1136,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:7}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:7}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -1271,7 +1271,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:8}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:8}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1280,7 +1280,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:8}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:8}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1289,7 +1289,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:8}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:8}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -1424,7 +1424,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:9}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:9}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1433,7 +1433,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:9}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:9}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1442,7 +1442,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:9}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:9}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -1577,7 +1577,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:10}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:10}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1586,7 +1586,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:10}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:10}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1595,7 +1595,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:10}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:10}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -1730,7 +1730,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:11}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:11}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1739,7 +1739,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:11}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:11}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1748,7 +1748,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:11}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:11}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -1883,7 +1883,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:12}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:12}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1892,7 +1892,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:12}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:12}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -1901,7 +1901,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:12}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:12}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -2036,7 +2036,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:13}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:13}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -2045,7 +2045,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:13}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:13}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -2054,7 +2054,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:13}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:13}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -2189,7 +2189,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:14}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:14}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -2198,7 +2198,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:14}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:14}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -2207,7 +2207,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:14}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:14}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -2342,7 +2342,7 @@
           "height": 46,
           "colorWidget": "#8FA82A",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:15}, {type:'i', value:0}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:15}, {type:'i', value:0}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -2351,7 +2351,7 @@
           "height": 46,
           "colorWidget": "#D69000",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:15}, {type:'i', value:1}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:15}, {type:'i', value:1}, {type:'f', value: value})"
          },
          {
           "type": "knob",
@@ -2360,7 +2360,7 @@
           "height": 46,
           "colorWidget": "#A8101B",
           "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/track/set/send', {type:'i', value:15}, {type:'i', value:2}, {type:'f', value: value})"
+          "onValue": "send('127.0.0.1:11000', '/phone/send', {type:'i', value:15}, {type:'i', value:2}, {type:'f', value: value})"
          },
          {
           "type": "fader",
@@ -3311,7 +3311,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:0})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:0})"
          },
          {
           "type": "button",
@@ -3450,7 +3450,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:1})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:1})"
          },
          {
           "type": "button",
@@ -3589,7 +3589,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:2})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:2})"
          },
          {
           "type": "button",
@@ -3728,7 +3728,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:3})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:3})"
          },
          {
           "type": "button",
@@ -3867,7 +3867,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:4})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:4})"
          },
          {
           "type": "button",
@@ -4006,7 +4006,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:5})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:5})"
          },
          {
           "type": "button",
@@ -4145,7 +4145,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:6})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:6})"
          },
          {
           "type": "button",
@@ -4284,7 +4284,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:7})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:7})"
          },
          {
           "type": "button",
@@ -4423,7 +4423,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:8})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:8})"
          },
          {
           "type": "button",
@@ -4562,7 +4562,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:9})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:9})"
          },
          {
           "type": "button",
@@ -4701,7 +4701,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:10})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:10})"
          },
          {
           "type": "button",
@@ -4840,7 +4840,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:11})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:11})"
          },
          {
           "type": "button",
@@ -4979,7 +4979,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:12})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:12})"
          },
          {
           "type": "button",
@@ -5118,7 +5118,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:13})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:13})"
          },
          {
           "type": "button",
@@ -5257,7 +5257,7 @@
           "colorText": "#ffffff",
           "css": ":host{font-size:9px;font-weight:bold}",
           "bypass": true,
-          "onValue": "if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:14})"
+          "onValue": "if (value) send('127.0.0.1:11000', '/phone/cname', {type:'i', value:14})"
          },
          {
           "type": "button",
