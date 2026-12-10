@@ -256,7 +256,7 @@ function renderCell(t, r) {
     if (col === undefined) return   // track not shown in the clip grid
     var s = r + coff, c = cells[cellKey(t, s)] || {}
     var css = ':host{font-size:9px}'
-    var recNow = playing[t] === s && sessionRec && armed[t]   // this clip is being recorded right now
+    var recNow = playing[t] === s && !!recClip[t]   // Live says this clip is recording right now (is_recording)
     var bg = recNow ? '#A8101B' : (c.has ? (c.color || '#555555') : '#111111')
     var fg = recNow ? '#ffffff' : (c.has ? txtColor(bg) : '#888')
     css += ' :host{background:' + bg + ' !important;color:' + fg + ' !important} :host *{background:transparent !important;color:' + fg + ' !important}'
@@ -293,23 +293,41 @@ function refreshTrack(t) {
     [250, 1200].forEach(function(d){ setTimeout(function(){ ask('/live/track/get/clips/name', t); ask('/live/track/get/clips/color', t) }, d) })
 }
 function refreshAll() { for (var t = 0; t < ntracks; t++) refreshTrack(t) }
-function armOnly(t) {
-    for (var k in armed) if (armed[k] && +k !== t) { send(H, P, '/live/track/set/arm', {type: 'i', value: +k}, {type: 'i', value: 0}); armed[k] = false }
-    send(H, P, '/live/track/set/arm', {type: 'i', value: t}, {type: 'i', value: 1}); armed[t] = true
+// ---- which clips really record: Live turns Session Record on by itself when recording into an empty
+// slot, so "session record + armed" is not enough. Ask is_recording for the playing clips of armed tracks.
+var recClip = {}
+function pollRecording() {
+    for (var t in playing) {
+        var sl = playing[t]
+        if (sl >= 0 && (armed[t] || recClip[t])) send(H, P, '/live/clip/get/is_recording', {type: 'i', value: +t}, {type: 'i', value: sl})
+        else if (recClip[t]) { recClip[t] = false; renderCell(+t, sl - coff) }
+    }
+}
+// ---- overdub ONE clip: Live overdubs on every armed track, so arm only this track while overdubbing and
+// put the user's own arming back afterwards
+var odSaved = null
+function odStart(t) {
+    if (!odSaved) { odSaved = {}; for (var k in armed) odSaved[k] = !!armed[k] }
+    for (var k2 in armed) if (armed[k2] && +k2 !== t) send(H, P, '/live/track/set/arm', {type: 'i', value: +k2}, {type: 'i', value: 0})
+    if (!armed[t]) send(H, P, '/live/track/set/arm', {type: 'i', value: t}, {type: 'i', value: 1})
+    send(H, P, '/live/song/set/session_record', {type: 'i', value: 1})
+}
+function odRestore() {
+    if (!odSaved) return
+    var sv = odSaved; odSaved = null
+    for (var k in sv) if (!!armed[k] !== sv[k]) send(H, P, '/live/track/set/arm', {type: 'i', value: +k}, {type: 'i', value: sv[k] ? 1 : 0})
 }
 function clipAction(t, s) {
     var c = cells[cellKey(t, s)] || {}
     var T = {type: 'i', value: t}, S = {type: 'i', value: s}
     if (!c.has) {
         if (sessionRec) send(H, P, '/live/song/set/session_record', {type: 'i', value: 0})
-        armOnly(t)
-        send(H, P, '/live/clip_slot/fire', T, S)
+        send(H, P, '/live/clip_slot/fire', T, S)   // records only if the track is armed: arming is left to the user
         refreshTrack(t)
     } else if (playing[t] === s && sessionRec) {
         send(H, P, '/live/song/set/session_record', {type: 'i', value: 0})
     } else if (playing[t] === s) {
-        armOnly(t)
-        send(H, P, '/live/song/set/session_record', {type: 'i', value: 1})
+        odStart(t)   // overdub only this clip; arming is restored when the overdub ends
     } else {
         if (sessionRec && armed[t]) send(H, P, '/live/song/set/session_record', {type: 'i', value: 0})
         send(H, P, '/live/clip_slot/fire', T, S)
@@ -347,7 +365,9 @@ function pollSends() {
 module.exports = {
     init: function() { songListen();
         tmInit()
-        setInterval(tmFlushLevels, 100); setInterval(meterFlush, 100)
+        setInterval(tmFlushLevels, 100); setInterval(meterFlush, 100); setInterval(pollRecording, 500)
+        // Live/AbletonOSC restarted? Its listeners are gone, but we would still think we subscribed: renew every 10 s
+        setInterval(function(){ if (metersOn) { mListen = {}; meterListen() } }, 10000)
         send(H, P, '/live/api/set/log_level', {type: 's', value: 'error'})   // AbletonOSC: log errors only
         setInterval(function(){ if (Date.now() - tmSeen > 5000) tmInit() }, 5000)   // TotalMix (re)started? ask again
         send(H, P, '/live/song/get/num_return_tracks'); send(H, P, '/live/song/get/num_tracks') },
@@ -519,6 +539,7 @@ module.exports = {
                     })
                 }
                 send(H, P, '/live/view/get/selected_track'); send(H, P, '/live/view/start_listen/selected_track')
+                mListen = {}   // (re)loaded set: subscribe the meters again
                 layout()
                 probeSends(); pollSends()
                 if (poll) clearInterval(poll)
@@ -574,10 +595,17 @@ module.exports = {
             case '/live/song/get/num_scenes': nscenes = v[0]; pollClips(); return
             case '/live/song/get/session_record':
                 sessionRec = !!v[0]; receive('/SET', 'csrec_m', v[0] ? 1 : 0)
+                if (!sessionRec) setTimeout(odRestore, 100)
+                pollRecording()
                 for (var t2 in playing) if (playing[t2] >= 0) renderCell(+t2, playing[t2] - coff)
+                return
+            case '/live/clip/get/is_recording':
+                if (playing[v[0]] !== v[1]) return
+                if (!!v[2] !== !!recClip[v[0]]) { recClip[v[0]] = !!v[2]; renderCell(v[0], v[1] - coff) }
                 return
             case '/live/track/get/playing_slot_index':
                 var po = playing[v[0]]; playing[v[0]] = v[1]
+                if (po !== v[1]) { recClip[v[0]] = false; if (v[1] >= 0 && armed[v[0]]) send(H, P, '/live/clip/get/is_recording', {type: 'i', value: v[0]}, {type: 'i', value: v[1]}) }
                 if (po !== v[1]) renderScenes()
                 if (pendingOD && pendingOD.t === v[0]) {
                     if (v[1] === pendingOD.s && Date.now() < pendingOD.until) send(H, P, '/live/song/set/session_record', {type: 'i', value: 1})
