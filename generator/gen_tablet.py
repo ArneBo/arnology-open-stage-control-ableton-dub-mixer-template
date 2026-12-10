@@ -46,12 +46,17 @@ def transport(x,**k):
         w("text",f"tempo{x}",value="--- BPM",expand=True,css=":host{font-size:15px;font-weight:bold}"),
         w("knob",f"tempodrag{x}",mode="vertical",range={"min":40,"max":240},step=1,value=120,sensitivity=0.3,width=50,label=False,colorWidget="#D69000",bypass=True,
           onValue="send('127.0.0.1:11000', '/phone/tempoabs', {type:'f', value: value})"),
-        w("button",f"tap{x}",label="TAP",mode="tap",on=1,expand=True,bypass=True,onValue="if (value) send('127.0.0.1:11000', '/live/song/tap_tempo')")]),
-      w("button",f"click{x}",label=False,css=icon("music-note-beamed"),mode="toggle",on=1,off=0,height=50,bypass=True,onValue="send('127.0.0.1:11000', '/live/song/set/metronome', {type:'i', value: value ? 1 : 0})"),
+        w("button",f"tap{x}",label="TAP",mode="tap",on=1,expand=True,bypass=True,onValue="if (value) send('127.0.0.1:11000', '/live/song/tap_tempo')"),
+        w("button",f"click{x}",label=False,css=icon("music-note-beamed"),mode="toggle",on=1,off=0,expand=True,bypass=True,onValue="send('127.0.0.1:11000', '/live/song/set/metronome', {type:'i', value: value ? 1 : 0})")]),
       w("encoder",f"jog{x}",label="Jog",back=-0.25,forth=0.25,ticks=64,sensitivity=1,address="/live/song/jump_by",target=[T],expand=True)],**k)
 def pads(x,cols,**k):
-    return w("panel",f"pads{x}",layout="grid",gridTemplate=cols,widgets=[
-      w("button",f"pad_{n}{x}",label=f"Pad {n+1}",mode="push",on=127,off=0,address="/note",preArgs=[8,36+n],target=["midi:ableton"]) for n in range(8)],**k)
+    # small header row with the MIDI channel selector, then the 8 pads
+    return w("panel",f"padbox{x}",layout="vertical",padding=0,widgets=[
+      w("panel",f"padhead{x}",layout="horizontal",height=34,padding=0,widgets=[
+        w("text",f"padchlabel{x}",value="Pad MIDI channel",expand=True,css=":host{font-size:11px}"),
+        w("dropdown","padch_m",label="Ch #{@{this}}",values={str(c):c for c in range(1,17)},value=8,width=70,address="/phone/padch",typeTags="i",target=["127.0.0.1:11000"])]),
+      w("panel",f"pads{x}",layout="grid",gridTemplate=cols,expand=True,widgets=[
+      w("button",f"pad_{n}{x}",label=f"Pad {n+1}",mode="push",on=127,off=0,address="/note",preArgs="#{[parseInt(@{padch_m}) || 8, %d]}" % (36+n),target=["midi:ableton"]) for n in range(8)])],**k)
 def macros(x,cols,**k):
     return w("panel",f"macros{x}",layout="grid",gridTemplate=cols,widgets=[
       w("knob",f"macro_{n}{x}",label=f"Macro {n}",range={"min":0,"max":127},bypass=True,onValue="send('127.0.0.1:11000', '/phone/macro', {type:'i', value:%d}, {type:'f', value: value})" % n) for n in range(1,13)],**k)
@@ -96,7 +101,7 @@ selrow=w("panel","selrow",layout="horizontal",height=44,widgets=[
       w("button",f"sel_{i}{X}",label=f"{i+1}",mode="tap",on=1,expand=True,colorBg="#444444",colorText="#ffffff",css="font-size:10px;font-weight:bold;",bypass=True,
         onValue="if (value) send('127.0.0.1:11000', '/phone/select', {type:'i', value:%d})" % i) for i in range(16)]+[w("button",f"selret_{k}_m",label="Ret "+"ABC"[k],mode="tap",on=1,expand=True,colorBg="#222222",colorText="#ffffff",css=":host{font-size:10px;font-weight:bold;border-left:2px solid #D69000}",bypass=True,
         onValue="if (value) send('127.0.0.1:11000', '/phone/selret', {type:'i', value:%d})" % k) for k in range(3)])
-left=w("panel","tpl",layout="vertical",width=280,widgets=[transport(X,expand=True),w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,height=40,colorWidget="#4A5200",colorText="#ffffff",colorTextOn="#ffffff",address="/phone/meters",typeTags="i",target=["127.0.0.1:11000"]),w("button","refresh",label="Resync Live",mode="tap",on=1,height=40,bypass=True,onValue="if (value) "+INIT)])
+left=w("panel","tpl",layout="vertical",width=280,widgets=[transport(X,expand=True),w("panel","util_m",layout="horizontal",height=40,padding=0,widgets=[w("button","meters_m",label="Meter",mode="toggle",on=1,off=0,expand=True,colorWidget="#4A5200",colorText="#ffffff",colorTextOn="#ffffff",address="/phone/meters",typeTags="i",target=["127.0.0.1:11000"]),w("button","refresh",label="Resync Live",mode="tap",on=1,expand=True,bypass=True,onValue="if (value) "+INIT)])])
 bottom=w("panel","bottom",layout="horizontal",height=300,widgets=[left,pads(X,4,width=320),w("panel","macpanel",layout="vertical",expand=True,widgets=[selrow,macros(X,6,expand=True)])])
 mixtab=w("tab","tab_mixer",label="Mixer",layout="vertical",widgets=[w("panel","mixer",layout="horizontal",expand=True,padding=1,widgets=[dubstrip(i,"ABC",60,True) for i in range(16)]),bottom])
 root=w("root","root",widgets=[],tabs=[mixtab,cliptab(w,X,8,icon),fftab(w)],colorBg="#000000",colorText="#ffffff",colorWidget="#D69000",colorStroke="#8FA82A",css=":host .navigation{background-color:#4A5200 !important} :host .navigation .tablink.on{background-color:#353b00 !important}",onCreate=INIT,bypass=True)   # tab buttons dark green, yellow indicator unchanged

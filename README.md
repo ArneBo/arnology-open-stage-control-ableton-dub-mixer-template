@@ -39,6 +39,8 @@ Made by **Arne Bollinger / [Arnology](https://arnology.me)**, producer, DJ and t
    - `send` = `127.0.0.1:11000`
    - `osc-port` = `11001`
    - `midi` = `ableton:virtual` (for the pads)
+
+   The pads send notes C1–G1 on **MIDI channel 8** by default. Change it on the device with **Pad ch**, or set the default with `PAD_CH` at the top of `module/ableton-feedback.js`. In Live, set the receiving track's MIDI input to the port `ableton` and that channel (or "All Channels").
    - `custom-module` = `module/ableton-feedback.js`
    - `load` = `sessions/ableton-tablet.json` or `sessions/ableton-phone.json`
 3. **Device**: on your tablet or phone, open `http://<your-computer-ip>:8080` and add it to the home screen.

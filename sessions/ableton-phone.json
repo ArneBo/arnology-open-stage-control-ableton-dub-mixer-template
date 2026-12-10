@@ -5046,22 +5046,22 @@
             "bypass": true,
             "onValue": "if (value) send('127.0.0.1:11000', '/live/song/tap_tempo')",
             "css": " :host{background-color:#000000 !important}"
+           },
+           {
+            "type": "button",
+            "id": "click_m",
+            "label": false,
+            "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-music-note-beamed%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M6%2013c0%201.105-1.12%202-2.5%202S1%2014.105%201%2013s1.12-2%202.5-2%202.5.896%202.5%202m9-2c0%201.105-1.12%202-2.5%202s-2.5-.895-2.5-2%201.12-2%202.5-2%202.5.895%202.5%202%22/%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M14%2011V2h1v9zM6%203v10H5V3z%22/%3E%0A%20%20%3Cpath%20d%3D%22M5%202.905a1%201%200%200%201%20.9-.995l8-.8a1%201%200%200%201%201.1.995V3L5%204z%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
+            "mode": "toggle",
+            "on": 1,
+            "off": 0,
+            "expand": true,
+            "bypass": true,
+            "onValue": "send('127.0.0.1:11000', '/live/song/set/metronome', {type:'i', value: value ? 1 : 0})"
            }
           ],
           "colorStroke": "#8FA82A",
           "css": " :host{border-color:#8FA82A !important}"
-         },
-         {
-          "type": "button",
-          "id": "click_m",
-          "label": false,
-          "css": ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-music-note-beamed%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22M6%2013c0%201.105-1.12%202-2.5%202S1%2014.105%201%2013s1.12-2%202.5-2%202.5.896%202.5%202m9-2c0%201.105-1.12%202-2.5%202s-2.5-.895-2.5-2%201.12-2%202.5-2%202.5.895%202.5%202%22/%3E%0A%20%20%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M14%2011V2h1v9zM6%203v10H5V3z%22/%3E%0A%20%20%3Cpath%20d%3D%22M5%202.905a1%201%200%200%201%20.9-.995l8-.8a1%201%200%200%201%201.1.995V3L5%204z%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none} :host{background-color:#000000 !important}",
-          "mode": "toggle",
-          "on": 1,
-          "off": 0,
-          "height": 50,
-          "bypass": true,
-          "onValue": "send('127.0.0.1:11000', '/live/song/set/metronome', {type:'i', value: value ? 1 : 0})"
          },
          {
           "type": "encoder",
@@ -5083,32 +5083,43 @@
         "css": " :host{border-color:#8FA82A !important}"
        },
        {
-        "type": "button",
-        "id": "meters_m",
-        "label": "Meter",
-        "mode": "toggle",
-        "on": 1,
-        "off": 0,
+        "type": "panel",
+        "id": "util_m",
+        "layout": "horizontal",
         "height": 40,
-        "colorWidget": "#4A5200",
-        "colorText": "#ffffff",
-        "colorTextOn": "#ffffff",
-        "address": "/phone/meters",
-        "typeTags": "i",
-        "target": [
-         "127.0.0.1:11000"
-        ]
-       },
-       {
-        "type": "button",
-        "id": "refresh",
-        "label": "Resync Live",
-        "mode": "tap",
-        "on": 1,
-        "height": 50,
-        "bypass": true,
-        "onValue": "if (value) {send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0.1:11000','/live/song/get/num_tracks')}",
-        "css": " :host{background-color:#000000 !important}"
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "meters_m",
+          "label": "Meter",
+          "mode": "toggle",
+          "on": 1,
+          "off": 0,
+          "expand": true,
+          "colorWidget": "#4A5200",
+          "colorText": "#ffffff",
+          "colorTextOn": "#ffffff",
+          "address": "/phone/meters",
+          "typeTags": "i",
+          "target": [
+           "127.0.0.1:11000"
+          ]
+         },
+         {
+          "type": "button",
+          "id": "refresh",
+          "label": "Resync Live",
+          "mode": "tap",
+          "on": 1,
+          "expand": true,
+          "bypass": true,
+          "onValue": "if (value) {send('127.0.0.1:11000','/live/song/get/num_return_tracks'); send('127.0.0.1:11000','/live/song/get/num_tracks')}",
+          "css": " :host{background-color:#000000 !important}"
+         }
+        ],
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        }
       ],
       "colorStroke": "#8FA82A",
@@ -5116,145 +5127,180 @@
      },
      {
       "type": "panel",
-      "id": "pads_m",
-      "layout": "grid",
-      "gridTemplate": 4,
+      "id": "padbox_m",
+      "layout": "vertical",
+      "padding": 0,
       "widgets": [
        {
-        "type": "button",
-        "id": "pad_0_m",
-        "label": "Pad 1",
-        "mode": "push",
-        "on": 127,
-        "off": 0,
-        "address": "/note",
-        "preArgs": [
-         8,
-         36
+        "type": "panel",
+        "id": "padhead_m",
+        "layout": "horizontal",
+        "height": 34,
+        "padding": 0,
+        "widgets": [
+         {
+          "type": "text",
+          "id": "padchlabel_m",
+          "value": "Pad MIDI channel",
+          "expand": true,
+          "css": ":host{font-size:11px}"
+         },
+         {
+          "type": "dropdown",
+          "id": "padch_m",
+          "label": "Ch #{@{this}}",
+          "values": {
+           "1": 1,
+           "2": 2,
+           "3": 3,
+           "4": 4,
+           "5": 5,
+           "6": 6,
+           "7": 7,
+           "8": 8,
+           "9": 9,
+           "10": 10,
+           "11": 11,
+           "12": 12,
+           "13": 13,
+           "14": 14,
+           "15": 15,
+           "16": 16
+          },
+          "value": 8,
+          "width": 70,
+          "address": "/phone/padch",
+          "typeTags": "i",
+          "target": [
+           "127.0.0.1:11000"
+          ]
+         }
         ],
-        "target": [
-         "midi:ableton"
-        ],
-        "css": " :host{background-color:#000000 !important}"
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        },
        {
-        "type": "button",
-        "id": "pad_1_m",
-        "label": "Pad 2",
-        "mode": "push",
-        "on": 127,
-        "off": 0,
-        "address": "/note",
-        "preArgs": [
-         8,
-         37
+        "type": "panel",
+        "id": "pads_m",
+        "layout": "grid",
+        "gridTemplate": 4,
+        "expand": true,
+        "widgets": [
+         {
+          "type": "button",
+          "id": "pad_0_m",
+          "label": "Pad 1",
+          "mode": "push",
+          "on": 127,
+          "off": 0,
+          "address": "/note",
+          "preArgs": "#{[parseInt(@{padch_m}) || 8, 36]}",
+          "target": [
+           "midi:ableton"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "pad_1_m",
+          "label": "Pad 2",
+          "mode": "push",
+          "on": 127,
+          "off": 0,
+          "address": "/note",
+          "preArgs": "#{[parseInt(@{padch_m}) || 8, 37]}",
+          "target": [
+           "midi:ableton"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "pad_2_m",
+          "label": "Pad 3",
+          "mode": "push",
+          "on": 127,
+          "off": 0,
+          "address": "/note",
+          "preArgs": "#{[parseInt(@{padch_m}) || 8, 38]}",
+          "target": [
+           "midi:ableton"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "pad_3_m",
+          "label": "Pad 4",
+          "mode": "push",
+          "on": 127,
+          "off": 0,
+          "address": "/note",
+          "preArgs": "#{[parseInt(@{padch_m}) || 8, 39]}",
+          "target": [
+           "midi:ableton"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "pad_4_m",
+          "label": "Pad 5",
+          "mode": "push",
+          "on": 127,
+          "off": 0,
+          "address": "/note",
+          "preArgs": "#{[parseInt(@{padch_m}) || 8, 40]}",
+          "target": [
+           "midi:ableton"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "pad_5_m",
+          "label": "Pad 6",
+          "mode": "push",
+          "on": 127,
+          "off": 0,
+          "address": "/note",
+          "preArgs": "#{[parseInt(@{padch_m}) || 8, 41]}",
+          "target": [
+           "midi:ableton"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "pad_6_m",
+          "label": "Pad 7",
+          "mode": "push",
+          "on": 127,
+          "off": 0,
+          "address": "/note",
+          "preArgs": "#{[parseInt(@{padch_m}) || 8, 42]}",
+          "target": [
+           "midi:ableton"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         },
+         {
+          "type": "button",
+          "id": "pad_7_m",
+          "label": "Pad 8",
+          "mode": "push",
+          "on": 127,
+          "off": 0,
+          "address": "/note",
+          "preArgs": "#{[parseInt(@{padch_m}) || 8, 43]}",
+          "target": [
+           "midi:ableton"
+          ],
+          "css": " :host{background-color:#000000 !important}"
+         }
         ],
-        "target": [
-         "midi:ableton"
-        ],
-        "css": " :host{background-color:#000000 !important}"
-       },
-       {
-        "type": "button",
-        "id": "pad_2_m",
-        "label": "Pad 3",
-        "mode": "push",
-        "on": 127,
-        "off": 0,
-        "address": "/note",
-        "preArgs": [
-         8,
-         38
-        ],
-        "target": [
-         "midi:ableton"
-        ],
-        "css": " :host{background-color:#000000 !important}"
-       },
-       {
-        "type": "button",
-        "id": "pad_3_m",
-        "label": "Pad 4",
-        "mode": "push",
-        "on": 127,
-        "off": 0,
-        "address": "/note",
-        "preArgs": [
-         8,
-         39
-        ],
-        "target": [
-         "midi:ableton"
-        ],
-        "css": " :host{background-color:#000000 !important}"
-       },
-       {
-        "type": "button",
-        "id": "pad_4_m",
-        "label": "Pad 5",
-        "mode": "push",
-        "on": 127,
-        "off": 0,
-        "address": "/note",
-        "preArgs": [
-         8,
-         40
-        ],
-        "target": [
-         "midi:ableton"
-        ],
-        "css": " :host{background-color:#000000 !important}"
-       },
-       {
-        "type": "button",
-        "id": "pad_5_m",
-        "label": "Pad 6",
-        "mode": "push",
-        "on": 127,
-        "off": 0,
-        "address": "/note",
-        "preArgs": [
-         8,
-         41
-        ],
-        "target": [
-         "midi:ableton"
-        ],
-        "css": " :host{background-color:#000000 !important}"
-       },
-       {
-        "type": "button",
-        "id": "pad_6_m",
-        "label": "Pad 7",
-        "mode": "push",
-        "on": 127,
-        "off": 0,
-        "address": "/note",
-        "preArgs": [
-         8,
-         42
-        ],
-        "target": [
-         "midi:ableton"
-        ],
-        "css": " :host{background-color:#000000 !important}"
-       },
-       {
-        "type": "button",
-        "id": "pad_7_m",
-        "label": "Pad 8",
-        "mode": "push",
-        "on": 127,
-        "off": 0,
-        "address": "/note",
-        "preArgs": [
-         8,
-         43
-        ],
-        "target": [
-         "midi:ableton"
-        ],
-        "css": " :host{background-color:#000000 !important}"
+        "colorStroke": "#8FA82A",
+        "css": " :host{border-color:#8FA82A !important}"
        }
       ],
       "expand": true,

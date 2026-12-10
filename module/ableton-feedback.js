@@ -6,6 +6,9 @@
 // Custom module for Open Stage Control + AbletonOSC
 // names, colors, volume, sends, mute, solo -> phone layout
 var H = '127.0.0.1', P = 11000
+// MIDI channel of the 8 pads (notes C1-G1 = 36-43) after a server start; changeable on the device.
+// The pads send straight to the MIDI port and take the channel from the selector (padch_m); we only keep all devices in sync.
+var PAD_CH = 8
 var PLAYCSS = ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%23ffffff%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}"
 var PLAYCSS_ON = ":host{position:relative} :host::after{content:\"\";position:absolute;top:0;left:0;right:0;bottom:0;background:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20%20fill%3D%22%238FA82A%22%20class%3D%22bi%20bi-play-fill%22%20viewBox%3D%220%200%2016%2016%22%3E%0A%20%20%3Cpath%20d%3D%22m11.596%208.697-6.363%203.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01%201.233-.696l6.363%203.692a.802.802%200%200%201%200%201.393%22/%3E%0A%3C/svg%3E\") center/auto 45% no-repeat;pointer-events:none}"
 var tempoTouch = 0
@@ -427,7 +430,7 @@ module.exports = {
         // page load (onCreate) or the refresh button: forget what was sent so everything is redrawn
         if (data.address === '/live/song/get/num_tracks' && !watching) {
             resetSent(); tmLevSent = {}; mLevSent = {}
-            setTimeout(function(){ receive('/phone/meters', {type: 'i', value: metersOn ? 1 : 0}) }, 500)
+            setTimeout(function(){ receive('/phone/meters', {type: 'i', value: metersOn ? 1 : 0}); receive('/phone/padch', {type: 'i', value: PAD_CH}) }, 500)
             tmInit()   // page (re)loaded: get TotalMix values again (faders start locked)
             setTimeout(function(){ layout(); renderAll(); dim() }, 300)
         }
@@ -465,6 +468,13 @@ module.exports = {
             tmSend('/1/busOutput', 1)
             if (data.address === '/tm/vol') tmSend('/1/volume' + n, val)
             else tmSend('/1/' + data.address.slice(4) + '/1/' + n, val ? 1 : 0)
+            return
+        }
+        if (data.address === '/phone/padch') {
+            var ch = Math.max(1, Math.min(16, Math.round(data.args[0].value)))
+            if (ch === PAD_CH) return
+            PAD_CH = ch
+            receive('/phone/padch', {type: 'i', value: PAD_CH})   // all devices show the same channel (no echo)
             return
         }
         if (data.address === '/phone/meters') {
