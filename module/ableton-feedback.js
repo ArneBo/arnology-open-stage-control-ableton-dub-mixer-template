@@ -252,17 +252,28 @@ function renderScenes() {
 function cellKey(t, r) { return t + '_' + r }
 function renderCell(t, r) {
     if (r < 0 || r >= ROWS) return
+    // a group slot shows what its member tracks do in this row: redraw the parents too (also when hidden)
+    for (var gp = parent(t); gp >= 0; gp = parent(gp)) if (clipOf[gp] !== undefined) renderCell(gp, r)
     var col = clipOf[t]
     if (col === undefined) return   // track not shown in the clip grid
     var s = r + coff, c = cells[cellKey(t, s)] || {}
     var css = ':host{font-size:9px}'
-    var recNow = playing[t] === s && !!recClip[t]   // Live says this clip is recording right now (is_recording)
+    var isPlay = playing[t] === s, isFired = fired[t] === s
+    var recNow = isPlay && !!recClip[t]   // Live says this clip is recording right now (is_recording)
+    if (foldable[t]) {   // group slot: built from the members (Live's group slot itself is empty)
+        var mem = groupMembers(t)
+        c.has = mem.some(function(k){ return (cells[cellKey(k, s)] || {}).has })
+        c.color = colors[t]; c.name = ''
+        isPlay = mem.some(function(k){ return playing[k] === s })
+        recNow = mem.some(function(k){ return playing[k] === s && recClip[k] })
+        isFired = !isPlay && mem.some(function(k){ return fired[k] === s })
+    }
     var bg = recNow ? '#A8101B' : (c.has ? (c.color || '#555555') : '#111111')
     var fg = recNow ? '#ffffff' : (c.has ? txtColor(bg) : '#888')
     css += ' :host{background:' + bg + ' !important;color:' + fg + ' !important} :host *{background:transparent !important;color:' + fg + ' !important}'
     var ic = null
-    if (playing[t] === s) { ic = recNow ? CICON.rec : CICON.play; css += ' :host{outline:3px solid ' + (recNow ? '#ffffff' : '#8FA82A') + ';outline-offset:-3px}' }  // only armed tracks record
-    else if (fired[t] === s) { ic = CICON.fired; css += ' :host{outline:2px dashed #D69000;outline-offset:-2px}' }
+    if (isPlay) { ic = recNow ? CICON.rec : CICON.play; css += ' :host{outline:3px solid ' + (recNow ? '#ffffff' : '#8FA82A') + ';outline-offset:-3px}' }  // only armed tracks record
+    else if (isFired) { ic = CICON.fired; css += ' :host{outline:2px dashed #D69000;outline-offset:-2px}' }
     if (ic) css += ' :host{position:relative} :host::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:url("' + ic + '") center/auto 45% no-repeat;filter:drop-shadow(0 0 3px #000);pointer-events:none}'
     var label = c.has ? (c.name || '') : (s < nscenes ? '' : '')
     var key = css + '|' + label
@@ -281,8 +292,16 @@ function txtColor(hex) {
     var r = parseInt(hex.substr(1,2),16), g = parseInt(hex.substr(3,2),16), b = parseInt(hex.substr(5,2),16)
     return (0.299*r + 0.587*g + 0.114*b) > 140 ? '#000000' : '#ffffff'
 }
+function clipTracks() {   // tracks whose clips we need: the visible ones plus the members of visible groups
+    var list = [], seen = {}
+    clipMap.forEach(function(t){
+        if (!seen[t]) { seen[t] = 1; list.push(t) }
+        if (foldable[t]) groupMembers(t).forEach(function(m){ if (!seen[m]) { seen[m] = 1; list.push(m) } })
+    })
+    return list
+}
 function pollClips() {
-    clipMap.forEach(function(t, k){ (function(t){
+    clipTracks().forEach(function(t, k){ (function(t){
         setTimeout(function(){
             ask('/live/track/get/clips/name', t)
             ask('/live/track/get/clips/color', t)
@@ -317,7 +336,35 @@ function odRestore() {
     var sv = odSaved; odSaved = null
     for (var k in sv) if (!!armed[k] !== sv[k]) send(H, P, '/live/track/set/arm', {type: 'i', value: +k}, {type: 'i', value: sv[k] ? 1 : 0})
 }
+// ---- tap on a GROUP track's slot: Live treats a group slot without clips as "stop", so fire the
+// members ourselves: armed members record (empty slot) or play; unarmed members play if they have a clip
+var groupFire = {}
+function groupMembers(g) {
+    var m = []
+    for (var k = g + 1; k < ntracks; k++) {
+        var inside = false
+        for (var p = parent(k); p >= 0; p = parent(p)) if (p === g) { inside = true; break }
+        if (!inside) { if (!grouped[k]) break; continue }
+        if (!foldable[k]) m.push(k)   // nested groups: their members are reached through the loop as well
+    }
+    return m
+}
+function groupAction(g, s) {
+    var mem = groupMembers(g)
+    // members recording in this row: second tap ends the recording (clip keeps playing), nothing else
+    var rec = mem.filter(function(k){ return playing[k] === s && recClip[k] })
+    if (rec.length) {
+        rec.forEach(function(k){ send(H, P, '/live/clip/fire', {type: 'i', value: k}, {type: 'i', value: s}) })
+        return
+    }
+    mem.forEach(function(k){
+        if (armed[k]) send(H, P, '/live/clip_slot/fire', {type: 'i', value: k}, {type: 'i', value: s})
+        else { groupFire[k + '_' + s] = Date.now(); send(H, P, '/live/clip_slot/get/has_clip', {type: 'i', value: k}, {type: 'i', value: s}) }
+    })
+    refreshTrack(g)
+}
 function clipAction(t, s) {
+    if (foldable[t]) { groupAction(t, s); return }
     var c = cells[cellKey(t, s)] || {}
     var T = {type: 'i', value: t}, S = {type: 'i', value: s}
     if (!c.has) {
@@ -338,7 +385,9 @@ function clipTap(t, r, down) {
     if (down) {
         if (st.single) {
             clearTimeout(st.single); st.single = null; st.dbl = true
-            send(H, P, '/live/clip_slot/delete_clip', {type: 'i', value: t}, {type: 'i', value: s})
+            if (foldable[t]) {   // group slot: delete this row's clips on the ARMED members (the ones just recorded)
+                groupMembers(t).forEach(function(m){ if (armed[m]) { send(H, P, '/live/clip_slot/delete_clip', {type: 'i', value: m}, {type: 'i', value: s}); refreshTrack(m) } })
+            } else send(H, P, '/live/clip_slot/delete_clip', {type: 'i', value: t}, {type: 'i', value: s})
             refreshTrack(t)
             return
         }
@@ -636,6 +685,11 @@ module.exports = {
             case '/live/song/get/metronome':
                 metro = !!v[0]; receive('/SET', 'click_m', v[0] ? 1 : 0); receive('/SET', 'cclick', v[0] ? 1 : 0); return
             case '/live/clip_slot/get/has_clip':
+                var gk = v[0] + '_' + v[1]
+                if (groupFire[gk]) {   // answer to a group tap: play the clip if there is one
+                    var fresh = Date.now() - groupFire[gk] < 2000; delete groupFire[gk]
+                    if (fresh && v[2]) send(H, P, '/live/clip_slot/fire', {type: 'i', value: v[0]}, {type: 'i', value: v[1]})
+                }
                 var ck = cellKey(v[0], v[1]), cc = cells[ck] || (cells[ck] = {})
                 var was = cc.has; cc.has = !!v[2]
                 if (cc.has && (!was || pollN % 8 === 1)) {

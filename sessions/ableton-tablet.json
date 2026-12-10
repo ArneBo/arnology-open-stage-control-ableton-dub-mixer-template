@@ -3229,7 +3229,7 @@
           "off": 0,
           "address": "/note",
           "preArgs": [
-           1,
+           8,
            36
           ],
           "target": [
@@ -3246,7 +3246,7 @@
           "off": 0,
           "address": "/note",
           "preArgs": [
-           1,
+           8,
            37
           ],
           "target": [
@@ -3263,7 +3263,7 @@
           "off": 0,
           "address": "/note",
           "preArgs": [
-           1,
+           8,
            38
           ],
           "target": [
@@ -3280,7 +3280,7 @@
           "off": 0,
           "address": "/note",
           "preArgs": [
-           1,
+           8,
            39
           ],
           "target": [
@@ -3297,7 +3297,7 @@
           "off": 0,
           "address": "/note",
           "preArgs": [
-           1,
+           8,
            40
           ],
           "target": [
@@ -3314,7 +3314,7 @@
           "off": 0,
           "address": "/note",
           "preArgs": [
-           1,
+           8,
            41
           ],
           "target": [
@@ -3331,7 +3331,7 @@
           "off": 0,
           "address": "/note",
           "preArgs": [
-           1,
+           8,
            42
           ],
           "target": [
@@ -3348,7 +3348,7 @@
           "off": 0,
           "address": "/note",
           "preArgs": [
-           1,
+           8,
            43
           ],
           "target": [
@@ -3633,7 +3633,7 @@
            {
             "type": "knob",
             "id": "macro_1_m",
-            "label": "Makro 1",
+            "label": "Macro 1",
             "range": {
              "min": 0,
              "max": 127
@@ -3644,7 +3644,7 @@
            {
             "type": "knob",
             "id": "macro_2_m",
-            "label": "Makro 2",
+            "label": "Macro 2",
             "range": {
              "min": 0,
              "max": 127
@@ -3655,7 +3655,7 @@
            {
             "type": "knob",
             "id": "macro_3_m",
-            "label": "Makro 3",
+            "label": "Macro 3",
             "range": {
              "min": 0,
              "max": 127
@@ -3666,7 +3666,7 @@
            {
             "type": "knob",
             "id": "macro_4_m",
-            "label": "Makro 4",
+            "label": "Macro 4",
             "range": {
              "min": 0,
              "max": 127
@@ -3677,7 +3677,7 @@
            {
             "type": "knob",
             "id": "macro_5_m",
-            "label": "Makro 5",
+            "label": "Macro 5",
             "range": {
              "min": 0,
              "max": 127
@@ -3688,7 +3688,7 @@
            {
             "type": "knob",
             "id": "macro_6_m",
-            "label": "Makro 6",
+            "label": "Macro 6",
             "range": {
              "min": 0,
              "max": 127
@@ -3699,7 +3699,7 @@
            {
             "type": "knob",
             "id": "macro_7_m",
-            "label": "Makro 7",
+            "label": "Macro 7",
             "range": {
              "min": 0,
              "max": 127
@@ -3710,7 +3710,7 @@
            {
             "type": "knob",
             "id": "macro_8_m",
-            "label": "Makro 8",
+            "label": "Macro 8",
             "range": {
              "min": 0,
              "max": 127
@@ -3721,7 +3721,7 @@
            {
             "type": "knob",
             "id": "macro_9_m",
-            "label": "Makro 9",
+            "label": "Macro 9",
             "range": {
              "min": 0,
              "max": 127
@@ -3732,7 +3732,7 @@
            {
             "type": "knob",
             "id": "macro_10_m",
-            "label": "Makro 10",
+            "label": "Macro 10",
             "range": {
              "min": 0,
              "max": 127
@@ -3743,7 +3743,7 @@
            {
             "type": "knob",
             "id": "macro_11_m",
-            "label": "Makro 11",
+            "label": "Macro 11",
             "range": {
              "min": 0,
              "max": 127
@@ -3754,7 +3754,7 @@
            {
             "type": "knob",
             "id": "macro_12_m",
-            "label": "Makro 12",
+            "label": "Macro 12",
             "range": {
              "min": 0,
              "max": 127

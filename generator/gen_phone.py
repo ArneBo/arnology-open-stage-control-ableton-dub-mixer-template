@@ -51,10 +51,10 @@ def transport(x,**k):
       w("encoder",f"jog{x}",label="Jog",back=-0.25,forth=0.25,ticks=64,sensitivity=1,address="/live/song/jump_by",target=[T],expand=True)],**k)
 def pads(x,cols,**k):
     return w("panel",f"pads{x}",layout="grid",gridTemplate=cols,widgets=[
-      w("button",f"pad_{n}{x}",label=f"Pad {n+1}",mode="push",on=127,off=0,address="/note",preArgs=[1,36+n],target=["midi:ableton"]) for n in range(8)],**k)
+      w("button",f"pad_{n}{x}",label=f"Pad {n+1}",mode="push",on=127,off=0,address="/note",preArgs=[8,36+n],target=["midi:ableton"]) for n in range(8)],**k)
 def macros(x,cols,**k):
     return w("panel",f"macros{x}",layout="grid",gridTemplate=cols,widgets=[
-      w("knob",f"macro_{n}{x}",label=f"Makro {n}",range={"min":0,"max":127},bypass=True,onValue="send('127.0.0.1:11000', '/phone/macro', {type:'i', value:%d}, {type:'f', value: value})" % n) for n in range(1,13)],**k)
+      w("knob",f"macro_{n}{x}",label=f"Macro {n}",range={"min":0,"max":127},bypass=True,onValue="send('127.0.0.1:11000', '/phone/macro', {type:'i', value:%d}, {type:'f', value: value})" % n) for n in range(1,13)],**k)
 
 X="_m"
 def icon(name,col="#ffffff"):
